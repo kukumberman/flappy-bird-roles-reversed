@@ -21,7 +21,16 @@ namespace Project.States
 
         public override void Initialize()
         {
-            var config = JsonConvert.DeserializeObject<ProjectGameConfig>(_game.Config.text);
+            var config = new ProjectGameConfig();
+            if (_game.ConfigAsScriptableObject != null)
+            {
+                config.BirdSettings = _game.ConfigAsScriptableObject.BirdSettings;
+            }
+            else
+            {
+                config = JsonConvert.DeserializeObject<ProjectGameConfig>(_game.Config.text);
+            }
+
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
             _context.Install(config);

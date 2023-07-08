@@ -9,6 +9,9 @@ namespace Project
         public TextAsset Config;
 
         [SerializeField]
+        public GameConfigScriptableObject ConfigAsScriptableObject;
+
+        [SerializeField]
         public bool OverrideInitialState;
 
         [SerializeField]

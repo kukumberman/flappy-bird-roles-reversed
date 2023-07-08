@@ -1,3 +1,7 @@
 {
-
+	"BirdSettings": {
+		"BirdJumpHeight": 5,
+		"BirdRotationAmount": 10,
+		"BirdGravity": 1
+	}
 }
