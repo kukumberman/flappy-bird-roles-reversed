@@ -1,0 +1,58 @@
+using Game.Domain;
+using Game.States;
+using Injection;
+using Project.Config;
+using Project.Enums;
+using UnityEngine;
+using Newtonsoft.Json;
+
+namespace Project.States
+{
+    public sealed class GameInitializeState : GameState
+    {
+        [Inject]
+        private GameStateManager _gameStateManager;
+
+        [Inject]
+        private ProjectStartBehaviour _game;
+
+        [Inject]
+        private Context _context;
+
+        public override void Initialize()
+        {
+            var config = JsonConvert.DeserializeObject<ProjectGameConfig>(_game.Config.text);
+            var gameModel = GameModel.Load<ProjectGameModel>(config);
+
+            _context.Install(config);
+            _context.Install(gameModel);
+            _context.ApplyInstall();
+
+            var nextState = GetNextState();
+            _gameStateManager.SwitchToState(nextState);
+        }
+
+        public override void Dispose() { }
+
+        private GameState GetNextState()
+        {
+            if (!_game.OverrideInitialState)
+            {
+                return new MainMenuState();
+            }
+
+            switch (_game.InitialState)
+            {
+                case StateType.MainMenu:
+                    return new MainMenuState();
+                case StateType.Gameplay:
+                    return new GameplayState();
+                default:
+                    Debug.LogWarning(
+                        $"Initial swith for state [{_game.InitialState}] is not implemened"
+                    );
+                    return new MainMenuState();
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+using Game.Config;
+using Game.Domain;
+using Project.Config;
+using UnityEngine;
+
+namespace Project
+{
+    public sealed class ProjectGameModel : GameModel
+    {
+        protected override void PopulateDefaultModel(GameConfig baseConfig)
+        {
+            if (baseConfig is not ProjectGameConfig config)
+            {
+                Debug.LogError(
+                    $"[{nameof(ProjectGameModel)}] requires [{nameof(GameConfig)}] of type [{nameof(ProjectGameConfig)}]"
+                );
+
+                return;
+            }
+        }
+    }
+}
