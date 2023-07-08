@@ -32,6 +32,9 @@ namespace Project.States
 
         private bool _isAlive = true;
 
+        private float _nextTimeToChangeHeightOrigin;
+        private int _lastHeightIndex;
+
         public override void Initialize()
         {
             _pipeManager = new PipeManager();
@@ -74,6 +77,8 @@ namespace Project.States
 
             if (_isAlive)
             {
+                HandleHeightOrigin();
+
                 _birdController.HandleAutoJump();
                 _pipeManager.MovePipes();
 
@@ -88,6 +93,26 @@ namespace Project.States
             if (Input.GetKeyDown(KeyCode.Mouse0))
             {
                 _pipeManager.HandleClick();
+            }
+        }
+
+        private void HandleHeightOrigin()
+        {
+            if (Time.time > _nextTimeToChangeHeightOrigin)
+            {
+                var settings = _gameConfig.GameSettings;
+                _nextTimeToChangeHeightOrigin = Time.time + settings.BirdChangeHeightTimeDelay;
+
+                var randomizedHeightIndex = Random.Range(0, settings.BirdHeightPoints.Length);
+                if (_lastHeightIndex == randomizedHeightIndex)
+                {
+                    randomizedHeightIndex =
+                        (randomizedHeightIndex + 1) % settings.BirdHeightPoints.Length;
+                }
+                _lastHeightIndex = randomizedHeightIndex;
+
+                var y = settings.BirdHeightPoints[randomizedHeightIndex];
+                _birdController.SetHeightOrigin(y);
             }
         }
 

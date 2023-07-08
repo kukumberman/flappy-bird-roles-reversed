@@ -35,11 +35,13 @@ public sealed class PipeManager
 
         RecalculateBounds();
 
-        var pipe1 = SpawnPipe();
-        pipe1.DisplayAsSolid();
+        //var pipe1 = SpawnPipe();
+        //pipe1.DisplayAsSolid();
 
         var pipe2 = SpawnPipe();
         pipe2.DisplayAsGhost();
+
+        UpdateGroundPlaneHeight();
     }
 
     public void Dispose()
@@ -89,6 +91,13 @@ public sealed class PipeManager
 
     public void HandleClick()
     {
+        if (_pipes.Count == 0)
+        {
+            var pipe = SpawnPipe();
+            pipe.DisplayAsGhost();
+            return;
+        }
+
         var lastPipe = _pipes[_pipes.Count - 1];
         lastPipe.DisplayAsSolid();
 
@@ -129,6 +138,14 @@ public sealed class PipeManager
         pipe.RandomizeAngle();
         _pipes.Add(pipe);
         return pipe;
+    }
+
+    private void UpdateGroundPlaneHeight()
+    {
+        var ground = _levelView.GroundPlane.transform;
+        var pos = ground.position;
+        pos.y = _bottomRight.y;
+        ground.position = pos;
     }
 
     private void RecalculateBounds()

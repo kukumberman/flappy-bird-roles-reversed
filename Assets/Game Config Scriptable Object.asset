@@ -15,6 +15,12 @@ MonoBehaviour:
   GameSettings:
     BirdJumpHeight: 5
     BirdRotationAmount: 10
-    BirdGravity: 1
+    BirdGravity: 2
+    BirdHeightPoints:
+    - 0
+    - 3
+    - -3
+    BirdChangeHeightTimeDelay: 2
+    BirdAutoJumpDelayInSeconds: 0.5
     PipeHorizontalGap: 5
     PipeHorizontalSpeed: 5
