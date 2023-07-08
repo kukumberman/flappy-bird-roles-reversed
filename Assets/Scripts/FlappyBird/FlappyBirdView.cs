@@ -16,12 +16,12 @@ public sealed class FlappyBirdView : MonoBehaviour
     public void HandleRotation(float rotationAmount)
     {
         var angle = _rigidbody.velocity.y * rotationAmount;
+        angle = Math.Clamp(angle, -90, 90);
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
     public void Jump(float height)
     {
-        _rigidbody.velocity = Vector2.zero;
         _rigidbody.velocity = Vector2.up * height;
     }
 

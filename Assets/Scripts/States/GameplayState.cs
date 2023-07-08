@@ -23,15 +23,15 @@ namespace Project.States
             _birdController = _levelView.BirdController;
             _birdController.Initialize(_gameConfig);
 
-            _timer.FIXED_TICK += Timer_FIXED_TICK;
+            _timer.TICK += Timer_TICK;
         }
 
         public override void Dispose()
         {
-            _timer.FIXED_TICK -= Timer_FIXED_TICK;
+            _timer.TICK -= Timer_TICK;
         }
 
-        private void Timer_FIXED_TICK()
+        private void Timer_TICK()
         {
             _birdController.HandleUpdate();
         }
