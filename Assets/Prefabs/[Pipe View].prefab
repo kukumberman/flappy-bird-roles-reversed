@@ -109,6 +109,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e0bbe6379c851c47b3559a63570c028, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pipeTop: {fileID: 3968233033008560048}
+  _pipeBottom: {fileID: 7730032300607865055}
+  _solidMaterial: {fileID: 2100000, guid: 7deebd5db0e5d2747994a106a515b5b7, type: 2}
+  _ghostMaterial: {fileID: 2100000, guid: a80356a4cb2a1a34e9156800a3ae9a8b, type: 2}
+  _rotationAngleStep: 30
 --- !u!1 &8886282366916170116
 GameObject:
   m_ObjectHideFlags: 0
@@ -120,6 +125,7 @@ GameObject:
   - component: {fileID: 8886282366916170117}
   - component: {fileID: 8886282366916170118}
   - component: {fileID: 8886282366916170119}
+  - component: {fileID: 3968233033008560048}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -157,7 +163,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 4}
+  m_Offset: {x: 0, y: 6}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -168,7 +174,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 8}
+  m_Size: {x: 1, y: 12}
   m_EdgeRadius: 0
 --- !u!114 &8886282366916170119
 MonoBehaviour:
@@ -183,6 +189,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CollisionType: 1
+--- !u!114 &3968233033008560048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8886282366916170116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad908b9343506814793d7a260e2a8dc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _meshRenderer: {fileID: 597244632707699568}
+  _boxCollider: {fileID: 8886282366916170118}
 --- !u!1 &8886282367162785469
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,6 +214,7 @@ GameObject:
   - component: {fileID: 8886282367162785470}
   - component: {fileID: 8886282367162785471}
   - component: {fileID: 8886282367162785464}
+  - component: {fileID: 7730032300607865055}
   m_Layer: 0
   m_Name: Bottom
   m_TagString: Untagged
@@ -231,7 +252,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -4}
+  m_Offset: {x: 0, y: -6}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -242,7 +263,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 8}
+  m_Size: {x: 1, y: 12}
   m_EdgeRadius: 0
 --- !u!114 &8886282367162785464
 MonoBehaviour:
@@ -257,6 +278,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CollisionType: 1
+--- !u!114 &7730032300607865055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8886282367162785469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad908b9343506814793d7a260e2a8dc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _meshRenderer: {fileID: 8461121211926158957}
+  _boxCollider: {fileID: 8886282367162785471}
 --- !u!1 &8886282367496009653
 GameObject:
   m_ObjectHideFlags: 0
@@ -448,7 +483,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.00715956
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalPosition.y
@@ -456,7 +491,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.0015842984
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalRotation.w
@@ -464,15 +499,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.93285894
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.36024192
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -480,7 +515,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -137.77
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -496,6 +531,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
+--- !u!23 &597244632707699568 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
+  m_PrefabInstance: {fileID: 2272140184251240436}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1730220123099424799 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5e2a713fd652b6346a637608d176c280, type: 3}
@@ -568,6 +608,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 6d4d67ba2ca9ae6458726c3c7e343094, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 7deebd5db0e5d2747994a106a515b5b7, type: 2}
     - target: {fileID: 919132149155446097, guid: 6d4d67ba2ca9ae6458726c3c7e343094, type: 3}
       propertyPath: m_Name
       value: Pipe_01
@@ -577,5 +621,10 @@ PrefabInstance:
 --- !u!4 &7287066318929290498 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6d4d67ba2ca9ae6458726c3c7e343094, type: 3}
+  m_PrefabInstance: {fileID: 7109606322152342249}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8461121211926158957 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 6d4d67ba2ca9ae6458726c3c7e343094, type: 3}
   m_PrefabInstance: {fileID: 7109606322152342249}
   m_PrefabAsset: {fileID: 0}

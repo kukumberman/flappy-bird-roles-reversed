@@ -4,5 +4,6 @@ using UnityEngine;
 public sealed class LevelView : MonoBehaviour
 {
     public FlappyBirdController BirdController;
-    public List<GameObject> PipePrefabs;
+    public List<PipeView> PipePrefabs;
+    public Transform PipeParent;
 }

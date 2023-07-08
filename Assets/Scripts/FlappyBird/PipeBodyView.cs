@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public sealed class PipeBodyView : MonoBehaviour
+{
+    [SerializeField]
+    private MeshRenderer _meshRenderer;
+
+    [SerializeField]
+    private BoxCollider2D _boxCollider;
+
+    public void SetMaterial(Material material)
+    {
+        _meshRenderer.material = material;
+    }
+
+    public Vector3 GetBoundPoint()
+    {
+        var point = _boxCollider.transform.position + (Vector3)_boxCollider.offset;
+        point.y += Mathf.Sign(_boxCollider.offset.y) * _boxCollider.size.y * 0.5f;
+        return point;
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (_boxCollider != null)
+        {
+            var point = GetBoundPoint();
+            Gizmos.DrawWireSphere(point, 0.5f);
+        }
+    }
+}

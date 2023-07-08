@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Game Config Scriptable Object
   m_EditorClassIdentifier: 
   GameSettings:
-    WaitInSeconds: 0
     BirdJumpHeight: 5
     BirdRotationAmount: 10
     BirdGravity: 1
     PipeHorizontalGap: 5
-    PipeHorizontalSpeed: 2
+    PipeHorizontalSpeed: 5

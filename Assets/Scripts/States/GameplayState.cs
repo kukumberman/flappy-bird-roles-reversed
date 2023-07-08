@@ -76,6 +76,18 @@ namespace Project.States
             {
                 _birdController.HandleAutoJump();
                 _pipeManager.MovePipes();
+
+                HandleMouseInput();
+            }
+        }
+
+        private void HandleMouseInput()
+        {
+            _pipeManager.MoveLastPipeVertically();
+
+            if (Input.GetKeyDown(KeyCode.Mouse0))
+            {
+                _pipeManager.HandleClick();
             }
         }
 

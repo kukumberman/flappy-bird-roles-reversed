@@ -2,10 +2,56 @@ using UnityEngine;
 
 public sealed class PipeView : MonoBehaviour
 {
+    [SerializeField]
+    private PipeBodyView _pipeTop;
+
+    [SerializeField]
+    private PipeBodyView _pipeBottom;
+
+    [Space]
+    [SerializeField]
+    private Material _solidMaterial;
+
+    [SerializeField]
+    private Material _ghostMaterial;
+
+    [SerializeField]
+    private int _rotationAngleStep;
+
+    public void RandomizeAngle()
+    {
+        var count = 360 / _rotationAngleStep;
+        var randomizedStep = Random.Range(0, count);
+        var angle = randomizedStep * _rotationAngleStep;
+
+        transform.rotation = Quaternion.AngleAxis(angle, Vector3.up);
+    }
+
     public void SetHeight(float y)
     {
         var pos = transform.position;
         pos.y = y;
         transform.position = pos;
+    }
+
+    public float GetTotalHeight()
+    {
+        return _pipeTop.GetBoundPoint().y - _pipeBottom.GetBoundPoint().y;
+    }
+
+    public void DisplayAsSolid()
+    {
+        SetPipeMaterial(_solidMaterial);
+    }
+
+    public void DisplayAsGhost()
+    {
+        SetPipeMaterial(_ghostMaterial);
+    }
+
+    private void SetPipeMaterial(Material material)
+    {
+        _pipeTop.SetMaterial(material);
+        _pipeBottom.SetMaterial(material);
     }
 }

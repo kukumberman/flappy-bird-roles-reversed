@@ -7,6 +7,8 @@ using UnityEngine;
 
 public sealed class PipeManager
 {
+    private const float kPipeHorizontalOffset = 2;
+
     [Inject]
     private GameView _gameView;
 
@@ -21,10 +23,10 @@ public sealed class PipeManager
 
     private Camera _camera;
 
-    private Vector3 _left;
-    private Vector3 _right;
+    private Vector3 _topLeft;
+    private Vector3 _bottomRight;
 
-    private List<GameObject> _pipes = new();
+    private List<PipeView> _pipes = new();
 
     public void Initialize()
     {
@@ -33,18 +35,11 @@ public sealed class PipeManager
 
         RecalculateBounds();
 
-        for (int i = 0; i < 3; i++)
-        {
-            var pipePrefab = _levelView.PipePrefabs[0];
-            var pos = GetNextSpawnPointForPipe();
-            var pipe = Object.Instantiate(
-                pipePrefab,
-                pos,
-                Quaternion.identity,
-                _levelView.transform
-            );
-            _pipes.Add(pipe);
-        }
+        var pipe1 = SpawnPipe();
+        pipe1.DisplayAsSolid();
+
+        var pipe2 = SpawnPipe();
+        pipe2.DisplayAsGhost();
     }
 
     public void Dispose()
@@ -53,7 +48,7 @@ public sealed class PipeManager
 
         for (int i = _pipes.Count - 1; i >= 0; i--)
         {
-            Object.Destroy(_pipes[i].gameObject);
+            DestroyPipe(_pipes[i]);
             _pipes.RemoveAt(i);
         }
     }
@@ -64,10 +59,20 @@ public sealed class PipeManager
         Gizmos.DrawWireSphere(point, 0.5f);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(_left, 1);
+        Gizmos.DrawWireSphere(_topLeft, 1);
 
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(_right, 1);
+        Gizmos.DrawWireSphere(_bottomRight, 1);
+
+        Gizmos.color = Color.black;
+
+        var topRight = new Vector3(_bottomRight.x, _topLeft.y, _topLeft.z);
+        var bottomLeft = new Vector3(_topLeft.x, _bottomRight.y, _topLeft.z);
+
+        Gizmos.DrawLine(_topLeft, topRight);
+        Gizmos.DrawLine(topRight, _bottomRight);
+        Gizmos.DrawLine(_bottomRight, bottomLeft);
+        Gizmos.DrawLine(bottomLeft, _topLeft);
     }
 
     public void MovePipes()
@@ -78,34 +83,89 @@ public sealed class PipeManager
         {
             MovePipe(_pipes[i]);
         }
+
+        RemovePipesIfNeeded();
+    }
+
+    public void HandleClick()
+    {
+        var lastPipe = _pipes[_pipes.Count - 1];
+        lastPipe.DisplayAsSolid();
+
+        var newPipe = SpawnPipe();
+        newPipe.DisplayAsGhost();
+    }
+
+    public void MoveLastPipeVertically()
+    {
+        if (_pipes.Count == 0)
+        {
+            return;
+        }
+
+        var lastPipe = _pipes[_pipes.Count - 1];
+        var point = GetMouseWorldPosition();
+
+        var halfHeight = lastPipe.GetTotalHeight() * 0.5f;
+        var min = _topLeft.y - halfHeight;
+        var max = _bottomRight.y + halfHeight;
+
+        point.y = Mathf.Clamp(point.y, min, max);
+
+        lastPipe.SetHeight(point.y);
+    }
+
+    private PipeView SpawnPipe()
+    {
+        var randomIndex = Random.Range(0, _levelView.PipePrefabs.Count);
+        var pipePrefab = _levelView.PipePrefabs[randomIndex];
+        var pos = GetNextSpawnPointForPipe();
+        var pipe = Object.Instantiate(
+            pipePrefab,
+            pos,
+            Quaternion.identity,
+            _levelView.PipeParent.transform
+        );
+        pipe.RandomizeAngle();
+        _pipes.Add(pipe);
+        return pipe;
     }
 
     private void RecalculateBounds()
     {
-        _left = GetScreenLeftWorldPoint();
-        _right = GetScreenRightWorldPoint();
+        _topLeft = ScreenToWorldPosition(new Vector3(0, Screen.height, 0));
+        _bottomRight = ScreenToWorldPosition(new Vector3(Screen.width, 0, 0));
     }
 
-    private void MovePipe(GameObject pipe)
+    private void RemovePipesIfNeeded()
+    {
+        for (int i = _pipes.Count - 1; i >= 0; i--)
+        {
+            var pipe = _pipes[i];
+
+            if (pipe.transform.position.x + kPipeHorizontalOffset < _topLeft.x)
+            {
+                DestroyPipe(pipe);
+                _pipes.RemoveAt(i);
+            }
+        }
+    }
+
+    private void MovePipe(PipeView pipe)
     {
         pipe.transform.position +=
             _gameConfig.GameSettings.PipeHorizontalSpeed * Time.deltaTime * Vector3.left;
+    }
+
+    private void DestroyPipe(PipeView pipe)
+    {
+        Object.Destroy(pipe.gameObject);
     }
 
     private Vector3 GetMouseWorldPosition()
     {
         var mousePosition = Input.mousePosition;
         return ScreenToWorldPosition(mousePosition);
-    }
-
-    private Vector3 GetScreenLeftWorldPoint()
-    {
-        return ScreenToWorldPosition(new Vector3(0, Screen.height * 0.5f, 0));
-    }
-
-    private Vector3 GetScreenRightWorldPoint()
-    {
-        return ScreenToWorldPosition(new Vector3(Screen.width, Screen.height * 0.5f, 0));
     }
 
     private Vector3 ScreenToWorldPosition(Vector3 screenPosition)
@@ -131,7 +191,9 @@ public sealed class PipeManager
             return pos;
         }
 
-        var horizontalOffset = Vector3.right * 2;
-        return _right + horizontalOffset;
+        var horizontalOffset = Vector3.right * kPipeHorizontalOffset;
+        var right = _bottomRight;
+        right.y = 0;
+        return right + horizontalOffset;
     }
 }
