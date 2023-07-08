@@ -3,7 +3,7 @@ using UnityEngine;
 
 public sealed class FlappyBirdView : MonoBehaviour
 {
-    public event Action<FlappyBirdView, CollisionType> OnCollision;
+    public event Action<CollisionType> OnCollision;
 
     [SerializeField]
     private Rigidbody2D _rigidbody;
@@ -27,11 +27,26 @@ public sealed class FlappyBirdView : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!collision.gameObject.TryGetComponent<CollisionObstacle>(out var obstacle))
+        HandleCollision(collision.gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        HandleCollision(collision.gameObject);
+    }
+
+    private void HandleCollision(GameObject other)
+    {
+        if (!other.TryGetComponent<CollisionObstacleView>(out var obstacle))
         {
             return;
         }
 
-        OnCollision.SafeInvoke(this, obstacle.CollisionType);
+        OnCollision.SafeInvoke(obstacle.CollisionType);
+
+        if (obstacle.CollisionType == CollisionType.Checkpoint)
+        {
+            other.SetActive(false);
+        }
     }
 }

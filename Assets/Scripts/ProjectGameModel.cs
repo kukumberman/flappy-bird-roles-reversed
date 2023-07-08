@@ -7,6 +7,8 @@ namespace Project
 {
     public sealed class ProjectGameModel : GameModel
     {
+        public int MaxScore;
+
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {
             if (baseConfig is not ProjectGameConfig config)

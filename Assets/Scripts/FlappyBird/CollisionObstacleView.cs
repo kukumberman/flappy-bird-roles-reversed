@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public sealed class CollisionObstacle : MonoBehaviour
+public sealed class CollisionObstacleView : MonoBehaviour
 {
     public CollisionType CollisionType;
 }

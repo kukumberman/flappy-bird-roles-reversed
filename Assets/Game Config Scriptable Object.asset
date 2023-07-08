@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2eba1f74633637a47aaf26e0a123bff1, type: 3}
   m_Name: Game Config Scriptable Object
   m_EditorClassIdentifier: 
-  BirdSettings:
+  GameSettings:
+    WaitInSeconds: 0
     BirdJumpHeight: 5
     BirdRotationAmount: 10
     BirdGravity: 1
+    PipeHorizontalGap: 5
+    PipeHorizontalSpeed: 2

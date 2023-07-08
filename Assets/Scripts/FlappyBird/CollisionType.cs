@@ -2,4 +2,5 @@
 {
     Ground,
     Pipe,
+    Checkpoint,
 }

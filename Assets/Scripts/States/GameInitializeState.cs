@@ -24,7 +24,7 @@ namespace Project.States
             var config = new ProjectGameConfig();
             if (_game.ConfigAsScriptableObject != null)
             {
-                config.BirdSettings = _game.ConfigAsScriptableObject.BirdSettings;
+                config.GameSettings = _game.ConfigAsScriptableObject.GameSettings;
             }
             else
             {
@@ -35,6 +35,7 @@ namespace Project.States
 
             _context.Install(config);
             _context.Install(gameModel);
+            _context.Install(new ScoreManager());
             _context.ApplyInstall();
 
             var nextState = GetNextState();

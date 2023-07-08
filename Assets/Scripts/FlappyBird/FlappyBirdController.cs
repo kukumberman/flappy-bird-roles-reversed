@@ -1,4 +1,3 @@
-using Injection;
 using Project.Config;
 using UnityEngine;
 
@@ -9,20 +8,44 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     private ProjectGameConfig _gameConfig;
 
+    public FlappyBirdView Bird => _bird;
+
     public void Initialize(ProjectGameConfig config)
     {
         _gameConfig = config;
 
-        _bird.SetGravity(_gameConfig.BirdSettings.BirdGravity);
+        _bird.SetGravity(_gameConfig.GameSettings.BirdGravity);
     }
 
-    public void HandleUpdate()
+    public void HandleUserInput()
     {
-        _bird.HandleRotation(_gameConfig.BirdSettings.BirdRotationAmount);
-
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
-            _bird.Jump(_gameConfig.BirdSettings.BirdJumpHeight);
+            Jump();
         }
+    }
+
+    public void HandleRotation()
+    {
+        _bird.HandleRotation(_gameConfig.GameSettings.BirdRotationAmount);
+    }
+
+    public void HandleAutoJump()
+    {
+        if (_bird.transform.localPosition.y < 0)
+        {
+            Jump();
+        }
+    }
+
+    public void DoReset()
+    {
+        transform.parent.position = Vector3.zero;
+        _bird.transform.localPosition = Vector3.zero;
+    }
+
+    private void Jump()
+    {
+        _bird.Jump(_gameConfig.GameSettings.BirdJumpHeight);
     }
 }
