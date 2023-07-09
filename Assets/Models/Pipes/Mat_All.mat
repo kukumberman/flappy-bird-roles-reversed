@@ -478,7 +478,7 @@ Material:
     - _utsVersionY: 9
     - _utsVersionZ: 4
     m_Colors:
-    - _1st_ShadeColor: {r: 0.6315828, g: 0.5449448, b: 0.735849, a: 0.33333334}
+    - _1st_ShadeColor: {r: 0.78505856, g: 0.73291206, b: 0.8490566, a: 0.33333334}
     - _2nd_ShadeColor: {r: 1, g: 1, b: 1, a: 1}
     - _AngelRingMaskColor: {r: 0, g: 1, b: 0, a: 1}
     - _AngelRing_Color: {r: 1, g: 1, b: 1, a: 1}

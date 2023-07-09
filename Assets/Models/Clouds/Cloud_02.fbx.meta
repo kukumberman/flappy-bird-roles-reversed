@@ -3,7 +3,12 @@ guid: b6e7e97c09e388b4abb27e806270af4a
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Color gradient
+    second: {fileID: 2100000, guid: 7deebd5db0e5d2747994a106a515b5b7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
