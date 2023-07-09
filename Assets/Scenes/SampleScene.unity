@@ -453,6 +453,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 476475795}
     m_Modifications:
+    - target: {fileID: -9113986931718069105, guid: 3193d6847ed5b214f8d87de15656de0b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -8910433014399728240, guid: 3193d6847ed5b214f8d87de15656de0b, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
