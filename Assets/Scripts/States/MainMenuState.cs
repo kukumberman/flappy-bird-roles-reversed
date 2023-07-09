@@ -16,6 +16,9 @@ namespace Project.States
         [Inject]
         private FlappyBirdController _birdController;
 
+        [Inject]
+        private ParallaxManager _parallaxManager;
+
         public override void Initialize()
         {
             _hudManager.ShowAdditional<MenuHudMediator>();
@@ -33,6 +36,8 @@ namespace Project.States
         private void Timer_TICK()
         {
             _birdController.HandleAutoJump();
+
+            _parallaxManager.DoUpdate();
         }
     }
 }

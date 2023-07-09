@@ -5,6 +5,7 @@ using Project.Config;
 using Project.Enums;
 using UnityEngine;
 using Newtonsoft.Json;
+using Game.UI;
 
 namespace Project.States
 {
@@ -18,6 +19,12 @@ namespace Project.States
 
         [Inject]
         private Context _context;
+
+        [Inject]
+        private LevelView _levelView;
+
+        [Inject]
+        private GameView _gameView;
 
         public override void Initialize()
         {
@@ -37,11 +44,16 @@ namespace Project.States
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
 
-            var _birdController = _context.Get<LevelView>().BirdController;
-            _birdController.Initialize(_context);
-            _birdController.DoReset();
+            var birdController = _levelView.BirdController;
+            birdController.Initialize(_context);
+            birdController.DoReset();
 
-            _context.Install(_birdController);
+            var parallaxManager = _levelView.ParallaxManager;
+            parallaxManager.Create(_gameView.Camera);
+            parallaxManager.Layers[0].SetSpeed(config.GameSettings.PipeHorizontalSpeed * -1);
+
+            _context.Install(parallaxManager);
+            _context.Install(birdController);
 
             _context.ApplyInstall();
 

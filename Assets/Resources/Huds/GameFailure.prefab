@@ -165,8 +165,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3538450817278432142}
   - {fileID: 6615630260361042628}
+  - {fileID: 3538450817278432142}
   m_Father: {fileID: 3538450816674846586}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1004,7 +1004,7 @@ GameObject:
   - component: {fileID: 3538450817278432136}
   - component: {fileID: 3538450817278432137}
   m_Layer: 5
-  m_Name: Button
+  m_Name: '[Button] Retry'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1025,7 +1025,7 @@ RectTransform:
   - {fileID: 4597801890088165547}
   - {fileID: 3538450816099781081}
   m_Father: {fileID: 3487550759771073666}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1316,7 +1316,7 @@ GameObject:
   - component: {fileID: 7933768162841177126}
   - component: {fileID: 3256722424889540489}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: '[Button] Menu'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1337,7 +1337,7 @@ RectTransform:
   - {fileID: 836074604771711265}
   - {fileID: 1516490488993014533}
   m_Father: {fileID: 3487550759771073666}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}

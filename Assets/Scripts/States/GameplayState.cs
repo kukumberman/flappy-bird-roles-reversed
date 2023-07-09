@@ -24,6 +24,9 @@ namespace Project.States
         private Context _context;
 
         [Inject]
+        private ParallaxManager _parallaxManager;
+
+        [Inject]
         private FlappyBirdController _birdController;
 
         private PipeManager _pipeManager;
@@ -79,6 +82,8 @@ namespace Project.States
                 _pipeManager.MovePipes();
 
                 HandleMouseInput();
+
+                _parallaxManager.DoUpdate();
             }
         }
 

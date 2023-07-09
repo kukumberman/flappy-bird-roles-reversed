@@ -24,31 +24,26 @@ public sealed class PipeManager
     [Inject]
     private ProjectGameConfig _gameConfig;
 
-    private Camera _camera;
-
-    private Vector3 _topLeft;
-    private Vector3 _bottomRight;
-
     private List<PipeView> _pipes = new();
 
     private float _nextTimeWhenClickAllowed;
 
     private float _pipeVerticalHeight;
 
+    private BoundsManager _boundsManager;
+
     public void Initialize()
     {
-        _camera = _gameView.Camera;
         _timer.DRAW_GIZMOS += Timer_DRAW_GIZMOS;
 
-        RecalculateBounds();
+        _boundsManager = new BoundsManager(_gameView.Camera, 0);
+        _boundsManager.CalculateBounds();
 
         //var pipe1 = SpawnPipe();
         //pipe1.DisplayAsSolid();
 
         var pipe2 = SpawnPipe();
         pipe2.DisplayAsGhost();
-
-        UpdateGroundPlaneHeight();
     }
 
     public void Dispose()
@@ -67,26 +62,12 @@ public sealed class PipeManager
         var point = GetMouseWorldPosition();
         Gizmos.DrawWireSphere(point, 0.5f);
 
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(_topLeft, 1);
-
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(_bottomRight, 1);
-
-        Gizmos.color = Color.black;
-
-        var topRight = new Vector3(_bottomRight.x, _topLeft.y, _topLeft.z);
-        var bottomLeft = new Vector3(_topLeft.x, _bottomRight.y, _topLeft.z);
-
-        Gizmos.DrawLine(_topLeft, topRight);
-        Gizmos.DrawLine(topRight, _bottomRight);
-        Gizmos.DrawLine(_bottomRight, bottomLeft);
-        Gizmos.DrawLine(bottomLeft, _topLeft);
+        _boundsManager.DrawGizmo();
     }
 
     public void MovePipes()
     {
-        RecalculateBounds();
+        _boundsManager.CalculateBounds();
 
         for (int i = 0; i < _pipes.Count; i++)
         {
@@ -136,8 +117,8 @@ public sealed class PipeManager
         var point = GetMouseWorldPosition();
 
         var halfHeight = lastPipe.GetTotalHeight() * 0.5f;
-        var min = _topLeft.y - halfHeight;
-        var max = _bottomRight.y + halfHeight;
+        var min = _boundsManager.TopLeft.y - halfHeight;
+        var max = _boundsManager.BottomRight.y + halfHeight;
 
         point.y = Mathf.Clamp(point.y, min, max);
 
@@ -163,27 +144,13 @@ public sealed class PipeManager
         return pipe;
     }
 
-    private void UpdateGroundPlaneHeight()
-    {
-        var ground = _levelView.GroundPlane.transform;
-        var pos = ground.position;
-        pos.y = _bottomRight.y;
-        ground.position = pos;
-    }
-
-    private void RecalculateBounds()
-    {
-        _topLeft = ScreenToWorldPosition(new Vector3(0, Screen.height, 0));
-        _bottomRight = ScreenToWorldPosition(new Vector3(Screen.width, 0, 0));
-    }
-
     private void RemovePipesIfNeeded()
     {
         for (int i = _pipes.Count - 1; i >= 0; i--)
         {
             var pipe = _pipes[i];
 
-            if (pipe.transform.position.x + kPipeHorizontalOffset < _topLeft.x)
+            if (pipe.transform.position.x + kPipeHorizontalOffset < _boundsManager.TopLeft.x)
             {
                 DestroyPipe(pipe);
                 _pipes.RemoveAt(i);
@@ -228,20 +195,7 @@ public sealed class PipeManager
     private Vector3 GetMouseWorldPosition()
     {
         var mousePosition = Input.mousePosition;
-        return ScreenToWorldPosition(mousePosition);
-    }
-
-    private Vector3 ScreenToWorldPosition(Vector3 screenPosition)
-    {
-        var plane = new Plane(Vector3.forward, Vector3.zero);
-        var ray = _camera.ScreenPointToRay(screenPosition);
-        if (plane.Raycast(ray, out var distance))
-        {
-            var point = ray.GetPoint(distance);
-            return point;
-        }
-
-        return Vector3.zero;
+        return _boundsManager.ScreenToWorldPosition(mousePosition);
     }
 
     private Vector3 GetNextSpawnPointForPipe()
@@ -255,7 +209,7 @@ public sealed class PipeManager
         }
 
         var horizontalOffset = Vector3.right * kPipeHorizontalOffset;
-        var right = _bottomRight;
+        var right = _boundsManager.BottomRight;
         right.y = 0;
         return right + horizontalOffset;
     }
