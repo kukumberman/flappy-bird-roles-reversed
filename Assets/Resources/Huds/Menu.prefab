@@ -1533,6 +1533,7 @@ GameObject:
   - component: {fileID: 3057626714048694928}
   - component: {fileID: 1562304387485068140}
   - component: {fileID: 4890059557663191843}
+  - component: {fileID: 3487618516832113653}
   m_Layer: 5
   m_Name: '[Image] Logo'
   m_TagString: Untagged
@@ -1598,3 +1599,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3487618516832113653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112636392597617387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22182dd1e0b31ad47b038c705a5faf12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rotateSpeed: 1.5
+  _baseAngle: 0
+  _maxAngle: 5
