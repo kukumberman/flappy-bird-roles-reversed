@@ -1,3 +1,4 @@
+using Injection;
 using Project.Config;
 using UnityEngine;
 
@@ -9,17 +10,23 @@ public sealed class FlappyBirdController : MonoBehaviour
     [SerializeField]
     private Transform _heightOrigin;
 
-    private ProjectGameConfig _gameConfig;
+    private FlappyBirdSettings _gameSettings;
 
     private float _nextJumpTime;
 
+    private float _nextTimeToChangeHeightOrigin;
+    private int _lastHeightIndex;
+
+    private float _nextHeightOrigin;
+    private bool _isIndicatorActive;
+
     public FlappyBirdView Bird => _bird;
 
-    public void Initialize(ProjectGameConfig config)
+    public void Initialize(Context context)
     {
-        _gameConfig = config;
+        _gameSettings = context.Get<ProjectGameConfig>().GameSettings;
 
-        _bird.SetGravity(_gameConfig.GameSettings.BirdGravity);
+        _bird.SetGravity(_gameSettings.BirdGravity);
     }
 
     public void HandleUserInput()
@@ -32,7 +39,7 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     public void HandleRotation()
     {
-        _bird.HandleRotation(_gameConfig.GameSettings.BirdRotationAmount);
+        _bird.HandleRotation(_gameSettings.BirdRotationAmount);
     }
 
     public void HandleAutoJump()
@@ -41,7 +48,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         {
             if (Time.time > _nextJumpTime)
             {
-                _nextJumpTime = Time.time + _gameConfig.GameSettings.BirdAutoJumpDelayInSeconds;
+                _nextJumpTime = Time.time + _gameSettings.BirdAutoJumpDelayInSeconds;
                 Jump();
             }
         }
@@ -53,7 +60,46 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.transform.position = Vector3.zero;
     }
 
-    public void SetHeightOrigin(float y)
+    public void HandleHeightOrigin()
+    {
+        if (Time.time > _nextTimeToChangeHeightOrigin)
+        {
+            _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.BirdChangeHeightTimeDelay;
+
+            SetHeightOrigin(_nextHeightOrigin);
+
+            _bird.HideIndicators();
+
+            _isIndicatorActive = false;
+        }
+
+        if (!_isIndicatorActive && Time.time > _nextTimeToChangeHeightOrigin - 0.5f)
+        {
+            _isIndicatorActive = true;
+
+            var currentHeight = _nextHeightOrigin;
+            CalculateNextHeightOrigin();
+            var newHeight = _nextHeightOrigin;
+
+            var indicatorIndex = newHeight > currentHeight ? 0 : 1;
+            _bird.ShowIndicator(indicatorIndex);
+        }
+    }
+
+    private void CalculateNextHeightOrigin()
+    {
+        var randomizedHeightIndex = Random.Range(0, _gameSettings.BirdHeightPoints.Length);
+        if (_lastHeightIndex == randomizedHeightIndex)
+        {
+            randomizedHeightIndex =
+                (randomizedHeightIndex + 1) % _gameSettings.BirdHeightPoints.Length;
+        }
+        _lastHeightIndex = randomizedHeightIndex;
+
+        _nextHeightOrigin = _gameSettings.BirdHeightPoints[randomizedHeightIndex];
+    }
+
+    private void SetHeightOrigin(float y)
     {
         var pos = _heightOrigin.position;
         pos.y = y;
@@ -62,6 +108,6 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     private void Jump()
     {
-        _bird.Jump(_gameConfig.GameSettings.BirdJumpHeight);
+        _bird.Jump(_gameSettings.BirdJumpHeight);
     }
 }

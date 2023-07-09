@@ -6,6 +6,9 @@ public sealed class FlappyBirdView : MonoBehaviour
     public event Action<CollisionType> OnCollision;
 
     [SerializeField]
+    private Transform _rotationContent;
+
+    [SerializeField]
     private Rigidbody2D _rigidbody;
 
     [SerializeField]
@@ -13,6 +16,14 @@ public sealed class FlappyBirdView : MonoBehaviour
 
     [SerializeField]
     private ParticleSystem _jumpParticle;
+
+    [SerializeField]
+    private GameObject[] _indicators;
+
+    private void Awake()
+    {
+        HideIndicators();
+    }
 
     public void SetGravity(float amount)
     {
@@ -23,7 +34,21 @@ public sealed class FlappyBirdView : MonoBehaviour
     {
         var angle = _rigidbody.velocity.y * rotationAmount;
         angle = Math.Clamp(angle, -90, 90);
-        transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        _rotationContent.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+    }
+
+    public void ShowIndicator(int index)
+    {
+        for (int i = 0; i < _indicators.Length; i++)
+        {
+            var active = i == index;
+            _indicators[i].SetActive(active);
+        }
+    }
+
+    public void HideIndicators()
+    {
+        ShowIndicator(-1);
     }
 
     public void Jump(float height)
