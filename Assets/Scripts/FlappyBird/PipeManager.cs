@@ -121,6 +121,8 @@ public sealed class PipeManager
 
         var newPipe = SpawnPipe();
         newPipe.DisplayAsGhost();
+
+        _levelView.AudioPipeConstruction.PlayRandomSound();
     }
 
     public void MoveLastPipeVertically()

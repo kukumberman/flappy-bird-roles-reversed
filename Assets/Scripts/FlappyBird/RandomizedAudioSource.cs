@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public sealed class BirdSwingSounds : MonoBehaviour
+public sealed class RandomizedAudioSource : MonoBehaviour
 {
     [SerializeField]
     private AudioSource _audioSource;

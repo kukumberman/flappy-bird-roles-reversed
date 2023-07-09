@@ -10,10 +10,8 @@ public sealed class FlappyBirdController : MonoBehaviour
     [SerializeField]
     private Transform _heightOrigin;
 
-    [SerializeField]
-    private BirdSwingSounds _swingSounds;
-
     private FlappyBirdSettings _gameSettings;
+    private RandomizedAudioSource _swingSounds;
 
     private float _nextJumpTime;
 
@@ -28,6 +26,9 @@ public sealed class FlappyBirdController : MonoBehaviour
     public void Initialize(Context context)
     {
         _gameSettings = context.Get<ProjectGameConfig>().GameSettings;
+
+        var levelView = context.Get<LevelView>();
+        _swingSounds = levelView.AudioBirdSwing;
 
         _bird.SetGravity(_gameSettings.BirdGravity);
     }

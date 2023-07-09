@@ -101,12 +101,16 @@ namespace Project.States
             if (collisionType == CollisionType.Checkpoint)
             {
                 _scoreManager.Score += 1;
+
+                _levelView.AudioScore.PlayRandomSound();
             }
             else if (collisionType == CollisionType.Pipe || collisionType == CollisionType.Ground)
             {
                 _isAlive = false;
                 _scoreManager.ApplyMaxScoreIfGreater();
                 _birdController.View.ShowEyes(false);
+
+                _levelView.AudioBirdHit.PlayRandomSound();
 
                 _hudManager.ShowAdditional<GameFailureHudMediator>();
             }

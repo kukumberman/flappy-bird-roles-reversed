@@ -26,4 +26,4 @@ MonoBehaviour:
     PipeHorizontalSpeed: 5
     PipeConstructCooldown: 1
     PipeAutoConstructDistance: 2
-    PipeVerticalSmoothness01: 1
+    PipeVerticalSmoothness01: 0.2
