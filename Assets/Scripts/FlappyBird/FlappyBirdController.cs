@@ -71,6 +71,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.transform.position = _spawnPosition;
         _bird.ShowEyes(true);
         _bird.ResetRotation();
+        _bird.HideIndicators();
     }
 
     public void HandleHeightOrigin()
