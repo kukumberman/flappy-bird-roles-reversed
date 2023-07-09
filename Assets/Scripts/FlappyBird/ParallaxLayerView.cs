@@ -47,15 +47,27 @@ public sealed class ParallaxLayerView : MonoBehaviour
 
         _boundsManager.CalculateBounds();
 
-        var count = Mathf.CeilToInt(_boundsManager.Width / _horizontalGapSize) * 2;
+        var count = Mathf.CeilToInt(_boundsManager.Width / _horizontalGapSize) + 1;
+
+        count *= 2;
+
+        if (count < 5)
+        {
+            count = 5;
+        }
+
         for (int i = 0; i < count; i++)
         {
             SpawnNextRandomObject();
         }
+
+        Debug.Log($"{transform.name}: {count}");
     }
 
     public void DoUpdate()
     {
+        _boundsManager.CalculateBounds();
+
         for (int i = 0, length = _objects.Count; i < length; i++)
         {
             _objects[i].transform.position += _speed * Time.deltaTime * Vector3.right;
