@@ -2,7 +2,6 @@ using Game.Core;
 using Game.Managers;
 using Game.States;
 using Injection;
-using Project.Config;
 using UnityEngine;
 
 namespace Project.States
@@ -14,9 +13,6 @@ namespace Project.States
 
         [Inject]
         private Timer _timer;
-
-        [Inject]
-        private ProjectGameConfig _gameConfig;
 
         [Inject]
         private ScoreManager _scoreManager;
@@ -36,11 +32,13 @@ namespace Project.States
         {
             _pipeManager = new PipeManager();
             _context.Install(_pipeManager);
-            _context.ApplyInstall();
 
             _birdController = _levelView.BirdController;
             _birdController.Initialize(_context);
             _birdController.DoReset();
+
+            _context.Install(_birdController);
+            _context.ApplyInstall();
 
             _timer.TICK += Timer_TICK;
 

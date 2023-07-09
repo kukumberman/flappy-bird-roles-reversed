@@ -21,6 +21,8 @@ public sealed class PipeView : MonoBehaviour
     [SerializeField]
     private int _rotationAngleStep;
 
+    public bool IsSolid { get; private set; }
+
     public void RandomizeAngle()
     {
         var count = 360 / _rotationAngleStep;
@@ -50,11 +52,15 @@ public sealed class PipeView : MonoBehaviour
         }
 
         SetPipeMaterial(_solidMaterial);
+
+        IsSolid = true;
     }
 
     public void DisplayAsGhost()
     {
         SetPipeMaterial(_ghostMaterial);
+
+        IsSolid = false;
     }
 
     private void SetPipeMaterial(Material material)

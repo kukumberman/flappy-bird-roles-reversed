@@ -24,3 +24,6 @@ MonoBehaviour:
     BirdAutoJumpDelayInSeconds: 0.2
     PipeHorizontalGap: 5
     PipeHorizontalSpeed: 5
+    PipeConstructCooldown: 1
+    PipeAutoConstructDistance: 2
+    PipeVerticalSmoothness01: 1

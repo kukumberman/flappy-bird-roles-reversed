@@ -19,6 +19,9 @@ public sealed class PipeManager
     private Timer _timer;
 
     [Inject]
+    private FlappyBirdController _birdController;
+
+    [Inject]
     private ProjectGameConfig _gameConfig;
 
     private Camera _camera;
@@ -27,6 +30,10 @@ public sealed class PipeManager
     private Vector3 _bottomRight;
 
     private List<PipeView> _pipes = new();
+
+    private float _nextTimeWhenClickAllowed;
+
+    private float _pipeVerticalHeight;
 
     public void Initialize()
     {
@@ -87,9 +94,20 @@ public sealed class PipeManager
         }
 
         RemovePipesIfNeeded();
+
+        CalculateTimeToCollision();
     }
 
     public void HandleClick()
+    {
+        if (Time.time > _nextTimeWhenClickAllowed)
+        {
+            _nextTimeWhenClickAllowed = Time.time + _gameConfig.GameSettings.PipeConstructCooldown;
+            SpawnNextPipe();
+        }
+    }
+
+    private void SpawnNextPipe()
     {
         if (_pipes.Count == 0)
         {
@@ -121,7 +139,10 @@ public sealed class PipeManager
 
         point.y = Mathf.Clamp(point.y, min, max);
 
-        lastPipe.SetHeight(point.y);
+        var t01 = _gameConfig.GameSettings.PipeVerticalSmoothness01 * 50 * Time.deltaTime;
+        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, point.y, t01);
+
+        lastPipe.SetHeight(_pipeVerticalHeight);
     }
 
     private PipeView SpawnPipe()
@@ -165,6 +186,29 @@ public sealed class PipeManager
                 DestroyPipe(pipe);
                 _pipes.RemoveAt(i);
             }
+        }
+    }
+
+    private void CalculateTimeToCollision()
+    {
+        var x = _birdController.View.transform.position.x;
+        var firstPipeInFrontOfBird = _pipes.Find(pipe => pipe.transform.position.x > x);
+
+        if (firstPipeInFrontOfBird == null)
+        {
+            return;
+        }
+
+        if (firstPipeInFrontOfBird.IsSolid)
+        {
+            return;
+        }
+
+        var distance = firstPipeInFrontOfBird.transform.position.x - x;
+
+        if (distance < _gameConfig.GameSettings.PipeAutoConstructDistance)
+        {
+            HandleClick();
         }
     }
 
