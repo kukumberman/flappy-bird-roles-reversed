@@ -8,6 +8,9 @@ public sealed class PipeView : MonoBehaviour
     [SerializeField]
     private PipeBodyView _pipeBottom;
 
+    [SerializeField]
+    private ParticleSystem _particleSystem;
+
     [Space]
     [SerializeField]
     private Material _solidMaterial;
@@ -41,6 +44,11 @@ public sealed class PipeView : MonoBehaviour
 
     public void DisplayAsSolid()
     {
+        if (_particleSystem != null)
+        {
+            _particleSystem.Play();
+        }
+
         SetPipeMaterial(_solidMaterial);
     }
 

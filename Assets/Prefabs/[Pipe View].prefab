@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8886282366804132352}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &8886282366447638837
 CircleCollider2D:
@@ -91,6 +91,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7763199800996472890}
   - {fileID: 8886282366916170117}
   - {fileID: 8886282367162785470}
   - {fileID: 8886282366447638827}
@@ -111,6 +112,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pipeTop: {fileID: 3968233033008560048}
   _pipeBottom: {fileID: 7730032300607865055}
+  _particleSystem: {fileID: 7763199800996472893}
   _solidMaterial: {fileID: 2100000, guid: 7deebd5db0e5d2747994a106a515b5b7, type: 2}
   _ghostMaterial: {fileID: 2100000, guid: a80356a4cb2a1a34e9156800a3ae9a8b, type: 2}
   _rotationAngleStep: 30
@@ -148,7 +150,7 @@ Transform:
   - {fileID: 1730220123099424799}
   - {fileID: 8886282367496009654}
   m_Father: {fileID: 8886282366804132352}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &8886282366916170118
 BoxCollider2D:
@@ -237,7 +239,7 @@ Transform:
   - {fileID: 7287066318929290498}
   - {fileID: 8886282367818313138}
   m_Father: {fileID: 8886282366804132352}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &8886282367162785471
 BoxCollider2D:
@@ -627,4 +629,47 @@ Transform:
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 6d4d67ba2ca9ae6458726c3c7e343094, type: 3}
   m_PrefabInstance: {fileID: 7109606322152342249}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8094243189805829547
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 8886282366804132352}
+    m_Modifications:
+    - target: {fileID: 2011114921940968849, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2011114921940968849, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2011114921940968849, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2011114921940968849, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2011114921940968849, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2011114921940968852, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+      propertyPath: m_Name
+      value: Place Pipe Particle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+--- !u!4 &7763199800996472890 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2011114921940968849, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+  m_PrefabInstance: {fileID: 8094243189805829547}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &7763199800996472893 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 2011114921940968854, guid: b6c7a64a62f2d2f4aabe90bbbce96a18, type: 3}
+  m_PrefabInstance: {fileID: 8094243189805829547}
   m_PrefabAsset: {fileID: 0}
