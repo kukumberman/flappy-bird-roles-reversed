@@ -8,6 +8,12 @@ public sealed class FlappyBirdView : MonoBehaviour
     [SerializeField]
     private Rigidbody2D _rigidbody;
 
+    [SerializeField]
+    private Animator _animator;
+
+    [SerializeField]
+    private ParticleSystem _jumpParticle;
+
     public void SetGravity(float amount)
     {
         _rigidbody.gravityScale = amount;
@@ -22,6 +28,15 @@ public sealed class FlappyBirdView : MonoBehaviour
 
     public void Jump(float height)
     {
+        if (_jumpParticle != null)
+        {
+            _jumpParticle.Clear();
+            _jumpParticle.Play();
+        }
+        if (_animator != null)
+        {
+            _animator.SetTrigger("doHop");
+        }
         _rigidbody.velocity = Vector2.up * height;
     }
 
