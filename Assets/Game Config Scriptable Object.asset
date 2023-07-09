@@ -21,6 +21,6 @@ MonoBehaviour:
     - 3
     - -3
     BirdChangeHeightTimeDelay: 2
-    BirdAutoJumpDelayInSeconds: 0.5
+    BirdAutoJumpDelayInSeconds: 0.2
     PipeHorizontalGap: 5
     PipeHorizontalSpeed: 5
