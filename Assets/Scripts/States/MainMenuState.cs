@@ -1,11 +1,38 @@
+using Game.Core;
+using Game.Managers;
 using Game.States;
+using Injection;
 
 namespace Project.States
 {
     public sealed class MainMenuState : GameState
     {
-        public override void Initialize() { }
+        [Inject]
+        private HudManager _hudManager;
 
-        public override void Dispose() { }
+        [Inject]
+        private Timer _timer;
+
+        [Inject]
+        private FlappyBirdController _birdController;
+
+        public override void Initialize()
+        {
+            _hudManager.ShowAdditional<MenuHudMediator>();
+
+            _timer.TICK += Timer_TICK;
+        }
+
+        public override void Dispose()
+        {
+            _hudManager.HideAdditional<MenuHudMediator>();
+
+            _timer.TICK -= Timer_TICK;
+        }
+
+        private void Timer_TICK()
+        {
+            _birdController.HandleAutoJump();
+        }
     }
 }

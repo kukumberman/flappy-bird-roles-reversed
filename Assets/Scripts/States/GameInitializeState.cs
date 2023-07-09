@@ -36,6 +36,13 @@ namespace Project.States
             _context.Install(config);
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
+
+            var _birdController = _context.Get<LevelView>().BirdController;
+            _birdController.Initialize(_context);
+            _birdController.DoReset();
+
+            _context.Install(_birdController);
+
             _context.ApplyInstall();
 
             var nextState = GetNextState();

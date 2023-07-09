@@ -18,6 +18,7 @@ public sealed class GameFailureHudModel : Observable
 public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 {
     public event Action OnRetryButtonClicked;
+    public event Action OnMenuButtonClicked;
 
     [SerializeField]
     private Text _txtScore;
@@ -28,14 +29,19 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     [SerializeField]
     private Button _btnRetry;
 
+    [SerializeField]
+    private Button _btnMenu;
+
     protected override void OnEnable()
     {
         _btnRetry.onClick.AddListener(ButtonRetryClickHandler);
+        _btnMenu.onClick.AddListener(ButtonMenuClickHandler);
     }
 
     protected override void OnDisable()
     {
         _btnRetry.onClick.RemoveListener(ButtonRetryClickHandler);
+        _btnMenu.onClick.RemoveListener(ButtonMenuClickHandler);
     }
 
     protected override void OnModelChanged(GameFailureHudModel model)
@@ -47,6 +53,11 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     private void ButtonRetryClickHandler()
     {
         OnRetryButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonMenuClickHandler()
+    {
+        OnMenuButtonClicked.SafeInvoke();
     }
 }
 
@@ -63,6 +74,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     protected override void Show()
     {
         _view.OnRetryButtonClicked += View_OnRetryButtonClicked;
+        _view.OnMenuButtonClicked += View_OnMenuButtonClicked;
 
         _viewModel = new GameFailureHudModel
         {
@@ -76,10 +88,16 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     protected override void Hide()
     {
         _view.OnRetryButtonClicked -= View_OnRetryButtonClicked;
+        _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
     }
 
     private void View_OnRetryButtonClicked()
     {
         _gameStateManager.SwitchToState(new GameplayState());
+    }
+
+    private void View_OnMenuButtonClicked()
+    {
+        _gameStateManager.SwitchToState(new MainMenuState());
     }
 }

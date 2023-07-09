@@ -42,6 +42,11 @@ public sealed class FlappyBirdView : MonoBehaviour
         _rotationContent.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
+    public void ResetRotation()
+    {
+        _rotationContent.rotation = Quaternion.AngleAxis(0, Vector3.forward);
+    }
+
     public void ShowIndicator(int index)
     {
         for (int i = 0; i < _indicators.Length; i++)

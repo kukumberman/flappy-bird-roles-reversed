@@ -23,7 +23,9 @@ namespace Project.States
         [Inject]
         private Context _context;
 
+        [Inject]
         private FlappyBirdController _birdController;
+
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
@@ -33,11 +35,6 @@ namespace Project.States
             _pipeManager = new PipeManager();
             _context.Install(_pipeManager);
 
-            _birdController = _levelView.BirdController;
-            _birdController.Initialize(_context);
-            _birdController.DoReset();
-
-            _context.Install(_birdController);
             _context.ApplyInstall();
 
             _timer.TICK += Timer_TICK;
@@ -49,6 +46,8 @@ namespace Project.States
             _scoreManager.Score = 0;
 
             _hudManager.ShowAdditional<GameplayHudMediator>();
+
+            _birdController.DoReset();
         }
 
         public override void Dispose()
@@ -64,6 +63,8 @@ namespace Project.States
             _timer.TICK -= Timer_TICK;
 
             _pipeManager.Dispose();
+
+            _birdController.DoReset();
         }
 
         private void Timer_TICK()
