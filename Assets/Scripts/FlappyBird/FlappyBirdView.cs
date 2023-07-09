@@ -20,9 +20,14 @@ public sealed class FlappyBirdView : MonoBehaviour
     [SerializeField]
     private GameObject[] _indicators;
 
+    [SerializeField]
+    private GameObject _eyeDefault,
+        _eyesDead;
+
     private void Awake()
     {
         HideIndicators();
+        ShowEyes(true);
     }
 
     public void SetGravity(float amount)
@@ -63,6 +68,12 @@ public sealed class FlappyBirdView : MonoBehaviour
             _animator.SetTrigger("doHop");
         }
         _rigidbody.velocity = Vector2.up * height;
+    }
+
+    public void ShowEyes(bool active)
+    {
+        _eyeDefault.SetActive(active);
+        _eyesDead.SetActive(!active);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

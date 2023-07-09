@@ -46,7 +46,7 @@ namespace Project.States
 
             _pipeManager.Initialize();
 
-            _birdController.Bird.OnCollision += Bird_OnCollision;
+            _birdController.View.OnCollision += Bird_OnCollision;
 
             _scoreManager.Score = 0;
 
@@ -61,7 +61,7 @@ namespace Project.States
             }
             _hudManager.HideAdditional<GameplayHudMediator>();
 
-            _birdController.Bird.OnCollision -= Bird_OnCollision;
+            _birdController.View.OnCollision -= Bird_OnCollision;
 
             _timer.TICK -= Timer_TICK;
 
@@ -108,6 +108,8 @@ namespace Project.States
             {
                 _isAlive = false;
                 _scoreManager.ApplyMaxScoreIfGreater();
+                _birdController.View.ShowEyes(false);
+
                 _hudManager.ShowAdditional<GameFailureHudMediator>();
             }
         }
