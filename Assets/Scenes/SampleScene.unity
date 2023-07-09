@@ -338,7 +338,6 @@ GameObject:
   - component: {fileID: 476475796}
   - component: {fileID: 476475794}
   - component: {fileID: 476475798}
-  - component: {fileID: 476475801}
   m_Layer: 0
   m_Name: '[Flappy Bird]'
   m_TagString: Untagged
@@ -375,7 +374,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 476475793}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -436,24 +435,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _bird: {fileID: 476475794}
   _heightOrigin: {fileID: 992696457}
---- !u!114 &476475801
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 476475793}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 392744f5ccbc6cf4d9e93171c16bb725, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _audioSource: {fileID: 0}
-  _clips:
-  - {fileID: 8300000, guid: a0878a69494187b4187554a8ab6de831, type: 3}
-  - {fileID: 8300000, guid: 23fae6d0f8754bb4ba01cd5a5778a582, type: 3}
-  - {fileID: 8300000, guid: 2c8862f32ea77934db721a547428df0e, type: 3}
-  - {fileID: 8300000, guid: 18f94250752013a4c80d62164c8ce595, type: 3}
 --- !u!1 &602402385
 GameObject:
   m_ObjectHideFlags: 0
@@ -1011,7 +992,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 992696456}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

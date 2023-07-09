@@ -20,6 +20,13 @@ public sealed class PipeBodyView : MonoBehaviour
         return point;
     }
 
+    public void Rotate(float angle)
+    {
+        var angles = _meshRenderer.transform.eulerAngles;
+        angles.y = angle;
+        _meshRenderer.transform.eulerAngles = angles;
+    }
+
     private void OnDrawGizmos()
     {
         if (_boxCollider != null)

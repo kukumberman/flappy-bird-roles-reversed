@@ -29,7 +29,8 @@ public sealed class PipeView : MonoBehaviour
         var randomizedStep = Random.Range(0, count);
         var angle = randomizedStep * _rotationAngleStep;
 
-        transform.rotation = Quaternion.AngleAxis(angle, Vector3.up);
+        _pipeTop.Rotate(angle);
+        _pipeTop.Rotate(angle);
     }
 
     public void SetHeight(float y)

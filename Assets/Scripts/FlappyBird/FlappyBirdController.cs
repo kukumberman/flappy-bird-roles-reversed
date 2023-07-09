@@ -21,7 +21,14 @@ public sealed class FlappyBirdController : MonoBehaviour
     private float _nextHeightOrigin;
     private bool _isIndicatorActive;
 
+    private Vector3 _spawnPosition;
+
     public FlappyBirdView View => _bird;
+
+    private void Awake()
+    {
+        _spawnPosition = _heightOrigin.position;
+    }
 
     public void Initialize(Context context)
     {
@@ -60,8 +67,8 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     public void DoReset()
     {
-        _heightOrigin.position = Vector3.zero;
-        _bird.transform.position = Vector3.zero;
+        _heightOrigin.position = _spawnPosition;
+        _bird.transform.position = _spawnPosition;
         _bird.ShowEyes(true);
     }
 
