@@ -10,6 +10,9 @@ public sealed class FlappyBirdController : MonoBehaviour
     [SerializeField]
     private Transform _heightOrigin;
 
+    [SerializeField]
+    private BirdSwingSounds _swingSounds;
+
     private FlappyBirdSettings _gameSettings;
 
     private float _nextJumpTime;
@@ -110,5 +113,7 @@ public sealed class FlappyBirdController : MonoBehaviour
     private void Jump()
     {
         _bird.Jump(_gameSettings.BirdJumpHeight);
+
+        _swingSounds.PlayRandomSound();
     }
 }
