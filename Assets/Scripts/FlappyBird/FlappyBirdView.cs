@@ -75,8 +75,14 @@ public sealed class FlappyBirdView : MonoBehaviour
         _rigidbody.velocity = Vector2.up * height;
     }
 
+    //driko: I added the animation trigger for hitting the pipe because I noticed it should be triggered when you collide with the pipe.
+    //If I hardcoded it, could you please relocate it?
     public void ShowEyes(bool active)
     {
+        if (_animator != null)
+        {
+            _animator.SetTrigger("hitPipe");
+        }
         _eyeDefault.SetActive(active);
         _eyesDead.SetActive(!active);
     }
