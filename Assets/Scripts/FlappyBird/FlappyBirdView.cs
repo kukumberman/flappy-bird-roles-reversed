@@ -18,6 +18,9 @@ public sealed class FlappyBirdView : MonoBehaviour
     private ParticleSystem _jumpParticle;
 
     [SerializeField]
+    private ParticleSystem _stunParticle;
+
+    [SerializeField]
     private GameObject[] _indicators;
 
     [SerializeField]
@@ -79,9 +82,21 @@ public sealed class FlappyBirdView : MonoBehaviour
     //If I hardcoded it, could you please relocate it?
     public void ShowEyes(bool active)
     {
-        if (_animator != null)
+        if (_animator != null && !active)
         {
-            _animator.SetTrigger("hitPipe");
+            _animator.SetTrigger("hitPipe");   
+        }
+        if (_stunParticle != null)
+        {
+            if (!active)
+            {
+                _stunParticle.Play();
+            }
+            else
+            {
+                _stunParticle.Clear();
+                _stunParticle.Stop();
+            }
         }
         _eyeDefault.SetActive(active);
         _eyesDead.SetActive(!active);
