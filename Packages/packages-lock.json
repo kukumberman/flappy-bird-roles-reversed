@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.frecre.easy-shortcut-lock-inspector": {
+      "version": "https://github.com/SolidAlloy/EasyShortcutLockInspector.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "5ef45e3c79cd5160efe093aa65dbb8b2b64bb6a1"
+    },
     "com.kukumberman.unity-core-template": {
       "version": "https://github.com/kukumberman/Unity-Core-Template.git",
       "depth": 0,
