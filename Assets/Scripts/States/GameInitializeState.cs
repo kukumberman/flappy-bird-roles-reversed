@@ -44,6 +44,10 @@ namespace Project.States
 #if UNITY_WEBGL && !UNITY_EDITOR
             GameModel.CurrentSaveSystem = new WebglSaveSystem();
 #endif
+            if (config.GameSettings.UseSecuredSave)
+            {
+                GameModel.CurrentSaveEncoderDecoder = new Base64SaveEncoderDecoder();
+            }
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
             _context.Install(config);
