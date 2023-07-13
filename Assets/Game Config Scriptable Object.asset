@@ -27,3 +27,4 @@ MonoBehaviour:
     PipeConstructCooldown: 1
     PipeAutoConstructDistance: 2
     PipeVerticalSmoothness01: 0.2
+    AudioEnabledByDefault: 1

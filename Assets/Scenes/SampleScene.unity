@@ -6367,6 +6367,7 @@ GameObject:
   - component: {fileID: 1914212480}
   - component: {fileID: 1914212479}
   - component: {fileID: 1914212484}
+  - component: {fileID: 1914212485}
   m_Layer: 0
   m_Name: '[Start Behaviour]'
   m_TagString: Untagged
@@ -6466,6 +6467,19 @@ MonoBehaviour:
   AudioScore: {fileID: 451228374}
   AudioPipeConstruction: {fileID: 602402387}
   ParallaxManager: {fileID: 15977746}
+--- !u!114 &1914212485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1914212478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4acb9308aab1306438bbe844bb5ee4a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioMixer: {fileID: 24100000, guid: ad527e87244be6244b8185524a594b6d, type: 2}
 --- !u!1 &1918687983
 GameObject:
   m_ObjectHideFlags: 0
@@ -6608,7 +6622,7 @@ AudioSource:
   m_GameObject: {fileID: 1918687983}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7562513851427674931, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   m_audioClip: {fileID: 8300000, guid: d70e00547f5d0224da537294afee1ffa, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.1

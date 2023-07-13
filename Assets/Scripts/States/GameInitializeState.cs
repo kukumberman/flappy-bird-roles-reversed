@@ -26,6 +26,9 @@ namespace Project.States
         [Inject]
         private GameView _gameView;
 
+        [Inject]
+        private AudioManager _audioManager;
+
         public override void Initialize()
         {
             var config = new ProjectGameConfig();
@@ -56,6 +59,8 @@ namespace Project.States
             _context.Install(birdController);
 
             _context.ApplyInstall();
+
+            _audioManager.ChangeVolume(gameModel.IsAudioEnabled);
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);
