@@ -25,14 +25,14 @@ public sealed class WebglSafety : MonoBehaviour
 #if !UNITY_WEBGL
         OnValidated.Invoke();
         return;
-#endif
-
+#else
         Validate();
 
         if (_isValid)
         {
             OnValidated.Invoke();
         }
+#endif
     }
 
     [ContextMenu(nameof(Validate))]
@@ -56,7 +56,8 @@ public sealed class WebglSafety : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
         return GetWindowLocationAsJson();
-#endif
+#else
         return _testJson;
+#endif
     }
 }
