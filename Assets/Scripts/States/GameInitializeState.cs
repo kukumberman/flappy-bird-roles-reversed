@@ -41,6 +41,9 @@ namespace Project.States
                 config = JsonConvert.DeserializeObject<ProjectGameConfig>(_game.Config.text);
             }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+            GameModel.CurrentSaveSystem = new WebglSaveSystem();
+#endif
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
             _context.Install(config);

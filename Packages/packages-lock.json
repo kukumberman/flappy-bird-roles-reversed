@@ -14,7 +14,7 @@
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.1.0"
       },
-      "hash": "97403bb6146e564d33378e0d9e75e0016a19ca94"
+      "hash": "b1826256043f3776981e2a2a62c5a39a7b46e72b"
     },
     "com.unity.collab-proxy": {
       "version": "2.0.0",
