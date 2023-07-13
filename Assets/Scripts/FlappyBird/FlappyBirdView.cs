@@ -82,9 +82,16 @@ public sealed class FlappyBirdView : MonoBehaviour
     //If I hardcoded it, could you please relocate it?
     public void ShowEyes(bool active)
     {
-        if (_animator != null && !active)
+        if (_animator != null)
         {
-            _animator.SetTrigger("hitPipe");   
+            if (!active)
+            {
+                _animator.SetTrigger("hitPipe");
+            }
+            else
+            {
+                _animator.SetTrigger("idle");
+            }
         }
         if (_stunParticle != null)
         {
