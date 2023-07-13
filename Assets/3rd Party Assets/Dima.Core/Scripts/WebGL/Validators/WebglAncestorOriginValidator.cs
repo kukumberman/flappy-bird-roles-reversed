@@ -14,9 +14,12 @@ public sealed class WebglAncestorOriginValidator : MonoBehaviour, IWebglLocation
     {
         if (!jsonObject.TryGetValue("ancestorOrigins", out var ancestorOriginsToken))
         {
-            return false;
+            // https://developer.mozilla.org/en-US/docs/Web/API/Location/ancestorOrigins
+            // not supported in Firefox
+            // allow user to play in this case
+            return true;
         }
-        
+
         var ancestorOrigins = ancestorOriginsToken.ToObject<JObject>();
 
         var indexAsKey = _index.ToString();
