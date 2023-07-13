@@ -9,6 +9,7 @@ public sealed class FlappyBirdSettings
     public float[] BirdHeightPoints;
     public float BirdChangeHeightTimeDelay;
     public float BirdAutoJumpDelayInSeconds;
+    public float PipeVerticalGap;
     public float PipeHorizontalGap;
     public float PipeHorizontalSpeed;
     public float PipeConstructCooldown;

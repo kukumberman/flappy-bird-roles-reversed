@@ -23,6 +23,13 @@ public sealed class PipeView : MonoBehaviour
 
     public bool IsSolid { get; private set; }
 
+    public void SetVerticalGap(float size)
+    {
+        var halfSize = size * 0.5f;
+        _pipeTop.transform.localPosition = Vector3.up * halfSize;
+        _pipeBottom.transform.localPosition = Vector3.down * halfSize;
+    }
+
     public void RandomizeAngle()
     {
         var count = 360 / _rotationAngleStep;

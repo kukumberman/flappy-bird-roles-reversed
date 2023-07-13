@@ -140,6 +140,7 @@ public sealed class PipeManager
             _levelView.PipeParent.transform
         );
         pipe.RandomizeAngle();
+        pipe.SetVerticalGap(_gameConfig.GameSettings.PipeVerticalGap);
         _pipes.Add(pipe);
         return pipe;
     }
