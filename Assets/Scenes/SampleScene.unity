@@ -519,7 +519,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1918687985}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &451228374
 MonoBehaviour:
@@ -635,7 +635,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &476475798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,7 +680,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1918687985}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &602402387
 MonoBehaviour:
@@ -699,6 +699,54 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 38f92451e9a60a744a4e07336085f6e6, type: 3}
   - {fileID: 8300000, guid: 48d778b18c6b11e41b47b25f7a423108, type: 3}
   - {fileID: 8300000, guid: 8b4e398fdd034c4418a1f142d0e4e73c, type: 3}
+--- !u!1 &642025496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642025497}
+  - component: {fileID: 642025498}
+  m_Layer: 0
+  m_Name: Bird Ground Hit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &642025497
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642025496}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1918687985}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &642025498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642025496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 392744f5ccbc6cf4d9e93171c16bb725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioSource: {fileID: 1918687984}
+  _clips:
+  - {fileID: 8300000, guid: 773b4b0a1fb4afa4eb5c6a9bc69f9557, type: 3}
+  - {fileID: 8300000, guid: b77e00da134b6e046a9db808ddc49461, type: 3}
 --- !u!1 &662732840
 GameObject:
   m_ObjectHideFlags: 0
@@ -937,7 +985,7 @@ GameObject:
   - component: {fileID: 866103063}
   - component: {fileID: 866103064}
   m_Layer: 0
-  m_Name: Bird Hit
+  m_Name: Bird Pipe Hit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6463,7 +6511,8 @@ MonoBehaviour:
   - {fileID: 8886282366804132359, guid: 2be647aeb7d217348a4ae2f715a4e65a, type: 3}
   PipeParent: {fileID: 2029833859}
   AudioBirdSwing: {fileID: 662732842}
-  AudioBirdHit: {fileID: 866103064}
+  AudioBirdPipeHit: {fileID: 866103064}
+  AudioBirdGroundHit: {fileID: 642025498}
   AudioScore: {fileID: 451228374}
   AudioPipeConstruction: {fileID: 602402387}
   ParallaxManager: {fileID: 15977746}
@@ -6608,6 +6657,7 @@ Transform:
   m_Children:
   - {fileID: 662732841}
   - {fileID: 866103063}
+  - {fileID: 642025497}
   - {fileID: 451228373}
   - {fileID: 602402386}
   m_Father: {fileID: 0}

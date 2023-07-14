@@ -9,7 +9,8 @@ public sealed class LevelView : MonoBehaviour
 
     [Header("Audio")]
     public RandomizedAudioSource AudioBirdSwing;
-    public RandomizedAudioSource AudioBirdHit;
+    public RandomizedAudioSource AudioBirdPipeHit;
+    public RandomizedAudioSource AudioBirdGroundHit;
     public RandomizedAudioSource AudioScore;
     public RandomizedAudioSource AudioPipeConstruction;
 

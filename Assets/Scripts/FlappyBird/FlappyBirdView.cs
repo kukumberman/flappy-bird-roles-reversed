@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DG.Tweening;
 
 public sealed class FlappyBirdView : MonoBehaviour
 {
@@ -27,6 +28,8 @@ public sealed class FlappyBirdView : MonoBehaviour
     private GameObject _eyeDefault,
         _eyesDead;
 
+    private Tweener _tween;
+
     private void Awake()
     {
         HideIndicators();
@@ -45,9 +48,28 @@ public sealed class FlappyBirdView : MonoBehaviour
         _rotationContent.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 
+    public void RotateSmoothlyToZero(float duration)
+    {
+        if (_tween != null)
+        {
+            _tween.Kill();
+        }
+        _tween = _rotationContent.DORotate(Vector3.zero, duration);
+    }
+
     public void ResetRotation()
     {
         _rotationContent.rotation = Quaternion.AngleAxis(0, Vector3.forward);
+
+        if (_tween != null)
+        {
+            _tween.Kill();
+        }
+    }
+
+    public void DoKnockback(Vector2 force)
+    {
+        _rigidbody.velocity = force;
     }
 
     public void ShowIndicator(int index)

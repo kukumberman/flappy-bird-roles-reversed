@@ -2,6 +2,7 @@ using Game.Core;
 using Game.Managers;
 using Game.States;
 using Injection;
+using Project.Config;
 using UnityEngine;
 
 namespace Project.States
@@ -29,9 +30,14 @@ namespace Project.States
         [Inject]
         private FlappyBirdController _birdController;
 
+        [Inject]
+        private ProjectGameConfig _gameConfig;
+
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
+
+        private bool _isGrounded = false;
 
         public override void Initialize()
         {
@@ -72,7 +78,10 @@ namespace Project.States
 
         private void Timer_TICK()
         {
-            _birdController.HandleRotation();
+            if (!_isGrounded)
+            {
+                _birdController.HandleRotation();
+            }
 
             if (_isAlive)
             {
@@ -99,6 +108,15 @@ namespace Project.States
 
         private void Bird_OnCollision(CollisionType collisionType)
         {
+            if (!_isAlive && collisionType == CollisionType.Ground)
+            {
+                _isGrounded = true;
+                _birdController.View.RotateSmoothlyToZero(
+                    _gameConfig.GameSettings.BirdRotationTweenDuration
+                );
+                _levelView.AudioBirdGroundHit.PlayRandomSound();
+            }
+
             if (!_isAlive)
             {
                 return;
@@ -110,13 +128,14 @@ namespace Project.States
 
                 _levelView.AudioScore.PlayRandomSound();
             }
-            else if (collisionType == CollisionType.Pipe || collisionType == CollisionType.Ground)
+            else if (collisionType == CollisionType.Pipe)
             {
                 _isAlive = false;
                 _scoreManager.ApplyMaxScoreIfGreater();
                 _birdController.View.ShowEyes(false);
+                _birdController.View.DoKnockback(_gameConfig.GameSettings.BirdKnockbackForce);
 
-                _levelView.AudioBirdHit.PlayRandomSound();
+                _levelView.AudioBirdPipeHit.PlayRandomSound();
 
                 _hudManager.ShowAdditional<GameFailureHudMediator>();
             }

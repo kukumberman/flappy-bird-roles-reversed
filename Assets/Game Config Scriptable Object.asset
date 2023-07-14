@@ -22,6 +22,8 @@ MonoBehaviour:
     - -3
     BirdChangeHeightTimeDelay: 2
     BirdAutoJumpDelayInSeconds: 0.2
+    BirdKnockbackForce: {x: -2, y: 5}
+    BirdRotationTweenDuration: 0.2
     PipeVerticalGap: 4.6
     PipeHorizontalGap: 5
     PipeHorizontalSpeed: 5

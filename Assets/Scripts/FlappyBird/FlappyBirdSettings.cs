@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 [Serializable]
 public sealed class FlappyBirdSettings
@@ -9,6 +10,8 @@ public sealed class FlappyBirdSettings
     public float[] BirdHeightPoints;
     public float BirdChangeHeightTimeDelay;
     public float BirdAutoJumpDelayInSeconds;
+    public Vector2 BirdKnockbackForce;
+    public float BirdRotationTweenDuration;
     public float PipeVerticalGap;
     public float PipeHorizontalGap;
     public float PipeHorizontalSpeed;

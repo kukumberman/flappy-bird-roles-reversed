@@ -12,6 +12,10 @@ public sealed class RandomizedAudioSource : MonoBehaviour
 
     public void PlayRandomSound()
     {
+        if (_clips.Length == 0)
+        {
+            return;
+        }
         var randomizedIndex = Random.Range(0, _clips.Length);
         if (_lastRandomizedIndex == randomizedIndex)
         {
