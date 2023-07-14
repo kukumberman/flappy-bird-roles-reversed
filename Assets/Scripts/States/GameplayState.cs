@@ -99,11 +99,6 @@ namespace Project.States
         private void HandleMouseInput()
         {
             _pipeManager.MoveLastPipeVertically();
-
-            if (Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                _pipeManager.HandleClick();
-            }
         }
 
         private void Bird_OnCollision(CollisionType collisionType)

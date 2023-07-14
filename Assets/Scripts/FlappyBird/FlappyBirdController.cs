@@ -21,13 +21,22 @@ public sealed class FlappyBirdController : MonoBehaviour
     private float _nextHeightOrigin;
     private bool _isIndicatorActive;
 
-    private Vector3 _spawnPosition;
-
     public FlappyBirdView View => _bird;
 
-    private void Awake()
+    private void OnDrawGizmos()
     {
-        _spawnPosition = _heightOrigin.position;
+        if (_gameSettings != null)
+        {
+            Gizmos.color = Color.black;
+
+            var position = new Vector3(transform.position.x, 0, 0);
+
+            for (int i = 0, length = _gameSettings.BirdHeightPoints.Length; i < length; i++)
+            {
+                position.y = _gameSettings.BirdHeightPoints[i];
+                Gizmos.DrawWireSphere(position, 0.5f);
+            }
+        }
     }
 
     public void Initialize(Context context)
@@ -38,14 +47,6 @@ public sealed class FlappyBirdController : MonoBehaviour
         _swingSounds = levelView.AudioBirdSwing;
 
         _bird.SetGravity(_gameSettings.BirdGravity);
-    }
-
-    public void HandleUserInput()
-    {
-        if (Input.GetKeyDown(KeyCode.Mouse0))
-        {
-            Jump();
-        }
     }
 
     public void HandleRotation()
@@ -67,8 +68,11 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     public void DoReset()
     {
-        _heightOrigin.position = _spawnPosition;
-        _bird.transform.position = _spawnPosition;
+        _lastHeightIndex = _gameSettings.StartHeightIndex;
+        var height = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
+        var position = new Vector3(_heightOrigin.position.x, height);
+        _heightOrigin.position = position;
+        _bird.transform.position = position;
         _bird.ShowEyes(true);
         _bird.ResetRotation();
         _bird.HideIndicators();
@@ -102,15 +106,20 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     private void CalculateNextHeightOrigin()
     {
-        var randomizedHeightIndex = Random.Range(0, _gameSettings.BirdHeightPoints.Length);
-        if (_lastHeightIndex == randomizedHeightIndex)
+        if (_lastHeightIndex == 0)
         {
-            randomizedHeightIndex =
-                (randomizedHeightIndex + 1) % _gameSettings.BirdHeightPoints.Length;
+            _lastHeightIndex += 1;
         }
-        _lastHeightIndex = randomizedHeightIndex;
+        else if (_lastHeightIndex == _gameSettings.BirdHeightPoints.Length - 1)
+        {
+            _lastHeightIndex -= 1;
+        }
+        else
+        {
+            _lastHeightIndex += Random.Range(0, 1f) > 0.5f ? 1 : -1;
+        }
 
-        _nextHeightOrigin = _gameSettings.BirdHeightPoints[randomizedHeightIndex];
+        _nextHeightOrigin = _gameSettings.BirdHeightPoints[_lastHeightIndex];
     }
 
     private void SetHeightOrigin(float y)

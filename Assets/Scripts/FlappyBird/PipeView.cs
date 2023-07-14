@@ -9,6 +9,9 @@ public sealed class PipeView : MonoBehaviour
     private PipeBodyView _pipeBottom;
 
     [SerializeField]
+    private BoxCollider2D _boxTriggerCollider;
+
+    [SerializeField]
     private ParticleSystem _particleSystem;
 
     [Space]
@@ -28,6 +31,10 @@ public sealed class PipeView : MonoBehaviour
         var halfSize = size * 0.5f;
         _pipeTop.transform.localPosition = Vector3.up * halfSize;
         _pipeBottom.transform.localPosition = Vector3.down * halfSize;
+
+        var colliderSize = _boxTriggerCollider.size;
+        colliderSize.y = size;
+        _boxTriggerCollider.size = colliderSize;
     }
 
     public void RandomizeAngle()

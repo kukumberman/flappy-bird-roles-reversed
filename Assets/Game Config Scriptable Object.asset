@@ -16,9 +16,10 @@ MonoBehaviour:
     BirdJumpHeight: 5
     BirdRotationAmount: 10
     BirdGravity: 2
+    StartHeightIndex: 1
     BirdHeightPoints:
-    - 0
     - 3
+    - 0
     - -3
     BirdChangeHeightTimeDelay: 2
     BirdAutoJumpDelayInSeconds: 0.2
@@ -27,7 +28,6 @@ MonoBehaviour:
     PipeVerticalGap: 4.6
     PipeHorizontalGap: 5
     PipeHorizontalSpeed: 5
-    PipeConstructCooldown: 1
     PipeAutoConstructDistance: 2
     PipeVerticalSmoothness01: 0.2
     AudioEnabledByDefault: 1

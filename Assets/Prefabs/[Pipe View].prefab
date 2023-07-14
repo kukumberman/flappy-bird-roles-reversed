@@ -122,6 +122,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pipeTop: {fileID: 3968233033008560048}
   _pipeBottom: {fileID: 7730032300607865055}
+  _boxTriggerCollider: {fileID: 742019664075067431}
   _particleSystem: {fileID: 7763199800996472893}
   _solidMaterial: {fileID: 2100000, guid: 7deebd5db0e5d2747994a106a515b5b7, type: 2}
   _ghostMaterial: {fileID: 2100000, guid: a80356a4cb2a1a34e9156800a3ae9a8b, type: 2}

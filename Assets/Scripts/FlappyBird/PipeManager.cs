@@ -26,8 +26,6 @@ public sealed class PipeManager
 
     private List<PipeView> _pipes = new();
 
-    private float _nextTimeWhenClickAllowed;
-
     private float _pipeVerticalHeight;
 
     private BoundsManager _boundsManager;
@@ -77,15 +75,6 @@ public sealed class PipeManager
         RemovePipesIfNeeded();
 
         CalculateTimeToCollision();
-    }
-
-    public void HandleClick()
-    {
-        if (Time.time > _nextTimeWhenClickAllowed)
-        {
-            _nextTimeWhenClickAllowed = Time.time + _gameConfig.GameSettings.PipeConstructCooldown;
-            SpawnNextPipe();
-        }
     }
 
     private void SpawnNextPipe()
@@ -166,6 +155,7 @@ public sealed class PipeManager
 
         if (firstPipeInFrontOfBird == null)
         {
+            SpawnNextPipe();
             return;
         }
 
@@ -178,7 +168,7 @@ public sealed class PipeManager
 
         if (distance < _gameConfig.GameSettings.PipeAutoConstructDistance)
         {
-            HandleClick();
+            SpawnNextPipe();
         }
     }
 
