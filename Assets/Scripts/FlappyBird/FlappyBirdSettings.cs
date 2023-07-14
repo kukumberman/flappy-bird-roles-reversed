@@ -18,6 +18,7 @@ public sealed class FlappyBirdSettings
     public float PipeHorizontalSpeed;
     public float PipeAutoConstructDistance;
     public float PipeVerticalSmoothness01;
+    public float FailureHudDelayInSeconds;
     public bool AudioEnabledByDefault;
     public bool UseSecuredSave;
 }

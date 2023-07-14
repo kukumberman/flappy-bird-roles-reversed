@@ -1,9 +1,9 @@
 using Game.Core;
 using Game.Managers;
 using Game.States;
+using Game.Utilities;
 using Injection;
 using Project.Config;
-using UnityEngine;
 
 namespace Project.States
 {
@@ -39,8 +39,12 @@ namespace Project.States
 
         private bool _isGrounded = false;
 
+        private TimerDelayer _delayer;
+
         public override void Initialize()
         {
+            _delayer = new TimerDelayer();
+
             _pipeManager = new PipeManager();
             _context.Install(_pipeManager);
 
@@ -61,6 +65,8 @@ namespace Project.States
 
         public override void Dispose()
         {
+            _delayer.Dispose();
+
             if (_hudManager.IsShowed<GameFailureHudMediator>())
             {
                 _hudManager.HideAdditional<GameFailureHudMediator>();
@@ -78,6 +84,8 @@ namespace Project.States
 
         private void Timer_TICK()
         {
+            _delayer.Tick();
+
             if (!_isGrounded)
             {
                 _birdController.HandleRotation();
@@ -132,8 +140,16 @@ namespace Project.States
 
                 _levelView.AudioBirdPipeHit.PlayRandomSound();
 
-                _hudManager.ShowAdditional<GameFailureHudMediator>();
+                _delayer.DelayAction(
+                    _gameConfig.GameSettings.FailureHudDelayInSeconds,
+                    ShowFailureHud
+                );
             }
+        }
+
+        private void ShowFailureHud()
+        {
+            _hudManager.ShowAdditional<GameFailureHudMediator>();
         }
     }
 }

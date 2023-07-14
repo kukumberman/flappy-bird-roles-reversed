@@ -30,5 +30,6 @@ MonoBehaviour:
     PipeHorizontalSpeed: 5
     PipeAutoConstructDistance: 2
     PipeVerticalSmoothness01: 0.2
+    FailureHudDelayInSeconds: 0.4
     AudioEnabledByDefault: 1
     UseSecuredSave: 1

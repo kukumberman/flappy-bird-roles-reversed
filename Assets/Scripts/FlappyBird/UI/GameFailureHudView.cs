@@ -32,10 +32,18 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     [SerializeField]
     private Button _btnMenu;
 
+    [SerializeField]
+    private GameFailureHudViewAnimated _viewAnimated;
+
     protected override void OnEnable()
     {
         _btnRetry.onClick.AddListener(ButtonRetryClickHandler);
         _btnMenu.onClick.AddListener(ButtonMenuClickHandler);
+
+        if (_viewAnimated != null)
+        {
+            _viewAnimated.DoAnimation();
+        }
     }
 
     protected override void OnDisable()
