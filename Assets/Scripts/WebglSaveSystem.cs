@@ -16,18 +16,25 @@ public sealed class WebglSaveSystem : ISaveSystem
 
     public string GetString(string key)
     {
+#if UNITY_WEBGL
         return LocalStorageGetItem(key);
+#else
+        return string.Empty;
+#endif
     }
 
     public void SetString(string key, string value)
     {
+#if UNITY_WEBGL
         LocalStorageSetItem(key, value);
+#endif
     }
 
     public bool Remove(string key)
     {
+#if UNITY_WEBGL
         LocalStorageRemoveItem(key);
-
+#endif
         return true;
     }
 }
