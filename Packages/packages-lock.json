@@ -16,6 +16,13 @@
       },
       "hash": "e020e228b08a0057e511b358c037c90f1b9f358b"
     },
+    "com.madsbangh.easybuttons": {
+      "version": "https://github.com/madsbangh/EasyButtons.git#upm",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "4854b65a98b89882dd5c3ee480aa09b7f94cff5d"
+    },
     "com.unity.collab-proxy": {
       "version": "2.0.0",
       "depth": 0,
