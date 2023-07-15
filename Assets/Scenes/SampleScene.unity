@@ -591,6 +591,7 @@ MonoBehaviour:
   _animator: {fileID: 919132148617523224}
   _jumpParticle: {fileID: 7081775224887316727}
   _stunParticle: {fileID: 1264080098}
+  _featherParticle: {fileID: 7170460722777741021}
   _indicators:
   - {fileID: 201169110}
   - {fileID: 1594578450}
@@ -7653,6 +7654,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99ca89171b3f77b4abf841d1644d7045, type: 3}
+--- !u!198 &7170460722777741021 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7170460721409804099, guid: 99ca89171b3f77b4abf841d1644d7045, type: 3}
+  m_PrefabInstance: {fileID: 7170460722777741020}
+  m_PrefabAsset: {fileID: 0}
 --- !u!33 &7956656034459172958
 MeshFilter:
   m_ObjectHideFlags: 0

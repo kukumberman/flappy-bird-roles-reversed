@@ -23,6 +23,9 @@ public sealed class FlappyBirdView : MonoBehaviour
     private ParticleSystem _stunParticle;
 
     [SerializeField]
+    private ParticleSystem _featherParticle;
+
+    [SerializeField]
     private ExclamationMarkView[] _indicators;
 
     [SerializeField]
@@ -164,6 +167,14 @@ public sealed class FlappyBirdView : MonoBehaviour
         if (obstacle.CollisionType == CollisionType.Checkpoint)
         {
             other.SetActive(false);
+        }
+        else if (
+            obstacle.CollisionType == CollisionType.Pipe
+            || obstacle.CollisionType == CollisionType.Ground
+        )
+        {
+            _featherParticle.Clear();
+            _featherParticle.Play();
         }
     }
 }
