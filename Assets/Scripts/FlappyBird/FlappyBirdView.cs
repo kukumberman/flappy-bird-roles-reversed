@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using DG.Tweening;
+using EasyButtons;
 
 public sealed class FlappyBirdView : MonoBehaviour
 {
@@ -22,7 +23,7 @@ public sealed class FlappyBirdView : MonoBehaviour
     private ParticleSystem _stunParticle;
 
     [SerializeField]
-    private GameObject[] _indicators;
+    private ExclamationMarkView[] _indicators;
 
     [SerializeField]
     private GameObject _eyeDefault,
@@ -32,7 +33,7 @@ public sealed class FlappyBirdView : MonoBehaviour
 
     private void Awake()
     {
-        HideIndicators();
+        HideIndicatorsImmediately();
         ShowEyes(true);
     }
 
@@ -72,6 +73,7 @@ public sealed class FlappyBirdView : MonoBehaviour
         _rigidbody.velocity = force;
     }
 
+    [Button]
     public void ShowIndicator(int index)
     {
         for (int i = 0; i < _indicators.Length; i++)
@@ -81,9 +83,18 @@ public sealed class FlappyBirdView : MonoBehaviour
         }
     }
 
+    [Button]
     public void HideIndicators()
     {
         ShowIndicator(-1);
+    }
+
+    public void HideIndicatorsImmediately()
+    {
+        for (int i = 0; i < _indicators.Length; i++)
+        {
+            _indicators[i].SetActiveImmediately(false);
+        }
     }
 
     public void Jump(float height)
