@@ -1,9 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
-public class GameFailureHudViewAnimated : MonoBehaviour
+public sealed class GameFailureHudViewAnimated : MonoBehaviour
 {
     [SerializeField]
     private Transform _panelContent;
@@ -35,6 +33,11 @@ public class GameFailureHudViewAnimated : MonoBehaviour
     private float _tweenProgress01;
 
     private Sequence _sequence;
+
+    private void OnDisable()
+    {
+        _sequence.Kill();
+    }
 
     [ContextMenu(nameof(DoAnimation))]
     public void DoAnimation()
