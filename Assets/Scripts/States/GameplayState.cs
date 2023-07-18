@@ -41,8 +41,12 @@ namespace Project.States
 
         private TimerDelayer _delayer;
 
+        private int _previousMaxScore;
+
         public override void Initialize()
         {
+            _previousMaxScore = _scoreManager.MaxScore;
+
             _delayer = new TimerDelayer();
 
             _pipeManager = new PipeManager();
@@ -149,7 +153,9 @@ namespace Project.States
 
         private void ShowFailureHud()
         {
-            _hudManager.ShowAdditional<GameFailureHudMediator>();
+            _hudManager.ShowAdditional(
+                new GameFailureHudMediator(_scoreManager.Score, _previousMaxScore)
+            );
         }
     }
 }

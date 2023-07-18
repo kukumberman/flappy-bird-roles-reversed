@@ -12,7 +12,7 @@ using Text = TMPro.TextMeshProUGUI;
 public sealed class GameFailureHudModel : Observable
 {
     public int Score;
-    public int MaxScore;
+    public int PreviousMaxScore;
 }
 
 public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
@@ -27,6 +27,9 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     private Text _txtMaxScore;
 
     [SerializeField]
+    private GameObject _newScore;
+
+    [SerializeField]
     private Button _btnRetry;
 
     [SerializeField]
@@ -34,6 +37,12 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     [SerializeField]
     private GameFailureHudViewAnimated _viewAnimated;
+
+    [SerializeField]
+    private bool _animateScore;
+
+    [SerializeField]
+    private ScoreViewAnimated _scoreAnimated;
 
     protected override void OnEnable()
     {
@@ -54,8 +63,18 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     protected override void OnModelChanged(GameFailureHudModel model)
     {
-        _txtScore.text = $"{model.Score}";
-        _txtMaxScore.text = $"{model.MaxScore}";
+        if (_animateScore && _scoreAnimated != null)
+        {
+            _scoreAnimated.DoAnimation(model.Score, model.PreviousMaxScore);
+        }
+        else
+        {
+            var newMaxScore = model.Score > model.PreviousMaxScore;
+            var maxScore = newMaxScore ? model.Score : model.PreviousMaxScore;
+            _txtScore.text = $"{model.Score}";
+            _txtMaxScore.text = $"{maxScore}";
+            _newScore.SetActive(newMaxScore);
+        }
     }
 
     private void ButtonRetryClickHandler()
@@ -72,12 +91,18 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 {
     [Inject]
-    private ScoreManager _scoreManager;
-
-    [Inject]
     private GameStateManager _gameStateManager;
 
     private GameFailureHudModel _viewModel;
+
+    private int _score;
+    private int _previousMaxScore;
+
+    public GameFailureHudMediator(int score, int previousMaxScore)
+    {
+        _score = score;
+        _previousMaxScore = previousMaxScore;
+    }
 
     protected override void Show()
     {
@@ -86,8 +111,8 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
         _viewModel = new GameFailureHudModel
         {
-            Score = _scoreManager.Score,
-            MaxScore = _scoreManager.MaxScore,
+            Score = _score,
+            PreviousMaxScore = _previousMaxScore,
         };
 
         _view.Model = _viewModel;
