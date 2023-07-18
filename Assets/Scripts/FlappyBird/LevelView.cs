@@ -15,4 +15,5 @@ public sealed class LevelView : MonoBehaviour
     public RandomizedAudioSource AudioPipeConstruction;
 
     public ParallaxManager ParallaxManager;
+    public CakeManager CakeManager;
 }

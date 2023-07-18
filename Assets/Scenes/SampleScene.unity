@@ -504,6 +504,57 @@ MonoBehaviour:
   _heightRange01: 0.5
   _randomizedScale: {x: 0.5, y: 1}
   _randomizedHeight: {x: -1, y: 5}
+--- !u!1 &371434368
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 371434369}
+  - component: {fileID: 371434370}
+  m_Layer: 0
+  m_Name: '[Cake View]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &371434369
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371434368}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1337435368}
+  - {fileID: 2124830118}
+  m_Father: {fileID: 2007346007}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &371434370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371434368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d1dabaa00e437e4a92dfffa13ca023b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _particleSystem: {fileID: 2124830119}
+  _content: {fileID: 1514189419}
+  _duration: 0.5
+  _maxSize: 2
+  _ease: 10
 --- !u!1 &451228372
 GameObject:
   m_ObjectHideFlags: 0
@@ -6201,6 +6252,68 @@ Transform:
   m_Father: {fileID: 1178182202}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: -102, y: 0, z: 0}
+--- !u!1001 &1337435367
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 371434369}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_Name
+      value: Cake
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+--- !u!4 &1337435368 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+  m_PrefabInstance: {fileID: 1337435367}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1395469295
 GameObject:
   m_ObjectHideFlags: 0
@@ -6426,6 +6539,11 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1514189419 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fe3f2541133d1294797a784a1f2bae02, type: 3}
+  m_PrefabInstance: {fileID: 1337435367}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1594578447
 GameObject:
   m_ObjectHideFlags: 0
@@ -6645,6 +6763,7 @@ MonoBehaviour:
   AudioScore: {fileID: 451228374}
   AudioPipeConstruction: {fileID: 602402387}
   ParallaxManager: {fileID: 15977746}
+  CakeManager: {fileID: 2007346006}
 --- !u!114 &1914212485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6888,6 +7007,53 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &2007346005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2007346007}
+  - component: {fileID: 2007346006}
+  m_Layer: 0
+  m_Name: '[Cake Manager]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2007346006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007346005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de8c249c775018428435c0d04f8e623, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cake: {fileID: 371434370}
+  _visibleAlways: 1
+--- !u!4 &2007346007
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007346005}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 371434369}
+  m_Father: {fileID: 0}
+  m_RootOrder: 10
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2029833858
 GameObject:
   m_ObjectHideFlags: 0
@@ -6919,6 +7085,73 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2124830117
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 371434369}
+    m_Modifications:
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367397065960793510, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+      propertyPath: m_Name
+      value: Cake Particle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+--- !u!4 &2124830118 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8367397065960793509, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+  m_PrefabInstance: {fileID: 2124830117}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &2124830119 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8367397065960793508, guid: c825979caab9d964990199b8af04b4f3, type: 3}
+  m_PrefabInstance: {fileID: 2124830117}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &109385104485542345
 GameObject:
   m_ObjectHideFlags: 0

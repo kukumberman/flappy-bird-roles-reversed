@@ -64,6 +64,7 @@ namespace Project.States
 
             _context.Install(parallaxManager);
             _context.Install(birdController);
+            _context.Install(_levelView.CakeManager);
 
             _context.ApplyInstall();
 

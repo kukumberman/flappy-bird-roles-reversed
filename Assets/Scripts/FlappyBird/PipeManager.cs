@@ -7,6 +7,9 @@ using UnityEngine;
 
 public sealed class PipeManager
 {
+    public event System.Action<PipeView> OnFirstPipeSpawned;
+    public event System.Action<PipeView> OnPipeSpawned;
+
     private const float kPipeHorizontalOffset = 2;
 
     [Inject]
@@ -42,6 +45,7 @@ public sealed class PipeManager
 
         var pipe2 = SpawnPipe();
         pipe2.DisplayAsGhost();
+        OnFirstPipeSpawned.SafeInvoke(pipe2);
     }
 
     public void Dispose()
@@ -131,6 +135,7 @@ public sealed class PipeManager
         pipe.RandomizeAngle();
         pipe.SetVerticalGap(_gameConfig.GameSettings.PipeVerticalGap);
         _pipes.Add(pipe);
+        OnPipeSpawned.SafeInvoke(pipe);
         return pipe;
     }
 

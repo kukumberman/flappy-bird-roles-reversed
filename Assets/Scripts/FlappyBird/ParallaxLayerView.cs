@@ -28,6 +28,8 @@ public sealed class ParallaxLayerView : MonoBehaviour
 
     private BoundsManager _boundsManager;
 
+    public BoundsManager Bounds => _boundsManager;
+
     private void OnDrawGizmos()
     {
         if (_boundsManager != null)

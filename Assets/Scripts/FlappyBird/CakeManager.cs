@@ -1,0 +1,105 @@
+using Injection;
+using Project.Config;
+using UnityEngine;
+
+public sealed class CakeManager : MonoBehaviour
+{
+    [SerializeField]
+    private CakeView _cake;
+
+    [SerializeField]
+    private bool _visibleAlways;
+
+    [Inject]
+    private ParallaxManager _parallaxManager;
+
+    [Inject]
+    private ScoreManager _scoreManager;
+
+    [Inject]
+    private ProjectGameConfig _gameConfig;
+
+    [Inject]
+    private Context _context;
+
+    private PipeManager _pipeManager;
+
+    private int _pipeCounter;
+    private bool _particleShown;
+
+    public void Initialize()
+    {
+        _pipeCounter = 0;
+        _particleShown = false;
+
+        _pipeManager = _context.Get<PipeManager>();
+        _pipeManager.OnPipeSpawned += PipeManager_OnPipeSpawned;
+        _pipeManager.OnFirstPipeSpawned += PipeManager_OnFirstPipeSpawned;
+        _scoreManager.OnScoreChanged += ScoreManager_OnScoreChanged;
+    }
+
+    public void Dispose()
+    {
+        _pipeManager.OnPipeSpawned -= PipeManager_OnPipeSpawned;
+        _pipeManager.OnFirstPipeSpawned -= PipeManager_OnFirstPipeSpawned;
+        _scoreManager.OnScoreChanged -= ScoreManager_OnScoreChanged;
+
+        _cake.Hide();
+    }
+
+    public void DoUpdate()
+    {
+        _cake.transform.position +=
+            _gameConfig.GameSettings.PipeHorizontalSpeed * Time.deltaTime * Vector3.left;
+    }
+
+    private void ScoreManager_OnScoreChanged()
+    {
+        if (!_particleShown && _scoreManager.Score > _scoreManager.MaxScore)
+        {
+            _particleShown = true;
+            _cake.PlayParticle();
+        }
+    }
+
+    private void PipeManager_OnPipeSpawned(PipeView pipe)
+    {
+        if (_visibleAlways)
+        {
+            return;
+        }
+
+        _pipeCounter++;
+
+        if (_pipeCounter == _scoreManager.MaxScore)
+        {
+            var gap = _gameConfig.GameSettings.PipeHorizontalGap;
+            var x = pipe.transform.position.x + gap + gap * 0.5f;
+            CreateCake(x);
+        }
+    }
+
+    private void PipeManager_OnFirstPipeSpawned(PipeView pipe)
+    {
+        if (!_visibleAlways)
+        {
+            return;
+        }
+
+        if (_scoreManager.MaxScore == 0)
+        {
+            return;
+        }
+
+        var gap = _gameConfig.GameSettings.PipeHorizontalGap;
+        var x = pipe.transform.position.x + gap * _scoreManager.MaxScore + gap * 0.5f;
+        CreateCake(x);
+    }
+
+    private void CreateCake(float x)
+    {
+        var bottomRight = _parallaxManager.Layers[0].Bounds.BottomRight;
+        _cake.transform.position = new Vector3(x, bottomRight.y, bottomRight.z);
+        _cake.Show();
+    }
+}

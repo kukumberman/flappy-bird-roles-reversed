@@ -28,6 +28,9 @@ namespace Project.States
         private ParallaxManager _parallaxManager;
 
         [Inject]
+        private CakeManager _cakeManager;
+
+        [Inject]
         private FlappyBirdController _birdController;
 
         [Inject]
@@ -56,6 +59,7 @@ namespace Project.States
 
             _timer.TICK += Timer_TICK;
 
+            _cakeManager.Initialize();
             _pipeManager.Initialize();
 
             _birdController.View.OnCollision += Bird_OnCollision;
@@ -69,6 +73,8 @@ namespace Project.States
 
         public override void Dispose()
         {
+            _cakeManager.Dispose();
+
             _delayer.Dispose();
 
             if (_hudManager.IsShowed<GameFailureHudMediator>())
@@ -101,6 +107,7 @@ namespace Project.States
 
                 _birdController.HandleAutoJump();
                 _pipeManager.MovePipes();
+                _cakeManager.DoUpdate();
 
                 HandleMouseInput();
 
