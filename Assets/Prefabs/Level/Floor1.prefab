@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 865020156731988530}
   - component: {fileID: 8494036849765693851}
   - component: {fileID: 8088049983286869197}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b984d81718748e40af21a4d3250eb2b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b984d81718748e40af21a4d3250eb2b, type: 3}
       propertyPath: m_LocalPosition.y
