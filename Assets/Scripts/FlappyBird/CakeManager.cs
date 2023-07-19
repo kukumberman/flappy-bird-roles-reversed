@@ -10,6 +10,12 @@ public sealed class CakeManager : MonoBehaviour
     [SerializeField]
     private bool _visibleAlways;
 
+    [SerializeField]
+    private AudioClip _audioClip;
+
+    [Inject]
+    private AudioManager _audioManager;
+
     [Inject]
     private ParallaxManager _parallaxManager;
 
@@ -59,6 +65,7 @@ public sealed class CakeManager : MonoBehaviour
         {
             _particleShown = true;
             _cake.PlayParticle();
+            _audioManager.PlayOneShot(_audioClip);
         }
     }
 

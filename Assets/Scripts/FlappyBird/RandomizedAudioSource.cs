@@ -3,7 +3,7 @@ using UnityEngine;
 public sealed class RandomizedAudioSource : MonoBehaviour
 {
     [SerializeField]
-    private AudioSource _audioSource;
+    private AudioManager _audioManager;
 
     [SerializeField]
     private AudioClip[] _clips;
@@ -22,6 +22,6 @@ public sealed class RandomizedAudioSource : MonoBehaviour
             randomizedIndex = (randomizedIndex + 1) % _clips.Length;
         }
         _lastRandomizedIndex = randomizedIndex;
-        _audioSource.PlayOneShot(_clips[_lastRandomizedIndex]);
+        _audioManager.PlayOneShot(_clips[_lastRandomizedIndex]);
     }
 }
