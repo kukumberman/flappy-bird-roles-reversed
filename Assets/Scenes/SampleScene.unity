@@ -17727,6 +17727,35 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &8323817603239761045
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2425155886338068641, guid: 35d7ad2e692418f4cba204f5ae97d73b, type: 3}
+      propertyPath: m_Name
+      value: '[AirplaneManager]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6625116669026770827, guid: 35d7ad2e692418f4cba204f5ae97d73b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6625116669026770827, guid: 35d7ad2e692418f4cba204f5ae97d73b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6625116669026770827, guid: 35d7ad2e692418f4cba204f5ae97d73b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35d7ad2e692418f4cba204f5ae97d73b, type: 3}
 --- !u!23 &8624108968889427204
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17792,3 +17821,4 @@ SceneRoots:
   - {fileID: 1918687985}
   - {fileID: 15977745}
   - {fileID: 2007346007}
+  - {fileID: 8323817603239761045}
