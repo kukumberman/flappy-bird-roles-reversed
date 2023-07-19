@@ -62,11 +62,10 @@ public sealed class ScoreViewAnimated : MonoBehaviour
         {
             var tween = DOTween
                 .To(() => previousMaxScore, UpdateMaxScoreText, maxScore, _duration)
-                .SetDelay(_preDelay)
-                .OnComplete(() =>
-                {
-                    ShowNewScoreContainer();
-                });
+                .SetDelay(_preDelay);
+
+            ShowNewScoreContainer();
+
             _tweens.Add(tween);
         }
         else
@@ -99,7 +98,7 @@ public sealed class ScoreViewAnimated : MonoBehaviour
     {
         if (_newScoreCanvasGroup != null)
         {
-            var tween = _newScoreCanvasGroup.DOFade(1, _fadeDuration);
+            var tween = _newScoreCanvasGroup.DOFade(1, _fadeDuration).SetDelay(_preDelay);
             _tweens.Add(tween);
         }
         else
