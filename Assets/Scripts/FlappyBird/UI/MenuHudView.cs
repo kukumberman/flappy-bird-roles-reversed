@@ -13,13 +13,22 @@ using Text = TMPro.TextMeshProUGUI;
 public sealed class MenuHudModel : Observable
 {
     public int MaxScore;
-    public bool IsAudioEnabled;
+    public bool IsMusicEnabled;
+    public bool IsSfxEnabled;
 }
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 {
+    [Serializable]
+    private struct SpritePair
+    {
+        public Sprite On;
+        public Sprite Off;
+    }
+
     public event Action OnPlayButtonClicked;
-    public event Action OnAudioButtonClicked;
+    public event Action OnSfxButtonClicked;
+    public event Action OnMusicButtonClicked;
 
     [SerializeField]
     private Text _txtMaxScore;
@@ -28,44 +37,57 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private Button _btnPlay;
 
     [SerializeField]
-    private Button _btnAudio;
+    private Button _btnSfx;
 
     [SerializeField]
-    private Image _imgAudio;
-
-    [Space]
-    [SerializeField]
-    private Sprite _spriteAudioEnabled;
+    private Image _imgSfx;
 
     [SerializeField]
-    private Sprite _spriteAudioDisabled;
+    private Button _btnMusic;
+
+    [SerializeField]
+    private Image _imgMusic;
+
+    [SerializeField]
+    private SpritePair _spritePairSfx;
+
+    [SerializeField]
+    private SpritePair _spritePairMusic;
 
     protected override void OnEnable()
     {
-        _btnPlay.onClick.AddListener(ButtonPlayerClickHandler);
-        _btnAudio.onClick.AddListener(ButtonAudioClickHandler);
+        _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
+        _btnSfx.onClick.AddListener(ButtonSfxClickHandler);
+        _btnMusic.onClick.AddListener(ButtonMusicClickHandler);
     }
 
     protected override void OnDisable()
     {
-        _btnPlay.onClick.RemoveListener(ButtonPlayerClickHandler);
-        _btnAudio.onClick.RemoveListener(ButtonAudioClickHandler);
+        _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
+        _btnSfx.onClick.RemoveListener(ButtonSfxClickHandler);
+        _btnMusic.onClick.RemoveListener(ButtonMusicClickHandler);
     }
 
     protected override void OnModelChanged(MenuHudModel model)
     {
         _txtMaxScore.text = $"{model.MaxScore}";
-        _imgAudio.sprite = model.IsAudioEnabled ? _spriteAudioEnabled : _spriteAudioDisabled;
+        _imgSfx.sprite = model.IsSfxEnabled ? _spritePairSfx.On : _spritePairSfx.Off;
+        _imgMusic.sprite = model.IsMusicEnabled ? _spritePairMusic.On : _spritePairMusic.Off;
     }
 
-    private void ButtonPlayerClickHandler()
+    private void ButtonPlayClickHandler()
     {
         OnPlayButtonClicked.SafeInvoke();
     }
 
-    private void ButtonAudioClickHandler()
+    private void ButtonSfxClickHandler()
     {
-        OnAudioButtonClicked.SafeInvoke();
+        OnSfxButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonMusicClickHandler()
+    {
+        OnMusicButtonClicked.SafeInvoke();
     }
 }
 
@@ -88,12 +110,14 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     protected override void Show()
     {
         _view.OnPlayButtonClicked += View_OnPlayButtonClicked;
-        _view.OnAudioButtonClicked += View_OnAudioButtonClicked;
+        _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
+        _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
 
         _viewModel = new MenuHudModel
         {
             MaxScore = _scoreManager.MaxScore,
-            IsAudioEnabled = _gameModel.IsAudioEnabled,
+            IsSfxEnabled = _gameModel.IsSfxEnabled,
+            IsMusicEnabled = _gameModel.IsMusicEnabled,
         };
 
         _view.Model = _viewModel;
@@ -102,7 +126,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     protected override void Hide()
     {
         _view.OnPlayButtonClicked -= View_OnPlayButtonClicked;
-        _view.OnAudioButtonClicked -= View_OnAudioButtonClicked;
+        _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
+        _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
     }
 
     private void View_OnPlayButtonClicked()
@@ -110,12 +135,21 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _gameStateManager.SwitchToState(new GameplayState());
     }
 
-    private void View_OnAudioButtonClicked()
+    private void View_OnSfxButtonClicked()
     {
-        _gameModel.IsAudioEnabled = !_gameModel.IsAudioEnabled;
+        _gameModel.IsSfxEnabled = !_gameModel.IsSfxEnabled;
         _gameModel.Save();
-        _viewModel.IsAudioEnabled = _gameModel.IsAudioEnabled;
+        _viewModel.IsSfxEnabled = _gameModel.IsSfxEnabled;
         _viewModel.SetChanged();
-        _audioManager.ChangeVolume(_gameModel.IsAudioEnabled);
+        _audioManager.SetSfxState(_gameModel.IsSfxEnabled);
+    }
+
+    private void View_OnMusicButtonClicked()
+    {
+        _gameModel.IsMusicEnabled = !_gameModel.IsMusicEnabled;
+        _gameModel.Save();
+        _viewModel.IsMusicEnabled = _gameModel.IsMusicEnabled;
+        _viewModel.SetChanged();
+        _audioManager.SetMusicState(_gameModel.IsMusicEnabled);
     }
 }

@@ -51,6 +51,10 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: 9e9b0b5d30cf7af4ba6957c42a9bcf61
     name: MasterVolume
+  - guid: 34ed1bad4b305e244bd8bf2214cd931e
+    name: MusicVolume
+  - guid: f2581082ae1594a48a9cdb7eaeed25a9
+    name: SfxVolume
   m_AudioMixerGroupViews:
   - guids:
     - 549cd38e7c812604090af26f0113a613

@@ -68,7 +68,8 @@ namespace Project.States
 
             _context.ApplyInstall();
 
-            _audioManager.ChangeVolume(gameModel.IsAudioEnabled);
+            _audioManager.SetSfxState(gameModel.IsSfxEnabled);
+            _audioManager.SetMusicState(gameModel.IsMusicEnabled);
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);

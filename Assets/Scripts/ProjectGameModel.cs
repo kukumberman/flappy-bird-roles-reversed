@@ -8,7 +8,8 @@ namespace Project
     public sealed class ProjectGameModel : GameModel
     {
         public int MaxScore;
-        public bool IsAudioEnabled;
+        public bool IsSfxEnabled;
+        public bool IsMusicEnabled;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {
@@ -22,7 +23,8 @@ namespace Project
             }
 
             MaxScore = 0;
-            IsAudioEnabled = config.GameSettings.AudioEnabledByDefault;
+            IsSfxEnabled = config.GameSettings.AudioEnabledByDefault;
+            IsMusicEnabled = config.GameSettings.AudioEnabledByDefault;
         }
     }
 }
