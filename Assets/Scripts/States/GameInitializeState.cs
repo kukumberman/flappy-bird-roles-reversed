@@ -1,11 +1,13 @@
 using Game.Domain;
+using Game.Enums;
+using Game.Managers;
 using Game.States;
+using Game.UI;
 using Injection;
 using Project.Config;
 using Project.Enums;
 using UnityEngine;
 using Newtonsoft.Json;
-using Game.UI;
 
 namespace Project.States
 {
@@ -28,6 +30,9 @@ namespace Project.States
 
         [Inject]
         private AudioManager _audioManager;
+
+        [Inject]
+        private HudManager _hudManager;
 
         public override void Initialize()
         {
@@ -54,6 +59,8 @@ namespace Project.States
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
             _context.Install(new PauseManager());
+
+            _hudManager.Orientation = ConfigureHudOrientation();
 
             var birdController = _levelView.BirdController;
             birdController.Initialize(_context);
@@ -97,6 +104,21 @@ namespace Project.States
                     );
                     return new MainMenuState();
             }
+        }
+
+        private HudOrientation ConfigureHudOrientation()
+        {
+            if (_game.OverrideHudOrientation)
+            {
+                return _game.HudOrientation;
+            }
+
+            if (Application.platform == RuntimePlatform.Android)
+            {
+                return HudOrientation.Vertical;
+            }
+
+            return HudOrientation.Default;
         }
     }
 }

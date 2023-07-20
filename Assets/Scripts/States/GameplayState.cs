@@ -181,8 +181,6 @@ namespace Project.States
 
         private void ShowFailureHud()
         {
-            // todo
-            _hudManager.Orientation = Game.Enums.HudOrientation.Vertical;
             _hudManager.ShowAdditional(
                 new GameFailureHudMediator(
                     _scoreManager.Score,
@@ -190,7 +188,6 @@ namespace Project.States
                     _attemptCounter == 0
                 )
             );
-            _hudManager.Orientation = Game.Enums.HudOrientation.Default;
         }
 
         private void ShowPauseHud()

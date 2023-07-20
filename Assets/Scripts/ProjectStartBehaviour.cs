@@ -1,3 +1,4 @@
+using Game.Enums;
 using Project.Enums;
 using UnityEngine;
 
@@ -16,5 +17,11 @@ namespace Project
 
         [SerializeField]
         public StateType InitialState;
+
+        [SerializeField]
+        public bool OverrideHudOrientation;
+
+        [SerializeField]
+        public HudOrientation HudOrientation;
     }
 }
