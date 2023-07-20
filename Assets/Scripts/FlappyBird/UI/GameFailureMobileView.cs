@@ -36,7 +36,6 @@ public sealed class GameFailureMobileView : MonoBehaviour
 #if UNITY_EDITOR
     [EasyButtons.Button]
 #endif
-
     public void Show(bool active)
     {
         var sizeDelta = _panelContent.sizeDelta;

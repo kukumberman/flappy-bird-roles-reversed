@@ -1,9 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Splines;
-#if UNITY_EDITOR
-using EasyButtons;
-#endif
 
 public sealed class AirplaneManager : MonoBehaviour
 {
@@ -24,7 +21,7 @@ public sealed class AirplaneManager : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    [Button]
+    [EasyButtons.Button]
 #endif
     private void Play()
     {

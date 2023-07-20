@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using DG.Tweening;
-using EasyButtons;
 
 public sealed class FlappyBirdView : MonoBehaviour
 {
@@ -90,7 +89,9 @@ public sealed class FlappyBirdView : MonoBehaviour
         _rigidbody.velocity = force;
     }
 
-    [Button]
+#if UNITY_EDITOR
+    [EasyButtons.Button]
+#endif
     public void ShowIndicator(int index)
     {
         for (int i = 0; i < _indicators.Length; i++)
@@ -100,7 +101,9 @@ public sealed class FlappyBirdView : MonoBehaviour
         }
     }
 
-    [Button]
+#if UNITY_EDITOR
+    [EasyButtons.Button]
+#endif
     public void HideIndicators()
     {
         ShowIndicator(-1);
