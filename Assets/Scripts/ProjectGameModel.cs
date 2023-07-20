@@ -10,6 +10,7 @@ namespace Project
         public int MaxScore;
         public bool IsSfxEnabled;
         public bool IsMusicEnabled;
+        public bool SkipTutorial;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {

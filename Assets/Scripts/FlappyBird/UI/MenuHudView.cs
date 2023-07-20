@@ -15,6 +15,8 @@ public sealed class MenuHudModel : Observable
     public int MaxScore;
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
+    public bool TutorialToggleVisible;
+    public bool TutorialToggleChecked;
 }
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
@@ -29,6 +31,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnPlayButtonClicked;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
+    public event Action<bool> OnToggleValueChanged;
 
     [SerializeField]
     private Text _txtMaxScore;
@@ -54,11 +57,15 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     [SerializeField]
     private SpritePair _spritePairMusic;
 
+    [SerializeField]
+    private Toggle _tutorialToggle;
+
     protected override void OnEnable()
     {
         _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
         _btnSfx.onClick.AddListener(ButtonSfxClickHandler);
         _btnMusic.onClick.AddListener(ButtonMusicClickHandler);
+        _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
     }
 
     protected override void OnDisable()
@@ -66,6 +73,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
         _btnSfx.onClick.RemoveListener(ButtonSfxClickHandler);
         _btnMusic.onClick.RemoveListener(ButtonMusicClickHandler);
+        _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
     }
 
     protected override void OnModelChanged(MenuHudModel model)
@@ -73,6 +81,8 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _txtMaxScore.text = $"{model.MaxScore}";
         _imgSfx.sprite = model.IsSfxEnabled ? _spritePairSfx.On : _spritePairSfx.Off;
         _imgMusic.sprite = model.IsMusicEnabled ? _spritePairMusic.On : _spritePairMusic.Off;
+        _tutorialToggle.gameObject.SetActive(model.TutorialToggleVisible);
+        _tutorialToggle.SetIsOnWithoutNotify(model.TutorialToggleChecked);
     }
 
     private void ButtonPlayClickHandler()
@@ -88,6 +98,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private void ButtonMusicClickHandler()
     {
         OnMusicButtonClicked.SafeInvoke();
+    }
+
+    private void ToggleTutorialValueChanged(bool isOn)
+    {
+        OnToggleValueChanged.SafeInvoke(isOn);
     }
 }
 
@@ -112,12 +127,15 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnPlayButtonClicked += View_OnPlayButtonClicked;
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
+        _view.OnToggleValueChanged += View_OnToggleValueChanged;
 
         _viewModel = new MenuHudModel
         {
             MaxScore = _scoreManager.MaxScore,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
             IsMusicEnabled = _gameModel.IsMusicEnabled,
+            TutorialToggleVisible = _gameModel.MaxScore > 0,
+            TutorialToggleChecked = _gameModel.SkipTutorial,
         };
 
         _view.Model = _viewModel;
@@ -128,6 +146,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnPlayButtonClicked -= View_OnPlayButtonClicked;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
+        _view.OnToggleValueChanged -= View_OnToggleValueChanged;
     }
 
     private void View_OnPlayButtonClicked()
@@ -151,5 +170,14 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _viewModel.IsMusicEnabled = _gameModel.IsMusicEnabled;
         _viewModel.SetChanged();
         _audioManager.SetMusicState(_gameModel.IsMusicEnabled);
+    }
+
+    private void View_OnToggleValueChanged(bool isOn)
+    {
+        _viewModel.TutorialToggleChecked = isOn;
+        _viewModel.SetChanged();
+
+        _gameModel.SkipTutorial = isOn;
+        _gameModel.Save();
     }
 }
