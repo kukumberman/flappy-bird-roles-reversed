@@ -61,7 +61,11 @@ public sealed class CakeManager : MonoBehaviour
 
     private void ScoreManager_OnScoreChanged()
     {
-        if (!_particleShown && _scoreManager.Score > _scoreManager.MaxScore)
+        if (
+            !_particleShown
+            && _scoreManager.MaxScore > 0
+            && _scoreManager.Score > _scoreManager.MaxScore
+        )
         {
             _particleShown = true;
             _cake.PlayParticle();
