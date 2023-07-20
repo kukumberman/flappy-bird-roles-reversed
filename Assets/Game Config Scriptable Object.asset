@@ -16,6 +16,7 @@ MonoBehaviour:
     BirdJumpHeight: 5
     BirdRotationAmount: 10
     BirdGravity: 2
+    BirdHorizontal01: 0.3
     StartHeightIndex: 1
     BirdHeightPoints:
     - 3

@@ -7,6 +7,7 @@ public sealed class FlappyBirdSettings
     public float BirdJumpHeight;
     public float BirdRotationAmount;
     public float BirdGravity;
+    public float BirdHorizontal01;
     public int StartHeightIndex;
     public float[] BirdHeightPoints;
     public float BirdChangeHeightTimeDelay;

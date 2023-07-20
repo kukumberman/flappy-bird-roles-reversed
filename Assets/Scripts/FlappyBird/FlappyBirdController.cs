@@ -7,17 +7,16 @@ public sealed class FlappyBirdController : MonoBehaviour
     [SerializeField]
     private FlappyBirdView _bird;
 
-    [SerializeField]
-    private Transform _heightOrigin;
-
     private FlappyBirdSettings _gameSettings;
     private RandomizedAudioSource _swingSounds;
+    private BoundsManager _bounds;
 
     private float _nextJumpTime;
 
     private float _nextTimeToChangeHeightOrigin;
     private int _lastHeightIndex;
 
+    private float _currentHeightOrigin;
     private float _nextHeightOrigin;
     private bool _isIndicatorActive;
 
@@ -47,6 +46,8 @@ public sealed class FlappyBirdController : MonoBehaviour
         _swingSounds = levelView.AudioBirdSwing;
 
         _bird.SetGravity(_gameSettings.BirdGravity);
+
+        _bounds = context.Get<ParallaxManager>().Layers[0].Bounds;
     }
 
     public void HandleRotation()
@@ -56,7 +57,7 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     public void HandleAutoJump()
     {
-        if (_bird.transform.position.y < _heightOrigin.position.y)
+        if (_bird.transform.position.y < _currentHeightOrigin)
         {
             if (Time.time > _nextJumpTime)
             {
@@ -66,16 +67,27 @@ public sealed class FlappyBirdController : MonoBehaviour
         }
     }
 
-    public void DoReset(bool resetPosition = true)
+    public void DoReset(bool resetHeight = true, bool resetHorizontal = true)
     {
-        if (resetPosition)
+        var pos = _bird.transform.position;
+
+        if (resetHeight)
         {
             _lastHeightIndex = _gameSettings.StartHeightIndex;
-            var height = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
-            var position = new Vector3(_heightOrigin.position.x, height);
-            _heightOrigin.position = position;
-            _bird.transform.position = position;
+            _currentHeightOrigin = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
+            pos.y = _currentHeightOrigin;
         }
+
+        if (resetHorizontal)
+        {
+            pos.x = Mathf.Lerp(
+                _bounds.TopLeft.x,
+                _bounds.BottomRight.x,
+                _gameSettings.BirdHorizontal01
+            );
+        }
+
+        _bird.transform.position = pos;
         _bird.ShowEyes(true);
         _bird.ResetRotation();
         _bird.HideIndicatorsImmediately();
@@ -88,7 +100,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         {
             _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.BirdChangeHeightTimeDelay;
 
-            SetHeightOrigin(_nextHeightOrigin);
+            _currentHeightOrigin = _nextHeightOrigin;
 
             _bird.HideIndicators();
 
@@ -124,13 +136,6 @@ public sealed class FlappyBirdController : MonoBehaviour
         }
 
         _nextHeightOrigin = _gameSettings.BirdHeightPoints[_lastHeightIndex];
-    }
-
-    private void SetHeightOrigin(float y)
-    {
-        var pos = _heightOrigin.position;
-        pos.y = y;
-        _heightOrigin.position = pos;
     }
 
     private void Jump()

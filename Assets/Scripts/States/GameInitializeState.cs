@@ -65,17 +65,18 @@ namespace Project.States
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
-            var birdController = _levelView.BirdController;
-            birdController.Initialize(_context);
-            birdController.DoReset();
-
             var parallaxManager = _levelView.ParallaxManager;
             parallaxManager.Create(_gameView.Camera);
             parallaxManager.Layers[0].SetSpeed(config.GameSettings.PipeHorizontalSpeed * -1);
 
             _context.Install(parallaxManager);
-            _context.Install(birdController);
             _context.Install(_levelView.CakeManager);
+
+            var birdController = _levelView.BirdController;
+            birdController.Initialize(_context);
+            birdController.DoReset();
+
+            _context.Install(birdController);
 
             _context.ApplyInstall();
 
