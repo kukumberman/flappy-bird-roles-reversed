@@ -55,10 +55,13 @@ namespace Project.States
             }
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
+            var inputManager = new InputManager { InputType = ConfigureInputType() };
+
             _context.Install(config);
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
             _context.Install(new PauseManager());
+            _context.Install(inputManager);
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
@@ -119,6 +122,21 @@ namespace Project.States
             }
 
             return HudOrientation.Default;
+        }
+
+        private InputType ConfigureInputType()
+        {
+            if (_game.OverrideInputType)
+            {
+                return _game.InputType;
+            }
+
+            if (Application.platform == RuntimePlatform.Android)
+            {
+                return InputType.PointerDrag;
+            }
+
+            return InputType.MousePosition;
         }
     }
 }

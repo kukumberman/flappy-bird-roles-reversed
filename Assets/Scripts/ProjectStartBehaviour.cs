@@ -23,5 +23,11 @@ namespace Project
 
         [SerializeField]
         public HudOrientation HudOrientation;
+
+        [SerializeField]
+        public bool OverrideInputType;
+
+        [SerializeField]
+        public InputType InputType;
     }
 }

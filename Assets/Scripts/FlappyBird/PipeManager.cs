@@ -27,6 +27,9 @@ public sealed class PipeManager
     [Inject]
     private ProjectGameConfig _gameConfig;
 
+    [Inject]
+    private InputManager _inputManager;
+
     private List<PipeView> _pipes = new();
 
     private float _pipeVerticalHeight;
@@ -199,7 +202,7 @@ public sealed class PipeManager
 
     private Vector3 GetMouseWorldPosition()
     {
-        var mousePosition = Input.mousePosition;
+        var mousePosition = _inputManager.GetMousePosition();
         return _boundsManager.ScreenToWorldPosition(mousePosition);
     }
 

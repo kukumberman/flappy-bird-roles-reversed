@@ -40,6 +40,9 @@ namespace Project.States
         [Inject]
         private PauseManager _pauseManager;
 
+        [Inject]
+        private InputManager _inputManager;
+
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
@@ -103,6 +106,8 @@ namespace Project.States
 
         private void Timer_TICK()
         {
+            _inputManager.DoUpdate();
+
             //Dima: also should work on Android when back button clicked
             //Dima: todo - add toggle?
             if (Input.GetKeyDown(KeyCode.Escape) && !_pauseManager.IsPaused)

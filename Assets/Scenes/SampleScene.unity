@@ -16658,6 +16658,8 @@ MonoBehaviour:
   InitialState: 0
   OverrideHudOrientation: 0
   HudOrientation: 2
+  OverrideInputType: 0
+  InputType: 0
 --- !u!114 &1914212480
 MonoBehaviour:
   m_ObjectHideFlags: 0
