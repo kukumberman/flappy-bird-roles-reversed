@@ -8,6 +8,7 @@ namespace Project
     public sealed class ProjectGameModel : GameModel
     {
         public int MaxScore;
+        public int Total;
         public bool IsSfxEnabled;
         public bool IsMusicEnabled;
         public bool SkipTutorial;
@@ -24,6 +25,7 @@ namespace Project
             }
 
             MaxScore = 0;
+            Total = 0;
             IsSfxEnabled = config.GameSettings.AudioEnabledByDefault;
             IsMusicEnabled = config.GameSettings.AudioEnabledByDefault;
         }

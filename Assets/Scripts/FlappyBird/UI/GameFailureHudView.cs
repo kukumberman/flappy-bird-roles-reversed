@@ -15,6 +15,7 @@ public sealed class GameFailureHudModel : Observable
     public bool ShowMobileAdvContent;
     public int Score;
     public int PreviousMaxScore;
+    public int Total;
 }
 
 public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
@@ -28,6 +29,9 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     [SerializeField]
     private Text _txtMaxScore;
+
+    [SerializeField]
+    private Text _txtTotal;
 
     [SerializeField]
     private GameObject _newScore;
@@ -99,6 +103,8 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
             _txtMaxScore.text = $"{maxScore}";
             _newScore.SetActive(newMaxScore);
         }
+
+        _txtTotal.text = $"{model.Total}";
     }
 
     private void ButtonRetryClickHandler()
@@ -127,12 +133,14 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
     private GameFailureHudModel _viewModel;
 
+    private int _total;
     private int _score;
     private int _previousMaxScore;
     private bool _allowContinue;
 
-    public GameFailureHudMediator(int score, int previousMaxScore, bool allowContinue)
+    public GameFailureHudMediator(int score, int previousMaxScore, int total, bool allowContinue)
     {
+        _total = total;
         _score = score;
         _previousMaxScore = previousMaxScore;
         _allowContinue = allowContinue;
@@ -146,6 +154,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
         _viewModel = new GameFailureHudModel
         {
+            Total = _total,
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
             ShowMobileAdvContent = _allowContinue,

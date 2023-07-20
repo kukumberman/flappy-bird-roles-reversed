@@ -190,6 +190,7 @@ namespace Project.States
                 new GameFailureHudMediator(
                     _scoreManager.Score,
                     _previousMaxScore,
+                    _scoreManager.Total,
                     _attemptCounter == 0
                 )
             );

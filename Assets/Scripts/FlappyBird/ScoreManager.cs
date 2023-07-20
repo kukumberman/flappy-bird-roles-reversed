@@ -26,17 +26,17 @@ public sealed class ScoreManager
 
     public int MaxScore => _gameModel.MaxScore;
 
+    public int Total => _gameModel.Total;
+
     public void ApplyMaxScoreIfGreater()
     {
+        _gameModel.Total += _score;
+
         if (_score > _gameModel.MaxScore)
         {
-            ApplyMaxScore();
+            _gameModel.MaxScore = _score;
         }
-    }
 
-    public void ApplyMaxScore()
-    {
-        _gameModel.MaxScore = _score;
         _gameModel.Save();
     }
 }
