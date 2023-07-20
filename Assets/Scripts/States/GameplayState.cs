@@ -4,6 +4,7 @@ using Game.States;
 using Game.Utilities;
 using Injection;
 using Project.Config;
+using UnityEngine;
 
 namespace Project.States
 {
@@ -35,6 +36,9 @@ namespace Project.States
 
         [Inject]
         private ProjectGameConfig _gameConfig;
+
+        [Inject]
+        private PauseManager _pauseManager;
 
         private PipeManager _pipeManager;
 
@@ -69,10 +73,14 @@ namespace Project.States
             _hudManager.ShowAdditional<GameplayHudMediator>();
 
             _birdController.DoReset();
+
+            _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
         }
 
         public override void Dispose()
         {
+            _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
+
             _cakeManager.Dispose();
 
             _delayer.Dispose();
@@ -94,6 +102,18 @@ namespace Project.States
 
         private void Timer_TICK()
         {
+            //Dima: also should work on Android when back button clicked
+            //Dima: todo - add toggle?
+            if (Input.GetKeyDown(KeyCode.Escape) && !_pauseManager.IsPaused)
+            {
+                ShowPauseHud();
+            }
+
+            if (_pauseManager.IsPaused)
+            {
+                return;
+            }
+
             _delayer.Tick();
 
             if (!_isGrounded)
@@ -163,6 +183,16 @@ namespace Project.States
             _hudManager.ShowAdditional(
                 new GameFailureHudMediator(_scoreManager.Score, _previousMaxScore)
             );
+        }
+
+        private void ShowPauseHud()
+        {
+            _hudManager.ShowAdditional<PauseHudMediator>();
+        }
+
+        private void PauseManager_OnPauseChanged()
+        {
+            _birdController.View.OnPauseChanged(_pauseManager.IsPaused);
         }
     }
 }

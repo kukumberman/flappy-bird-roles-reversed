@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UI;
 
 public sealed class GameFailureHudViewAnimated : MonoBehaviour
 {
@@ -30,13 +31,26 @@ public sealed class GameFailureHudViewAnimated : MonoBehaviour
     [SerializeField]
     private AnimationCurve _curveScale;
 
+    [Space]
+    [SerializeField]
+    private Image _imgFade;
+
+    [SerializeField]
+    private float _fadeDuration;
+
     private float _tweenProgress01;
 
     private Sequence _sequence;
 
+    private Tween _fadeTween;
+
     private void OnDisable()
     {
         _sequence.Kill();
+        if (_fadeTween != null)
+        {
+            _fadeTween.Kill();
+        }
     }
 
     [ContextMenu(nameof(DoAnimation))]
@@ -46,6 +60,8 @@ public sealed class GameFailureHudViewAnimated : MonoBehaviour
         {
             _sequence.Kill();
         }
+
+        DoFade();
 
         _tweenProgress01 = 0;
 
@@ -79,5 +95,14 @@ public sealed class GameFailureHudViewAnimated : MonoBehaviour
         _sequence.Append(tween1);
         _sequence.AppendInterval(_tweenPauseDuration);
         _sequence.Append(tween2);
+    }
+
+    private void DoFade()
+    {
+        var targetColor = Color.black;
+        targetColor.a = 0.5f;
+
+        _imgFade.color = Color.clear;
+        _fadeTween = _imgFade.DOColor(targetColor, _fadeDuration);
     }
 }

@@ -40,6 +40,20 @@ public sealed class FlappyBirdView : MonoBehaviour
         ShowEyes(true);
     }
 
+    public void OnPauseChanged(bool isPaused)
+    {
+        if (isPaused)
+        {
+            _animator.speed = 0;
+            _rigidbody.bodyType = RigidbodyType2D.Static;
+        }
+        else
+        {
+            _animator.speed = 1;
+            _rigidbody.bodyType = RigidbodyType2D.Dynamic;
+        }
+    }
+
     public void SetGravity(float amount)
     {
         _rigidbody.gravityScale = amount;
