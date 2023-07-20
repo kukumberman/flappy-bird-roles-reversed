@@ -49,6 +49,7 @@ namespace Project.States
         private TimerDelayer _delayer;
 
         private int _previousMaxScore;
+        private int _attemptCounter;
 
         public override void Initialize()
         {
@@ -180,9 +181,16 @@ namespace Project.States
 
         private void ShowFailureHud()
         {
+            // todo
+            _hudManager.Orientation = Game.Enums.HudOrientation.Vertical;
             _hudManager.ShowAdditional(
-                new GameFailureHudMediator(_scoreManager.Score, _previousMaxScore)
+                new GameFailureHudMediator(
+                    _scoreManager.Score,
+                    _previousMaxScore,
+                    _attemptCounter == 0
+                )
             );
+            _hudManager.Orientation = Game.Enums.HudOrientation.Default;
         }
 
         private void ShowPauseHud()
@@ -193,6 +201,17 @@ namespace Project.States
         private void PauseManager_OnPauseChanged()
         {
             _birdController.View.OnPauseChanged(_pauseManager.IsPaused);
+        }
+
+        public void ContinuePlaying()
+        {
+            _attemptCounter += 1;
+
+            _birdController.DoReset(false);
+            _pipeManager.ClearPipes();
+
+            _isAlive = true;
+            _isGrounded = false;
         }
     }
 }

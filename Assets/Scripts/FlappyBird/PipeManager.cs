@@ -81,6 +81,15 @@ public sealed class PipeManager
         CalculateTimeToCollision();
     }
 
+    public void ClearPipes()
+    {
+        for (int i = _pipes.Count - 1; i >= 0; i--)
+        {
+            DestroyPipe(_pipes[i]);
+            _pipes.RemoveAt(i);
+        }
+    }
+
     private void SpawnNextPipe()
     {
         if (_pipes.Count == 0)

@@ -66,13 +66,16 @@ public sealed class FlappyBirdController : MonoBehaviour
         }
     }
 
-    public void DoReset()
+    public void DoReset(bool resetPosition = true)
     {
-        _lastHeightIndex = _gameSettings.StartHeightIndex;
-        var height = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
-        var position = new Vector3(_heightOrigin.position.x, height);
-        _heightOrigin.position = position;
-        _bird.transform.position = position;
+        if (resetPosition)
+        {
+            _lastHeightIndex = _gameSettings.StartHeightIndex;
+            var height = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
+            var position = new Vector3(_heightOrigin.position.x, height);
+            _heightOrigin.position = position;
+            _bird.transform.position = position;
+        }
         _bird.ShowEyes(true);
         _bird.ResetRotation();
         _bird.HideIndicatorsImmediately();

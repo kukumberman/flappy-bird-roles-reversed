@@ -1,5 +1,6 @@
 using Core;
 using Game.Core.UI;
+using Game.Managers;
 using Game.States;
 using Game.UI.Hud;
 using Injection;
@@ -11,6 +12,7 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class GameFailureHudModel : Observable
 {
+    public bool ShowMobileAdvContent;
     public int Score;
     public int PreviousMaxScore;
 }
@@ -19,6 +21,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 {
     public event Action OnRetryButtonClicked;
     public event Action OnMenuButtonClicked;
+    public event Action OnAdvButtonClicked;
 
     [SerializeField]
     private Text _txtScore;
@@ -44,6 +47,9 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     [SerializeField]
     private ScoreViewAnimated _scoreAnimated;
 
+    [SerializeField]
+    private GameFailureMobileView _mobileView;
+
     protected override void OnEnable()
     {
         _btnRetry.onClick.AddListener(ButtonRetryClickHandler);
@@ -53,12 +59,30 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
         {
             _viewAnimated.DoAnimation();
         }
+
+        if (_mobileView != null)
+        {
+            _mobileView.OnAdvButtonClicked += MobileView_OnAdvButtonClicked;
+        }
     }
 
     protected override void OnDisable()
     {
         _btnRetry.onClick.RemoveListener(ButtonRetryClickHandler);
         _btnMenu.onClick.RemoveListener(ButtonMenuClickHandler);
+
+        if (_mobileView != null)
+        {
+            _mobileView.OnAdvButtonClicked -= MobileView_OnAdvButtonClicked;
+        }
+    }
+
+    protected override void OnApplyModel(GameFailureHudModel model)
+    {
+        if (_mobileView != null)
+        {
+            _mobileView.Show(model.ShowMobileAdvContent);
+        }
     }
 
     protected override void OnModelChanged(GameFailureHudModel model)
@@ -86,6 +110,11 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     {
         OnMenuButtonClicked.SafeInvoke();
     }
+
+    private void MobileView_OnAdvButtonClicked()
+    {
+        OnAdvButtonClicked.SafeInvoke();
+    }
 }
 
 public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
@@ -93,26 +122,33 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     [Inject]
     private GameStateManager _gameStateManager;
 
+    [Inject]
+    private HudManager _hudManager;
+
     private GameFailureHudModel _viewModel;
 
     private int _score;
     private int _previousMaxScore;
+    private bool _allowContinue;
 
-    public GameFailureHudMediator(int score, int previousMaxScore)
+    public GameFailureHudMediator(int score, int previousMaxScore, bool allowContinue)
     {
         _score = score;
         _previousMaxScore = previousMaxScore;
+        _allowContinue = allowContinue;
     }
 
     protected override void Show()
     {
         _view.OnRetryButtonClicked += View_OnRetryButtonClicked;
         _view.OnMenuButtonClicked += View_OnMenuButtonClicked;
+        _view.OnAdvButtonClicked += View_OnAdvButtonClicked;
 
         _viewModel = new GameFailureHudModel
         {
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
+            ShowMobileAdvContent = _allowContinue,
         };
 
         _view.Model = _viewModel;
@@ -122,6 +158,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     {
         _view.OnRetryButtonClicked -= View_OnRetryButtonClicked;
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
+        _view.OnAdvButtonClicked -= View_OnAdvButtonClicked;
     }
 
     private void View_OnRetryButtonClicked()
@@ -132,5 +169,15 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     private void View_OnMenuButtonClicked()
     {
         _gameStateManager.SwitchToState(new MainMenuState());
+    }
+
+    private void View_OnAdvButtonClicked()
+    {
+        _hudManager.HideAdditional<GameFailureHudMediator>();
+
+        if (_gameStateManager.Current is GameplayState gameplayState)
+        {
+            gameplayState.ContinuePlaying();
+        }
     }
 }
