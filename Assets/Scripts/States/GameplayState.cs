@@ -67,12 +67,12 @@ namespace Project.States
 
             _timer.TICK += Timer_TICK;
 
+            _scoreManager.Score = 0;
+
             _cakeManager.Initialize();
             _pipeManager.Initialize();
 
             _birdController.View.OnCollision += Bird_OnCollision;
-
-            _scoreManager.Score = 0;
 
             _hudManager.ShowAdditional<GameplayHudMediator>();
 
@@ -211,6 +211,7 @@ namespace Project.States
 
             _birdController.DoReset(false);
             _pipeManager.ClearPipes();
+            _cakeManager.HandleContinue();
 
             _isAlive = true;
             _isGrounded = false;

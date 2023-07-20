@@ -55,11 +55,7 @@ public sealed class PipeManager
     {
         _timer.DRAW_GIZMOS -= Timer_DRAW_GIZMOS;
 
-        for (int i = _pipes.Count - 1; i >= 0; i--)
-        {
-            DestroyPipe(_pipes[i]);
-            _pipes.RemoveAt(i);
-        }
+        ClearPipes();
     }
 
     private void Timer_DRAW_GIZMOS()
@@ -133,7 +129,7 @@ public sealed class PipeManager
         lastPipe.SetHeight(_pipeVerticalHeight);
     }
 
-    private PipeView SpawnPipe()
+    public PipeView SpawnPipe()
     {
         var randomIndex = Random.Range(0, _levelView.PipePrefabs.Count);
         var pipePrefab = _levelView.PipePrefabs[randomIndex];

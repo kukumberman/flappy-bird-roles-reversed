@@ -59,6 +59,12 @@ public sealed class CakeManager : MonoBehaviour
             _gameConfig.GameSettings.PipeHorizontalSpeed * Time.deltaTime * Vector3.left;
     }
 
+    public void HandleContinue()
+    {
+        var pipe = _pipeManager.SpawnPipe();
+        PipeManager_OnFirstPipeSpawned(pipe);
+    }
+
     private void ScoreManager_OnScoreChanged()
     {
         if (
@@ -102,8 +108,19 @@ public sealed class CakeManager : MonoBehaviour
             return;
         }
 
+        var scoreDifference = _scoreManager.MaxScore - _scoreManager.Score;
+        if (scoreDifference < 0)
+        {
+            return;
+        }
+
+        if (_particleShown)
+        {
+            return;
+        }
+
         var gap = _gameConfig.GameSettings.PipeHorizontalGap;
-        var x = pipe.transform.position.x + gap * _scoreManager.MaxScore + gap * 0.5f;
+        var x = pipe.transform.position.x + gap * scoreDifference + gap * 0.5f;
         CreateCake(x);
     }
 
