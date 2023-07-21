@@ -483,7 +483,7 @@ AudioSource:
   m_GameObject: {fileID: 6267470256823625713}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1372599738461222318, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   m_audioClip: {fileID: 8300000, guid: 7a012037a2fecfe4c9cf03f66e7a73c8, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -582,6 +582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb4e43d2d405a9468e9ebcba0b621ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 1086685523147911320}
   sours: {fileID: 1618740294577615911}
   laughSound: {fileID: 8300000, guid: 7a012037a2fecfe4c9cf03f66e7a73c8, type: 3}
   bushOutSound: {fileID: 8300000, guid: 012455076d63e0444b0e249ef047657b, type: 3}

@@ -36,6 +36,8 @@ public sealed class PipeManager
 
     private BoundsManager _boundsManager;
 
+    public List<PipeView> Pipes => _pipes;
+
     public void Initialize()
     {
         _timer.DRAW_GIZMOS += Timer_DRAW_GIZMOS;

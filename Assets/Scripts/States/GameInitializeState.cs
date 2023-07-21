@@ -69,8 +69,12 @@ namespace Project.States
             parallaxManager.Create(_gameView.Camera);
             parallaxManager.Layers[0].SetSpeed(config.GameSettings.PipeHorizontalSpeed * -1);
 
+            var dogManager = _levelView.DogManager;
+            dogManager.Hide();
+
             _context.Install(parallaxManager);
             _context.Install(_levelView.CakeManager);
+            _context.Install(dogManager);
 
             var birdController = _levelView.BirdController;
             birdController.Initialize(_context);

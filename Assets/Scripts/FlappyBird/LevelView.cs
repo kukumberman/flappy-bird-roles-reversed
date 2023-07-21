@@ -16,4 +16,5 @@ public sealed class LevelView : MonoBehaviour
 
     public ParallaxManager ParallaxManager;
     public CakeManager CakeManager;
+    public DogManager DogManager;
 }

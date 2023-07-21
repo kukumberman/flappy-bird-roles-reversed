@@ -230,6 +230,11 @@ MonoBehaviour:
   _heightRange01: 0.15
   _randomizedScale: {x: 1, y: 1.2}
   _randomizedHeight: {x: -0.1, y: 0.1}
+--- !u!4 &184520546 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7874182429744105975, guid: 072e70550cfa0084db75163a50be7874, type: 3}
+  m_PrefabInstance: {fileID: 890054167}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &201169107
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,6 +388,17 @@ MonoBehaviour:
   _heightRange01: 0.05
   _randomizedScale: {x: 0.8, y: 1.2}
   _randomizedHeight: {x: -0.1, y: 0.1}
+--- !u!114 &231138606 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2474054439504131947, guid: 072e70550cfa0084db75163a50be7874, type: 3}
+  m_PrefabInstance: {fileID: 890054167}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deb4e43d2d405a9468e9ebcba0b621ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &235042730
 GameObject:
   m_ObjectHideFlags: 0
@@ -5735,6 +5751,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bird: {fileID: 476475794}
+--- !u!1 &481781730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 481781732}
+  - component: {fileID: 481781731}
+  m_Layer: 0
+  m_Name: '[DogManager]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &481781731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481781730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2e112ed9f4348b4b86a77325f2c6247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _container: {fileID: 184520546}
+  _offset: {x: 0, y: 1.8, z: 2}
+  _dog: {fileID: 231138606}
+--- !u!4 &481781732
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481781730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 184520546}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &602402385
 GameObject:
   m_ObjectHideFlags: 0
@@ -6268,6 +6332,35 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 183d2aa7db2a75a4cbc0f9bc535cc097, type: 3}
   - {fileID: 8300000, guid: da2a8f7554aa6ab40ac4a5fc58986ab3, type: 3}
   - {fileID: 8300000, guid: e39e75d9899662643b671c8e1ced14f6, type: 3}
+--- !u!1001 &890054167
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 481781732}
+    m_Modifications:
+    - target: {fileID: 7827245446096723983, guid: 072e70550cfa0084db75163a50be7874, type: 3}
+      propertyPath: m_Name
+      value: Dog Hunt
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874182429744105975, guid: 072e70550cfa0084db75163a50be7874, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874182429744105975, guid: 072e70550cfa0084db75163a50be7874, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7874182429744105975, guid: 072e70550cfa0084db75163a50be7874, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 072e70550cfa0084db75163a50be7874, type: 3}
 --- !u!1 &953739645
 GameObject:
   m_ObjectHideFlags: 0
@@ -17010,6 +17103,7 @@ MonoBehaviour:
   AudioPipeConstruction: {fileID: 602402387}
   ParallaxManager: {fileID: 15977746}
   CakeManager: {fileID: 2007346006}
+  DogManager: {fileID: 481781731}
 --- !u!114 &1914212485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19031,3 +19125,4 @@ SceneRoots:
   - {fileID: 15977745}
   - {fileID: 2007346007}
   - {fileID: 2915236885374946078}
+  - {fileID: 481781732}

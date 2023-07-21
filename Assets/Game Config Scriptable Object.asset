@@ -31,6 +31,8 @@ MonoBehaviour:
     PipeHorizontalSpeed: 5
     PipeAutoConstructDistance: 2
     PipeVerticalSmoothness01: 0.2
+    DogSpawnChance01: 0.3
     FailureHudDelayInSeconds: 0.4
+    FailureHudDelayInSecondsWithDog: 2
     AudioEnabledByDefault: 1
     UseSecuredSave: 1

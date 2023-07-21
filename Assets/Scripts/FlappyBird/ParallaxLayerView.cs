@@ -78,6 +78,11 @@ public sealed class ParallaxLayerView : MonoBehaviour
         RemoveIfNeeded();
     }
 
+    public float GetHeightLevel()
+    {
+        return Mathf.Lerp(_boundsManager.BottomRight.y, _boundsManager.TopLeft.y, _heightRange01);
+    }
+
     private void RemoveIfNeeded()
     {
         var removedCount = 0;
@@ -125,7 +130,7 @@ public sealed class ParallaxLayerView : MonoBehaviour
     private Vector3 GetNextSpawnPointForObject()
     {
         var heightOffset = Random.Range(_randomizedHeight.x, _randomizedHeight.y);
-        var y = Mathf.Lerp(_boundsManager.BottomRight.y, _boundsManager.TopLeft.y, _heightRange01);
+        var y = GetHeightLevel();
 
         if (_objects.Count > 0)
         {

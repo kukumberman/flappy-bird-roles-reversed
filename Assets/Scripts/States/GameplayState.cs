@@ -43,6 +43,9 @@ namespace Project.States
         [Inject]
         private InputManager _inputManager;
 
+        [Inject]
+        private DogManager _dogManager;
+
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
@@ -102,6 +105,8 @@ namespace Project.States
             _pipeManager.Dispose();
 
             _birdController.DoReset();
+
+            _dogManager.Hide();
         }
 
         private void Timer_TICK()
@@ -177,11 +182,46 @@ namespace Project.States
 
                 _levelView.AudioBirdPipeHit.PlayRandomSound();
 
-                _delayer.DelayAction(
-                    _gameConfig.GameSettings.FailureHudDelayInSeconds,
-                    ShowFailureHud
-                );
+                var settings = _gameConfig.GameSettings;
+                var showDog = settings.DogSpawnChance01 > Random.Range(0, 1f);
+                var uiDelay = showDog
+                    ? settings.FailureHudDelayInSecondsWithDog
+                    : settings.FailureHudDelayInSeconds;
+
+                _delayer.DelayAction(uiDelay, ShowFailureHud);
+
+                if (showDog)
+                {
+                    ShowDog();
+                }
             }
+        }
+
+        private void ShowDog()
+        {
+            var bushes = _parallaxManager.Layers[1];
+            var pos = Vector3.zero;
+
+            var count = _pipeManager.Pipes.Count;
+            if (count >= 2)
+            {
+                var p1 = _pipeManager.Pipes[count - 1];
+                var p2 = _pipeManager.Pipes[count - 2];
+                pos.x = Mathf.Lerp(p1.transform.position.x, p2.transform.position.x, 0.5f);
+            }
+            else if (count == 1)
+            {
+                var p1 = _pipeManager.Pipes[0];
+                pos.x = p1.transform.position.x + _gameConfig.GameSettings.PipeHorizontalGap * 0.5f;
+            }
+            else
+            {
+                pos.x = 0;
+            }
+
+            pos.y = bushes.GetHeightLevel();
+            pos.z = bushes.Bounds.TopLeft.z;
+            _dogManager.ShowAt(pos);
         }
 
         private void ShowFailureHud()
@@ -213,6 +253,7 @@ namespace Project.States
             _birdController.DoReset(false);
             _pipeManager.ClearPipes();
             _cakeManager.HandleContinue();
+            _dogManager.Hide();
 
             _isAlive = true;
             _isGrounded = false;

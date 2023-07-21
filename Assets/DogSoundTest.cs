@@ -1,26 +1,38 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class DogSoundTest : MonoBehaviour
 {
-    [SerializeField] AudioSource sours;
-    [SerializeField] AudioClip laughSound, bushOutSound, bushInSound;
+    [SerializeField]
+    private Animator _animator;
+
+    [SerializeField]
+    private AudioSource sours;
+
+    [SerializeField]
+    private AudioClip laughSound,
+        bushOutSound,
+        bushInSound;
+
+#if UNITY_EDITOR
+    [EasyButtons.Button]
+#endif
+    public void Play()
+    {
+        _animator.SetTrigger("standUp");
+    }
+
     private void CallSound()
     {
-        sours.clip = laughSound;
-        sours.Play();
+        sours.PlayOneShot(laughSound);
     }
 
     private void BushOutSound()
     {
-        sours.clip = bushOutSound;
-        sours.Play();
+        sours.PlayOneShot(bushOutSound);
     }
 
     private void BushInSound()
     {
-        sours.clip = bushInSound;
-        sours.Play();
+        sours.PlayOneShot(bushInSound);
     }
 }
