@@ -46,6 +46,9 @@ namespace Project.States
         [Inject]
         private DogManager _dogManager;
 
+        [Inject]
+        private AirplaneManager _airplaneManager;
+
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
@@ -244,6 +247,7 @@ namespace Project.States
         private void PauseManager_OnPauseChanged()
         {
             _birdController.View.OnPauseChanged(_pauseManager.IsPaused);
+            _airplaneManager.OnPauseChanged(_pauseManager.IsPaused);
         }
 
         public void ContinuePlaying()

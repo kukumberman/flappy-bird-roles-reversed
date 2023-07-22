@@ -75,6 +75,7 @@ namespace Project.States
             _context.Install(parallaxManager);
             _context.Install(_levelView.CakeManager);
             _context.Install(dogManager);
+            _context.Install(_levelView.AirplaneManager);
 
             var birdController = _levelView.BirdController;
             birdController.Initialize(_context);
