@@ -21,13 +21,6 @@ public sealed class MenuHudModel : Observable
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 {
-    [Serializable]
-    private struct SpritePair
-    {
-        public Sprite On;
-        public Sprite Off;
-    }
-
     public event Action OnPlayButtonClicked;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
@@ -40,47 +33,31 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private Button _btnPlay;
 
     [SerializeField]
-    private Button _btnSfx;
-
-    [SerializeField]
-    private Image _imgSfx;
-
-    [SerializeField]
-    private Button _btnMusic;
-
-    [SerializeField]
-    private Image _imgMusic;
-
-    [SerializeField]
-    private SpritePair _spritePairSfx;
-
-    [SerializeField]
-    private SpritePair _spritePairMusic;
-
-    [SerializeField]
     private Toggle _tutorialToggle;
+
+    [SerializeField]
+    private SoundButtonsView _soundButtonsView;
 
     protected override void OnEnable()
     {
         _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
-        _btnSfx.onClick.AddListener(ButtonSfxClickHandler);
-        _btnMusic.onClick.AddListener(ButtonMusicClickHandler);
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
+        _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
+        _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
     }
 
     protected override void OnDisable()
     {
         _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
-        _btnSfx.onClick.RemoveListener(ButtonSfxClickHandler);
-        _btnMusic.onClick.RemoveListener(ButtonMusicClickHandler);
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
+        _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
+        _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
     }
 
     protected override void OnModelChanged(MenuHudModel model)
     {
         _txtMaxScore.text = $"{model.MaxScore}";
-        _imgSfx.sprite = model.IsSfxEnabled ? _spritePairSfx.On : _spritePairSfx.Off;
-        _imgMusic.sprite = model.IsMusicEnabled ? _spritePairMusic.On : _spritePairMusic.Off;
+        _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
         _tutorialToggle.gameObject.SetActive(model.TutorialToggleVisible);
         _tutorialToggle.SetIsOnWithoutNotify(model.TutorialToggleChecked);
     }

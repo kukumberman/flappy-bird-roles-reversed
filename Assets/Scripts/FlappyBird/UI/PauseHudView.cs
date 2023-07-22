@@ -1,19 +1,29 @@
 using System;
 using System.Collections;
+using Core;
 using Game.Core.UI;
 using Game.Managers;
 using Game.States;
 using Game.UI.Hud;
 using Injection;
+using Project;
 using Project.States;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
 
-public sealed class PauseHudView : BaseHud
+public sealed class PauseHudModel : Observable
+{
+    public bool IsMusicEnabled;
+    public bool IsSfxEnabled;
+}
+
+public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
 {
     public event Action OnContinue;
     public event Action OnMenuButtonClicked;
+    public event Action OnSfxButtonClicked;
+    public event Action OnMusicButtonClicked;
 
     [SerializeField]
     private int _countdownInSeconds = 3;
@@ -33,6 +43,9 @@ public sealed class PauseHudView : BaseHud
     [SerializeField]
     private GameObject _countdownContainer;
 
+    [SerializeField]
+    private SoundButtonsView _soundButtonsView;
+
     private Coroutine _countdownCoroutine;
 
     private void Awake()
@@ -45,18 +58,27 @@ public sealed class PauseHudView : BaseHud
     {
         _btnContinue.onClick.AddListener(ButtonContinueClickHandler);
         _btnMenu.onClick.AddListener(ButtonMenuClickHandler);
+        _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
+        _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
     }
 
     protected override void OnDisable()
     {
         _btnContinue.onClick.RemoveListener(ButtonContinueClickHandler);
         _btnMenu.onClick.RemoveListener(ButtonMenuClickHandler);
+        _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
+        _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
 
         if (_countdownCoroutine != null)
         {
             StopCoroutine(_countdownCoroutine);
             _countdownCoroutine = null;
         }
+    }
+
+    protected override void OnModelChanged(PauseHudModel model)
+    {
+        _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
     }
 
     private void ButtonContinueClickHandler()
@@ -92,6 +114,16 @@ public sealed class PauseHudView : BaseHud
     {
         OnMenuButtonClicked.SafeInvoke();
     }
+
+    private void ButtonSfxClickHandler()
+    {
+        OnSfxButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonMusicClickHandler()
+    {
+        OnMusicButtonClicked.SafeInvoke();
+    }
 }
 
 public sealed class PauseHudMediator : Mediator<PauseHudView>
@@ -105,17 +137,39 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
     [Inject]
     private GameStateManager _gameStateManager;
 
+    [Inject]
+    private ProjectGameModel _gameModel;
+
+    [Inject]
+    private AudioManager _audioManager;
+
+    private PauseHudModel _viewModel;
+
     protected override void Show()
     {
         _view.OnContinue += View_OnContinue;
         _view.OnMenuButtonClicked += View_OnMenuButtonClicked;
+        _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
+        _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
+
         _pauseManager.IsPaused = true;
+
+        _viewModel = new PauseHudModel()
+        {
+            IsMusicEnabled = _gameModel.IsMusicEnabled,
+            IsSfxEnabled = _gameModel.IsSfxEnabled,
+        };
+
+        _view.Model = _viewModel;
     }
 
     protected override void Hide()
     {
         _view.OnContinue -= View_OnContinue;
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
+        _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
+        _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
+
         _pauseManager.IsPaused = false;
     }
 
@@ -133,5 +187,23 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
     private void HideSelf()
     {
         _hudManager.HideAdditional<PauseHudMediator>();
+    }
+
+    private void View_OnSfxButtonClicked()
+    {
+        _gameModel.IsSfxEnabled = !_gameModel.IsSfxEnabled;
+        _gameModel.Save();
+        _viewModel.IsSfxEnabled = _gameModel.IsSfxEnabled;
+        _viewModel.SetChanged();
+        _audioManager.SetSfxState(_gameModel.IsSfxEnabled);
+    }
+
+    private void View_OnMusicButtonClicked()
+    {
+        _gameModel.IsMusicEnabled = !_gameModel.IsMusicEnabled;
+        _gameModel.Save();
+        _viewModel.IsMusicEnabled = _gameModel.IsMusicEnabled;
+        _viewModel.SetChanged();
+        _audioManager.SetMusicState(_gameModel.IsMusicEnabled);
     }
 }
