@@ -83,6 +83,9 @@ namespace Project.States
 
             _context.Install(birdController);
 
+            var advertisementManager = GetAdvertisementManager();
+            _context.InstallByType(advertisementManager, typeof(IAdvertisementManager));
+
             _context.ApplyInstall();
 
             _audioManager.SetSfxState(gameModel.IsSfxEnabled);
@@ -90,6 +93,8 @@ namespace Project.States
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);
+
+            advertisementManager.Initialize();
         }
 
         public override void Dispose() { }
@@ -143,6 +148,15 @@ namespace Project.States
             }
 
             return InputType.MousePosition;
+        }
+
+        private IAdvertisementManager GetAdvertisementManager()
+        {
+#if UNITY_ANDROID
+            return new AdmobAdvertisementManager();
+#else
+            return new EmptyAdvertisementManager();
+#endif
         }
     }
 }

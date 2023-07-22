@@ -125,11 +125,16 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
 public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 {
+    private const string REWARDED_ADV_CUSTOM_ID = "continueGameplay";
+
     [Inject]
     private GameStateManager _gameStateManager;
 
     [Inject]
     private HudManager _hudManager;
+
+    [Inject]
+    private IAdvertisementManager _advertisementManager;
 
     private GameFailureHudModel _viewModel;
 
@@ -151,13 +156,14 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         _view.OnRetryButtonClicked += View_OnRetryButtonClicked;
         _view.OnMenuButtonClicked += View_OnMenuButtonClicked;
         _view.OnAdvButtonClicked += View_OnAdvButtonClicked;
+        _advertisementManager.OnRewardedShown += AdvertisementManager_OnRewardedShown;
 
         _viewModel = new GameFailureHudModel
         {
             Total = _total,
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
-            ShowMobileAdvContent = _allowContinue,
+            ShowMobileAdvContent = _allowContinue && _advertisementManager.CanShowRewardedAdv(),
         };
 
         _view.Model = _viewModel;
@@ -168,6 +174,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         _view.OnRetryButtonClicked -= View_OnRetryButtonClicked;
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         _view.OnAdvButtonClicked -= View_OnAdvButtonClicked;
+        _advertisementManager.OnRewardedShown -= AdvertisementManager_OnRewardedShown;
     }
 
     private void View_OnRetryButtonClicked()
@@ -182,6 +189,16 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
     private void View_OnAdvButtonClicked()
     {
+        _advertisementManager.ShowRewardedAd(REWARDED_ADV_CUSTOM_ID);
+    }
+
+    private void AdvertisementManager_OnRewardedShown(string customId)
+    {
+        if (customId != REWARDED_ADV_CUSTOM_ID)
+        {
+            return;
+        }
+
         _hudManager.HideAdditional<GameFailureHudMediator>();
 
         if (_gameStateManager.Current is GameplayState gameplayState)

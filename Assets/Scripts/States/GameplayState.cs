@@ -49,6 +49,9 @@ namespace Project.States
         [Inject]
         private AirplaneManager _airplaneManager;
 
+        [Inject]
+        private IAdvertisementManager _advertisementManager;
+
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
@@ -85,6 +88,8 @@ namespace Project.States
             _birdController.DoReset();
 
             _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
+
+            _advertisementManager.LoadRewardedAd();
         }
 
         public override void Dispose()
