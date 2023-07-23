@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Game Config Scriptable Object
   m_EditorClassIdentifier: 
   GameSettings:
+    PlatformHorizontal:
+      CameraFov: 20
+    PlatformVertical:
+      CameraFov: 26
     BirdJumpHeight: 5
     BirdRotationAmount: 10
     BirdGravity: 2

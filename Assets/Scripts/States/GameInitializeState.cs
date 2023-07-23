@@ -34,6 +34,8 @@ namespace Project.States
         [Inject]
         private HudManager _hudManager;
 
+        private ProjectGameConfig _config;
+
         public override void Initialize()
         {
             var config = new ProjectGameConfig();
@@ -45,6 +47,8 @@ namespace Project.States
             {
                 config = JsonConvert.DeserializeObject<ProjectGameConfig>(_game.Config.text);
             }
+
+            _config = config;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
             GameModel.CurrentSaveSystem = new WebglSaveSystem();
@@ -65,6 +69,8 @@ namespace Project.States
             _context.Install(inputManager);
 
             _hudManager.Orientation = ConfigureHudOrientation();
+
+            SetupScene();
 
             var parallaxManager = _levelView.ParallaxManager;
             parallaxManager.Create(_gameView.Camera);
@@ -160,6 +166,20 @@ namespace Project.States
 #else
             return new EmptyAdvertisementManager();
 #endif
+        }
+
+        private void SetupScene()
+        {
+            var isVertical = _hudManager.Orientation == HudOrientation.Vertical;
+
+            var gameSettings = _config.GameSettings;
+            var platformSettings = isVertical
+                ? gameSettings.PlatformVertical
+                : gameSettings.PlatformHorizontal;
+
+            _gameView.Camera.fieldOfView = platformSettings.CameraFov;
+
+            _levelView.AirplaneManager.gameObject.SetActive(isVertical);
         }
     }
 }

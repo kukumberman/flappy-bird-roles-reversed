@@ -1,6 +1,8 @@
 using System;
 using Core;
 using Game.Core.UI;
+using Game.Enums;
+using Game.Managers;
 using Game.States;
 using Game.UI.Hud;
 using Injection;
@@ -97,6 +99,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private AudioManager _audioManager;
 
+    [Inject]
+    private HudManager _hudManager;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -111,7 +116,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             MaxScore = _scoreManager.MaxScore,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
             IsMusicEnabled = _gameModel.IsMusicEnabled,
-            TutorialToggleVisible = _gameModel.MaxScore > 0,
+            TutorialToggleVisible =
+                _gameModel.MaxScore > 0 && _hudManager.Orientation == HudOrientation.Vertical,
             TutorialToggleChecked = _gameModel.SkipTutorial,
         };
 
@@ -128,7 +134,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private void View_OnPlayButtonClicked()
     {
-        if (_gameModel.SkipTutorial)
+        if (_gameModel.SkipTutorial || _hudManager.Orientation != HudOrientation.Vertical)
         {
             _gameStateManager.SwitchToState(new GameplayState());
         }

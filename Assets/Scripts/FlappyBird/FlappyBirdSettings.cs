@@ -4,6 +4,9 @@ using UnityEngine;
 [Serializable]
 public sealed class FlappyBirdSettings
 {
+    public PlatformSettings PlatformHorizontal;
+    public PlatformSettings PlatformVertical;
+
     public float BirdJumpHeight;
     public float BirdRotationAmount;
     public float BirdGravity;
@@ -24,4 +27,10 @@ public sealed class FlappyBirdSettings
     public float FailureHudDelayInSecondsWithDog;
     public bool AudioEnabledByDefault;
     public bool UseSecuredSave;
+}
+
+[Serializable]
+public sealed class PlatformSettings
+{
+    public float CameraFov;
 }
