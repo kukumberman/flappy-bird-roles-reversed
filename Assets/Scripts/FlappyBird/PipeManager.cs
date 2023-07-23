@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Game.Core;
 using Game.UI;
 using Injection;
 using Project.Config;
@@ -19,19 +18,14 @@ public sealed class PipeManager
     private LevelView _levelView;
 
     [Inject]
-    private Timer _timer;
-
-    [Inject]
     private FlappyBirdController _birdController;
 
     [Inject]
     private ProjectGameConfig _gameConfig;
 
-    [Inject]
-    private InputManager _inputManager;
-
     private List<PipeView> _pipes = new();
 
+    private float _pipeTargetVerticalHeight;
     private float _pipeVerticalHeight;
 
     private BoundsManager _boundsManager;
@@ -40,35 +34,22 @@ public sealed class PipeManager
 
     public void Initialize()
     {
-        _timer.DRAW_GIZMOS += Timer_DRAW_GIZMOS;
-
         _boundsManager = new BoundsManager(_gameView.Camera, 0);
         _boundsManager.CalculateBounds();
-
-        //var pipe1 = SpawnPipe();
-        //pipe1.DisplayAsSolid();
-
-        var pipe2 = SpawnPipe();
-        pipe2.DisplayAsGhost();
-        OnFirstPipeSpawned.SafeInvoke(pipe2);
     }
 
     public void Dispose()
     {
-        _timer.DRAW_GIZMOS -= Timer_DRAW_GIZMOS;
-
         ClearPipes();
     }
 
-    private void Timer_DRAW_GIZMOS()
+    public void SpawnFirstPipe()
     {
-        var point = GetMouseWorldPosition();
-        Gizmos.DrawWireSphere(point, 0.5f);
-
-        _boundsManager.DrawGizmo();
+        var pipe = SpawnPipe();
+        OnFirstPipeSpawned.SafeInvoke(pipe);
     }
 
-    public void MovePipes()
+    public void MovePipes(bool autospawn = true)
     {
         _boundsManager.CalculateBounds();
 
@@ -79,7 +60,7 @@ public sealed class PipeManager
 
         RemovePipesIfNeeded();
 
-        CalculateTimeToCollision();
+        CalculateTimeToCollision(autospawn);
     }
 
     public void ClearPipes()
@@ -91,22 +72,22 @@ public sealed class PipeManager
         }
     }
 
-    private void SpawnNextPipe()
+    private void MakeLastPipeSolid()
     {
-        if (_pipes.Count == 0)
-        {
-            var pipe = SpawnPipe();
-            pipe.DisplayAsGhost();
-            return;
-        }
-
         var lastPipe = _pipes[_pipes.Count - 1];
         lastPipe.DisplayAsSolid();
 
-        var newPipe = SpawnPipe();
-        newPipe.DisplayAsGhost();
-
         _levelView.AudioPipeConstruction.PlayRandomSound();
+    }
+
+    public void SetTargetHeight(float y)
+    {
+        _pipeTargetVerticalHeight = y;
+    }
+
+    public void SetTargetHeightUsingMousePosition(Vector3 mousePosition)
+    {
+        _pipeTargetVerticalHeight = _boundsManager.ScreenToWorldPosition(mousePosition).y;
     }
 
     public void MoveLastPipeVertically()
@@ -117,33 +98,46 @@ public sealed class PipeManager
         }
 
         var lastPipe = _pipes[_pipes.Count - 1];
-        var point = GetMouseWorldPosition();
 
         var halfHeight = lastPipe.GetTotalHeight() * 0.5f;
         var min = _boundsManager.TopLeft.y - halfHeight;
         var max = _boundsManager.BottomRight.y + halfHeight;
 
-        point.y = Mathf.Clamp(point.y, min, max);
+        _pipeTargetVerticalHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
 
         var t01 = _gameConfig.GameSettings.PipeVerticalSmoothness01 * 50 * Time.deltaTime;
-        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, point.y, t01);
+        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, _pipeTargetVerticalHeight, t01);
 
         lastPipe.SetHeight(_pipeVerticalHeight);
     }
 
     public PipeView SpawnPipe()
     {
+        var position = GetNextSpawnPointForPipe();
+        var pipe = SpawnPipeAt(position);
+        return pipe;
+    }
+
+    public PipeView SpawnPipeOutsideScreen()
+    {
+        var position = GetPositionOutsideScreen();
+        var pipe = SpawnPipeAt(position);
+        return pipe;
+    }
+
+    private PipeView SpawnPipeAt(Vector3 position)
+    {
         var randomIndex = Random.Range(0, _levelView.PipePrefabs.Count);
         var pipePrefab = _levelView.PipePrefabs[randomIndex];
-        var pos = GetNextSpawnPointForPipe();
         var pipe = Object.Instantiate(
             pipePrefab,
-            pos,
+            position,
             Quaternion.identity,
             _levelView.PipeParent.transform
         );
         pipe.RandomizeAngle();
         pipe.SetVerticalGap(_gameConfig.GameSettings.PipeVerticalGap);
+        pipe.DisplayAsGhost();
         _pipes.Add(pipe);
         OnPipeSpawned.SafeInvoke(pipe);
         return pipe;
@@ -163,14 +157,20 @@ public sealed class PipeManager
         }
     }
 
-    private void CalculateTimeToCollision()
+    private void CalculateTimeToCollision(bool autospawn)
     {
         var x = _birdController.View.transform.position.x;
         var firstPipeInFrontOfBird = _pipes.Find(pipe => pipe.transform.position.x > x);
 
         if (firstPipeInFrontOfBird == null)
         {
-            SpawnNextPipe();
+            if (autospawn)
+            {
+                MakeLastPipeSolid();
+
+                SpawnPipe();
+            }
+
             return;
         }
 
@@ -183,7 +183,12 @@ public sealed class PipeManager
 
         if (distance < _gameConfig.GameSettings.PipeAutoConstructDistance)
         {
-            SpawnNextPipe();
+            MakeLastPipeSolid();
+
+            if (autospawn)
+            {
+                SpawnPipe();
+            }
         }
     }
 
@@ -198,12 +203,6 @@ public sealed class PipeManager
         Object.Destroy(pipe.gameObject);
     }
 
-    private Vector3 GetMouseWorldPosition()
-    {
-        var mousePosition = _inputManager.GetMousePosition();
-        return _boundsManager.ScreenToWorldPosition(mousePosition);
-    }
-
     private Vector3 GetNextSpawnPointForPipe()
     {
         if (_pipes.Count > 0)
@@ -214,6 +213,11 @@ public sealed class PipeManager
             return pos;
         }
 
+        return GetPositionOutsideScreen();
+    }
+
+    private Vector3 GetPositionOutsideScreen()
+    {
         var horizontalOffset = Vector3.right * kPipeHorizontalOffset;
         var right = _boundsManager.BottomRight;
         right.y = 0;

@@ -6,28 +6,28 @@ namespace Project
 {
     public sealed class ProjectStartBehaviour : MonoBehaviour
     {
-        [SerializeField]
         public TextAsset Config;
 
-        [SerializeField]
         public GameConfigScriptableObject ConfigAsScriptableObject;
 
         [SerializeField]
-        public bool OverrideInitialState;
+        private bool _overrideInitialState;
 
-        [SerializeField]
         public StateType InitialState;
 
         [SerializeField]
-        public bool OverrideHudOrientation;
+        private bool _overrideHudOrientation;
 
-        [SerializeField]
         public HudOrientation HudOrientation;
 
         [SerializeField]
-        public bool OverrideInputType;
+        private bool _overrideInputType;
 
-        [SerializeField]
         public InputType InputType;
+
+        public bool OverrideInitialState => Application.isEditor ? _overrideInitialState : false;
+        public bool OverrideHudOrientation =>
+            Application.isEditor ? _overrideHudOrientation : false;
+        public bool OverrideInputType => Application.isEditor ? _overrideInputType : false;
     }
 }

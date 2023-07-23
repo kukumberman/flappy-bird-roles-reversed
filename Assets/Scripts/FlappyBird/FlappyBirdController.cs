@@ -4,6 +4,8 @@ using UnityEngine;
 
 public sealed class FlappyBirdController : MonoBehaviour
 {
+    private const float kIndicatorVisibleTime = 0.5f;
+
     [SerializeField]
     private FlappyBirdView _bird;
 
@@ -19,6 +21,9 @@ public sealed class FlappyBirdController : MonoBehaviour
     private float _currentHeightOrigin;
     private float _nextHeightOrigin;
     private bool _isIndicatorActive;
+
+    // Dima - used in tutorial (dumb way)
+    private float _timer1;
 
     public FlappyBirdView View => _bird;
 
@@ -91,7 +96,22 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.ShowEyes(true);
         _bird.ResetRotation();
         _bird.HideIndicatorsImmediately();
+        _isIndicatorActive = false;
         _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.BirdChangeHeightTimeDelay;
+    }
+
+    public void SetHextHeightOrigin(float y)
+    {
+        var currentHeight = _nextHeightOrigin;
+        _nextHeightOrigin = y;
+
+        var indicatorIndex = _nextHeightOrigin > currentHeight ? 0 : 1;
+        _bird.ShowIndicator(indicatorIndex);
+
+        _isIndicatorActive = true;
+
+        // Dima
+        _timer1 = kIndicatorVisibleTime;
     }
 
     public void HandleHeightOrigin()
@@ -99,28 +119,40 @@ public sealed class FlappyBirdController : MonoBehaviour
         if (Time.time > _nextTimeToChangeHeightOrigin)
         {
             _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.BirdChangeHeightTimeDelay;
-
-            _currentHeightOrigin = _nextHeightOrigin;
-
-            _bird.HideIndicators();
-
-            _isIndicatorActive = false;
+            JumpTowardsHeight();
         }
 
-        if (!_isIndicatorActive && Time.time > _nextTimeToChangeHeightOrigin - 0.5f)
+        if (
+            !_isIndicatorActive && Time.time > _nextTimeToChangeHeightOrigin - kIndicatorVisibleTime
+        )
         {
-            _isIndicatorActive = true;
-
-            var currentHeight = _nextHeightOrigin;
-            CalculateNextHeightOrigin();
-            var newHeight = _nextHeightOrigin;
-
-            var indicatorIndex = newHeight > currentHeight ? 0 : 1;
-            _bird.ShowIndicator(indicatorIndex);
+            var newHeight = CalculateNextHeightOrigin();
+            SetHextHeightOrigin(newHeight);
         }
     }
 
-    private void CalculateNextHeightOrigin()
+    public void HandleTimer1()
+    {
+        if (_timer1 > 0)
+        {
+            _timer1 -= Time.deltaTime;
+
+            if (_timer1 <= 0)
+            {
+                JumpTowardsHeight();
+            }
+        }
+    }
+
+    private void JumpTowardsHeight()
+    {
+        _currentHeightOrigin = _nextHeightOrigin;
+
+        _bird.HideIndicators();
+        _isIndicatorActive = false;
+    }
+
+    private float CalculateNextHeightOrigin()
     {
         if (_lastHeightIndex == 0)
         {
@@ -135,7 +167,7 @@ public sealed class FlappyBirdController : MonoBehaviour
             _lastHeightIndex += Random.Range(0, 1f) > 0.5f ? 1 : -1;
         }
 
-        _nextHeightOrigin = _gameSettings.BirdHeightPoints[_lastHeightIndex];
+        return _gameSettings.BirdHeightPoints[_lastHeightIndex];
     }
 
     private void Jump()

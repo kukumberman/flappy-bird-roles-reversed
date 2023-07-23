@@ -26652,6 +26652,7 @@ GameObject:
   - component: {fileID: 1914212479}
   - component: {fileID: 1914212484}
   - component: {fileID: 1914212485}
+  - component: {fileID: 1914212486}
   m_Layer: 0
   m_Name: '[Start Behaviour]'
   m_TagString: Untagged
@@ -26673,11 +26674,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Config: {fileID: 4900000, guid: 8d3a4b9c50b5c6843a732977c2d4fd10, type: 3}
   ConfigAsScriptableObject: {fileID: 11400000, guid: c9ca709236095e34b999c56fb3394e00, type: 2}
-  OverrideInitialState: 0
+  _overrideInitialState: 0
   InitialState: 0
-  OverrideHudOrientation: 0
+  _overrideHudOrientation: 1
   HudOrientation: 2
-  OverrideInputType: 0
+  _overrideInputType: 0
   InputType: 0
 --- !u!114 &1914212480
 MonoBehaviour:
@@ -26773,6 +26774,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _audioMixer: {fileID: 24100000, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   _sfxSource: {fileID: 388340545}
+--- !u!114 &1914212486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1914212478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76472514cbdc11a4f876536210a2e92d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1918687983
 GameObject:
   m_ObjectHideFlags: 0

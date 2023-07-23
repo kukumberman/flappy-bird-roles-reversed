@@ -128,7 +128,14 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private void View_OnPlayButtonClicked()
     {
-        _gameStateManager.SwitchToState(new GameplayState());
+        if (_gameModel.SkipTutorial)
+        {
+            _gameStateManager.SwitchToState(new GameplayState());
+        }
+        else
+        {
+            _gameStateManager.SwitchToState(new TutorialState());
+        }
     }
 
     private void View_OnSfxButtonClicked()

@@ -23,9 +23,6 @@ namespace Project.States
         private HudManager _hudManager;
 
         [Inject]
-        private Context _context;
-
-        [Inject]
         private ParallaxManager _parallaxManager;
 
         [Inject]
@@ -52,10 +49,10 @@ namespace Project.States
         [Inject]
         private IAdvertisementManager _advertisementManager;
 
+        [Inject]
         private PipeManager _pipeManager;
 
         private bool _isAlive = true;
-
         private bool _isGrounded = false;
 
         private TimerDelayer _delayer;
@@ -69,17 +66,13 @@ namespace Project.States
 
             _delayer = new TimerDelayer();
 
-            _pipeManager = new PipeManager();
-            _context.Install(_pipeManager);
-
-            _context.ApplyInstall();
-
             _timer.TICK += Timer_TICK;
 
             _scoreManager.Score = 0;
 
             _cakeManager.Initialize();
             _pipeManager.Initialize();
+            _pipeManager.SpawnFirstPipe();
 
             _birdController.View.OnCollision += Bird_OnCollision;
 
@@ -148,15 +141,12 @@ namespace Project.States
                 _pipeManager.MovePipes();
                 _cakeManager.DoUpdate();
 
-                HandleMouseInput();
+                var mousePosition = _inputManager.GetMousePosition();
+                _pipeManager.SetTargetHeightUsingMousePosition(mousePosition);
+                _pipeManager.MoveLastPipeVertically();
 
                 _parallaxManager.DoUpdate();
             }
-        }
-
-        private void HandleMouseInput()
-        {
-            _pipeManager.MoveLastPipeVertically();
         }
 
         private void Bird_OnCollision(CollisionType collisionType)
@@ -187,6 +177,7 @@ namespace Project.States
                 _scoreManager.ApplyMaxScoreIfGreater();
                 _birdController.View.ShowEyes(false);
                 _birdController.View.DoKnockback(_gameConfig.GameSettings.BirdKnockbackForce);
+                _birdController.View.HideIndicators();
 
                 _levelView.AudioBirdPipeHit.PlayRandomSound();
 

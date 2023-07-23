@@ -4,5 +4,6 @@ namespace Project.Enums
     {
         MainMenu,
         Gameplay,
+        Tutorial,
     }
 }

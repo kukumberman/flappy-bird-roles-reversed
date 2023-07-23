@@ -61,6 +61,7 @@ namespace Project.States
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
             _context.Install(new PauseManager());
+            _context.Install(new PipeManager());
             _context.Install(inputManager);
 
             _hudManager.Orientation = ConfigureHudOrientation();
@@ -112,6 +113,8 @@ namespace Project.States
                     return new MainMenuState();
                 case StateType.Gameplay:
                     return new GameplayState();
+                case StateType.Tutorial:
+                    return new TutorialState();
                 default:
                     Debug.LogWarning(
                         $"Initial swith for state [{_game.InitialState}] is not implemened"
