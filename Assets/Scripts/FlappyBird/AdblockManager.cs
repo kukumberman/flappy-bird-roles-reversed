@@ -1,4 +1,6 @@
 using System;
+using Game.Enums;
+using Game.Managers;
 using Injection;
 using Project;
 
@@ -11,6 +13,9 @@ public sealed class AdblockManager
 
     [Inject]
     private IAdvertisementManager _advertisementManager;
+
+    [Inject]
+    private HudManager _hudManager;
 
     public bool HasAdblocker => _gameModel.HasAdblocker;
 
@@ -32,5 +37,25 @@ public sealed class AdblockManager
         OnChanged.SafeInvoke();
 
         _advertisementManager.CreateBannerView();
+    }
+
+    public bool ShouldShowBanner()
+    {
+        if (_hudManager.Orientation != HudOrientation.Vertical)
+        {
+            return false;
+        }
+
+        if (!_gameModel.TutorialCompleted)
+        {
+            return false;
+        }
+
+        if (_gameModel.HasAdblocker)
+        {
+            return false;
+        }
+
+        return true;
     }
 }

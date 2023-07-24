@@ -60,6 +60,7 @@ namespace Project.States
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
             var inputManager = new InputManager { InputType = ConfigureInputType() };
+            var adblockManager = new AdblockManager();
 
             _context.Install(config);
             _context.Install(gameModel);
@@ -67,7 +68,7 @@ namespace Project.States
             _context.Install(new PauseManager());
             _context.Install(new PipeManager());
             _context.Install(inputManager);
-            _context.Install(new AdblockManager());
+            _context.Install(adblockManager);
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
@@ -104,7 +105,7 @@ namespace Project.States
 
             advertisementManager.OnInitialized += () =>
             {
-                if (!gameModel.HasAdblocker)
+                if (adblockManager.ShouldShowBanner())
                 {
                     advertisementManager.CreateBannerView();
                 }

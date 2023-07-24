@@ -187,22 +187,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private bool IsSupportVisible()
     {
-        if (_hudManager.Orientation != HudOrientation.Vertical)
-        {
-            return false;
-        }
-
-        if (!_gameModel.TutorialCompleted)
-        {
-            return false;
-        }
-
-        if (_adblockManager.HasAdblocker)
-        {
-            return false;
-        }
-
-        return true;
+        return _adblockManager.ShouldShowBanner();
     }
 
     private void View_OnPlayButtonClicked()
