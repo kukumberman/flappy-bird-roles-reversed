@@ -229,6 +229,7 @@ namespace Project.States
         private void SwitchToGameplay()
         {
             _gameModel.SkipTutorial = true;
+            _gameModel.TutorialCompleted = true;
             _gameModel.Save();
             _gameStateManager.SwitchToState(new GameplayState());
         }

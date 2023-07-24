@@ -89,8 +89,6 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
                 _isInitialized = true;
 
                 OnInitialized.SafeInvoke();
-
-                CreateBannerView();
             }
         );
     }

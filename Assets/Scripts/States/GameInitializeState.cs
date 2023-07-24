@@ -67,6 +67,7 @@ namespace Project.States
             _context.Install(new PauseManager());
             _context.Install(new PipeManager());
             _context.Install(inputManager);
+            _context.Install(new AdblockManager());
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
@@ -100,6 +101,14 @@ namespace Project.States
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);
+
+            advertisementManager.OnInitialized += () =>
+            {
+                if (!gameModel.HasAdblocker)
+                {
+                    advertisementManager.CreateBannerView();
+                }
+            };
 
             advertisementManager.Initialize();
         }

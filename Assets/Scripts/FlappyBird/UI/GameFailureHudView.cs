@@ -4,6 +4,7 @@ using Game.Managers;
 using Game.States;
 using Game.UI.Hud;
 using Injection;
+using Project;
 using Project.States;
 using System;
 using UnityEngine;
@@ -13,6 +14,7 @@ using Text = TMPro.TextMeshProUGUI;
 public sealed class GameFailureHudModel : Observable
 {
     public bool ShowMobileAdvContent;
+    public bool HasAdblocker;
     public int Score;
     public int PreviousMaxScore;
     public int Total;
@@ -86,6 +88,15 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
         if (_mobileView != null)
         {
             _mobileView.Show(model.ShowMobileAdvContent);
+
+            if (model.HasAdblocker)
+            {
+                _mobileView.ShowAsFree();
+            }
+            else
+            {
+                _mobileView.ShowAsAdvertisement();
+            }
         }
     }
 
@@ -136,6 +147,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     [Inject]
     private IAdvertisementManager _advertisementManager;
 
+    [Inject]
+    private ProjectGameModel _gameModel;
+
     private GameFailureHudModel _viewModel;
 
     private int _total;
@@ -164,6 +178,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
             ShowMobileAdvContent = _allowContinue && _advertisementManager.CanShowRewardedAdv(),
+            HasAdblocker = _gameModel.HasAdblocker,
         };
 
         _view.Model = _viewModel;
@@ -189,7 +204,14 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
     private void View_OnAdvButtonClicked()
     {
-        _advertisementManager.ShowRewardedAd(REWARDED_ADV_CUSTOM_ID);
+        if (_gameModel.HasAdblocker)
+        {
+            ContinuePlaying();
+        }
+        else
+        {
+            _advertisementManager.ShowRewardedAd(REWARDED_ADV_CUSTOM_ID);
+        }
     }
 
     private void AdvertisementManager_OnRewardedShown(string customId)
@@ -199,6 +221,11 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
             return;
         }
 
+        ContinuePlaying();
+    }
+
+    private void ContinuePlaying()
+    {
         _hudManager.HideAdditional<GameFailureHudMediator>();
 
         if (_gameStateManager.Current is GameplayState gameplayState)

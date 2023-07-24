@@ -17,6 +17,7 @@ public sealed class MenuHudModel : Observable
     public int MaxScore;
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
+    public bool SupportVisible;
     public bool TutorialToggleVisible;
     public bool TutorialToggleChecked;
 }
@@ -26,6 +27,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnPlayButtonClicked;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
+    public event Action OnSupportButtonClicked;
     public event Action<bool> OnToggleValueChanged;
 
     [SerializeField]
@@ -33,6 +35,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private Button _btnPlay;
+
+    [SerializeField]
+    private Button _btnSupport;
 
     [SerializeField]
     private Toggle _tutorialToggle;
@@ -46,6 +51,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
+
+        if (_btnSupport != null)
+        {
+            _btnSupport.onClick.AddListener(ButtonSupportClickHandler);
+        }
     }
 
     protected override void OnDisable()
@@ -54,6 +64,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
+
+        if (_btnSupport != null)
+        {
+            _btnSupport.onClick.RemoveListener(ButtonSupportClickHandler);
+        }
     }
 
     protected override void OnModelChanged(MenuHudModel model)
@@ -62,6 +77,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
         _tutorialToggle.gameObject.SetActive(model.TutorialToggleVisible);
         _tutorialToggle.SetIsOnWithoutNotify(model.TutorialToggleChecked);
+
+        if (_btnSupport != null)
+        {
+            _btnSupport.gameObject.SetActive(model.SupportVisible);
+        }
     }
 
     private void ButtonPlayClickHandler()
@@ -77,6 +97,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private void ButtonMusicClickHandler()
     {
         OnMusicButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonSupportClickHandler()
+    {
+        OnSupportButtonClicked.SafeInvoke();
     }
 
     private void ToggleTutorialValueChanged(bool isOn)
@@ -102,6 +127,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private HudManager _hudManager;
 
+    [Inject]
+    private AdblockManager _adblockManager;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -110,14 +138,17 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
         _view.OnToggleValueChanged += View_OnToggleValueChanged;
+        _view.OnSupportButtonClicked += View_OnSupportButtonClicked;
+
+        _adblockManager.OnChanged += AdblockManager_OnChanged;
 
         _viewModel = new MenuHudModel
         {
             MaxScore = _scoreManager.MaxScore,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
             IsMusicEnabled = _gameModel.IsMusicEnabled,
-            TutorialToggleVisible =
-                _gameModel.MaxScore > 0 && _hudManager.Orientation == HudOrientation.Vertical,
+            SupportVisible = IsSupportVisible(),
+            TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
         };
 
@@ -130,6 +161,48 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
         _view.OnToggleValueChanged -= View_OnToggleValueChanged;
+        _view.OnSupportButtonClicked -= View_OnSupportButtonClicked;
+
+        _adblockManager.OnChanged -= AdblockManager_OnChanged;
+    }
+
+    private void AdblockManager_OnChanged()
+    {
+        _viewModel.SupportVisible = IsSupportVisible();
+        _viewModel.SetChanged();
+    }
+
+    private bool IsTutorialToggleVisible()
+    {
+        if (_hudManager.Orientation == HudOrientation.Vertical)
+        {
+            if (_gameModel.TutorialCompleted)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsSupportVisible()
+    {
+        if (_hudManager.Orientation != HudOrientation.Vertical)
+        {
+            return false;
+        }
+
+        if (!_gameModel.TutorialCompleted)
+        {
+            return false;
+        }
+
+        if (_adblockManager.HasAdblocker)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     private void View_OnPlayButtonClicked()
@@ -169,5 +242,10 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _gameModel.SkipTutorial = isOn;
         _gameModel.Save();
+    }
+
+    private void View_OnSupportButtonClicked()
+    {
+        _hudManager.ShowAdditional<SupportUsHudMediator>();
     }
 }

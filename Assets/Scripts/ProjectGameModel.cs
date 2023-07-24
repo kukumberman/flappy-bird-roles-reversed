@@ -12,6 +12,8 @@ namespace Project
         public bool IsSfxEnabled;
         public bool IsMusicEnabled;
         public bool SkipTutorial;
+        public bool TutorialCompleted;
+        public bool HasAdblocker;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {
@@ -28,6 +30,9 @@ namespace Project
             Total = 0;
             IsSfxEnabled = config.GameSettings.AudioEnabledByDefault;
             IsMusicEnabled = config.GameSettings.AudioEnabledByDefault;
+            SkipTutorial = false;
+            TutorialCompleted = false;
+            HasAdblocker = false;
         }
     }
 }
