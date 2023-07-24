@@ -22943,6 +22943,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Config: {fileID: 4900000, guid: 8d3a4b9c50b5c6843a732977c2d4fd10, type: 3}
   ConfigAsScriptableObject: {fileID: 11400000, guid: c9ca709236095e34b999c56fb3394e00, type: 2}
+  SpriteStorage: {fileID: 11400000, guid: 0399f32a36b49a44c81d5795a4313657, type: 2}
   _overrideInitialState: 0
   InitialState: 0
   _overrideHudOrientation: 1

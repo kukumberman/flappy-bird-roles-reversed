@@ -20,6 +20,7 @@ public sealed class MenuHudModel : Observable
     public bool SupportVisible;
     public bool TutorialToggleVisible;
     public bool TutorialToggleChecked;
+    public Sprite LogoSprite;
 }
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
@@ -29,6 +30,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnMusicButtonClicked;
     public event Action OnSupportButtonClicked;
     public event Action<bool> OnToggleValueChanged;
+
+    [SerializeField]
+    private Image _imgLogo;
 
     [SerializeField]
     private Text _txtMaxScore;
@@ -82,6 +86,8 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         {
             _btnSupport.gameObject.SetActive(model.SupportVisible);
         }
+
+        _imgLogo.sprite = model.LogoSprite;
     }
 
     private void ButtonPlayClickHandler()
@@ -130,6 +136,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private AdblockManager _adblockManager;
 
+    [Inject]
+    private SpriteStorage _spriteStorage;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -150,6 +159,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             SupportVisible = IsSupportVisible(),
             TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
+            LogoSprite = GetLogoSprite(),
         };
 
         _view.Model = _viewModel;
@@ -188,6 +198,12 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     private bool IsSupportVisible()
     {
         return _adblockManager.ShouldShowBanner();
+    }
+
+    private Sprite GetLogoSprite()
+    {
+        var key = _hudManager.Orientation == HudOrientation.Vertical ? "logo_mobile" : "logo";
+        return _spriteStorage.Get(key);
     }
 
     private void View_OnPlayButtonClicked()

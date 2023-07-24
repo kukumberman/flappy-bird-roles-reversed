@@ -53,8 +53,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c930360ee71c4934588bd1bf15bd89a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _imgLogo: {fileID: 4890059557663191843}
   _txtMaxScore: {fileID: 936719765131203997}
   _btnPlay: {fileID: 936719765355819127}
+  _btnSupport: {fileID: 0}
   _tutorialToggle: {fileID: 1202046672653281073}
   _soundButtonsView: {fileID: 3830634667308555269}
 --- !u!1 &936719764717750064

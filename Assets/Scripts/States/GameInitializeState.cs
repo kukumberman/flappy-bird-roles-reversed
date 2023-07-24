@@ -61,6 +61,7 @@ namespace Project.States
 
             var inputManager = new InputManager { InputType = ConfigureInputType() };
             var adblockManager = new AdblockManager();
+            _game.SpriteStorage.Initialize();
 
             _context.Install(config);
             _context.Install(gameModel);
@@ -69,6 +70,7 @@ namespace Project.States
             _context.Install(new PipeManager());
             _context.Install(inputManager);
             _context.Install(adblockManager);
+            _context.Install(_game.SpriteStorage);
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
