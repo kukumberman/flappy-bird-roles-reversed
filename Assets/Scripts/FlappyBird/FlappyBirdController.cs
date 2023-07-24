@@ -76,10 +76,12 @@ public sealed class FlappyBirdController : MonoBehaviour
     {
         var pos = _bird.transform.position;
 
+        _lastHeightIndex = _gameSettings.StartHeightIndex;
+        _currentHeightOrigin = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
+        _nextHeightOrigin = _currentHeightOrigin;
+
         if (resetHeight)
         {
-            _lastHeightIndex = _gameSettings.StartHeightIndex;
-            _currentHeightOrigin = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
             pos.y = _currentHeightOrigin;
         }
 

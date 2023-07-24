@@ -250,7 +250,7 @@ namespace Project.States
         {
             _attemptCounter += 1;
 
-            _birdController.DoReset(false);
+            _birdController.DoReset();
             _pipeManager.ClearPipes();
             _cakeManager.HandleContinue();
             _dogManager.Hide();
