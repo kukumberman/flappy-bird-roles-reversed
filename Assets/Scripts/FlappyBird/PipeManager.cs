@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Managers;
 using Game.UI;
 using Injection;
 using Project.Config;
@@ -22,6 +23,9 @@ public sealed class PipeManager
 
     [Inject]
     private ProjectGameConfig _gameConfig;
+
+    [Inject]
+    private HudManager _hudManager;
 
     private List<PipeView> _pipes = new();
 
@@ -97,11 +101,21 @@ public sealed class PipeManager
             return;
         }
 
+        // Dima: dumb way
+        var offset = 3;
+        if (_hudManager.Orientation == Game.Enums.HudOrientation.Vertical)
+        {
+            offset = 0;
+        }
+
         var lastPipe = _pipes[_pipes.Count - 1];
 
         var halfHeight = lastPipe.GetTotalHeight() * 0.5f;
         var min = _boundsManager.Top - halfHeight;
         var max = _boundsManager.Bottom + halfHeight;
+
+        min += offset;
+        max -= offset;
 
         var clampedHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
 
