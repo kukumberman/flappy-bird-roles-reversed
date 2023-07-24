@@ -7464,7 +7464,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 7562513851427674931, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   m_audioClip: {fileID: 8300000, guid: d70e00547f5d0224da537294afee1ffa, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.1
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -27072,19 +27072,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c03390cd6e03db499a2cedf780e0b0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minMaxSpawnTimeInSeconds: {x: 20, y: 20}
+  _minMaxSpawnTimeInSeconds: {x: 20, y: 60}
   _splineAnimate: {fileID: 2143256939875143071}
-  _splinesForPlane:
-  - {fileID: 2062539354}
-  - {fileID: 784084940}
-  - {fileID: 279355515}
-  - {fileID: 1398209881}
-  _splinesForHelicopter:
-  - {fileID: 8380163854405430209}
-  - {fileID: 1519272697}
-  - {fileID: 1929251047}
-  - {fileID: 133231097}
-  - {fileID: 1991705514}
   _airplanes:
   - {fileID: 235042732}
   - {fileID: 1624517813}
@@ -27092,6 +27081,26 @@ MonoBehaviour:
   - {fileID: 710911836}
   - {fileID: 1130920490}
   - {fileID: 602640040}
+  _planeData:
+    AudioClip: {fileID: 8300000, guid: f2db5c36668300c4f97db3cc61e1162d, type: 3}
+    Splines:
+    - {fileID: 1257389918}
+    - {fileID: 2062539354}
+    - {fileID: 784084940}
+    - {fileID: 279355515}
+    - {fileID: 1398209881}
+    - {fileID: 796212327}
+    - {fileID: 2095491441}
+    - {fileID: 1781820991}
+  _helicopterData:
+    AudioClip: {fileID: 8300000, guid: 1ed9ea14b8ed4974288932ec2f05119a, type: 3}
+    Splines:
+    - {fileID: 8380163854405430209}
+    - {fileID: 1519272697}
+    - {fileID: 1929251047}
+    - {fileID: 133231097}
+    - {fileID: 1991705514}
+  _audioSource: {fileID: 7264337073387193063}
 --- !u!82 &7264337073387193063
 AudioSource:
   m_ObjectHideFlags: 0
@@ -27102,8 +27111,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -1372599738461222318, guid: ad527e87244be6244b8185524a594b6d, type: 2}
-  m_audioClip: {fileID: 8300000, guid: f2db5c36668300c4f97db3cc61e1162d, type: 3}
-  m_PlayOnAwake: 1
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 0.228
   m_Pitch: 1
   Loop: 1

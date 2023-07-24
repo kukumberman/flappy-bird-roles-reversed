@@ -9,6 +9,13 @@ public enum AirplaneType
 
 public sealed class AirplaneManager : MonoBehaviour
 {
+    [System.Serializable]
+    public class Data
+    {
+        public AudioClip AudioClip;
+        public SplineContainer[] Splines;
+    }
+
     [SerializeField]
     private Vector2 _minMaxSpawnTimeInSeconds;
 
@@ -16,13 +23,16 @@ public sealed class AirplaneManager : MonoBehaviour
     private SplineAnimate _splineAnimate;
 
     [SerializeField]
-    private SplineContainer[] _splinesForPlane;
-
-    [SerializeField]
-    private SplineContainer[] _splinesForHelicopter;
-
-    [SerializeField]
     private AirplaneView[] _airplanes;
+
+    [SerializeField]
+    private Data _planeData;
+
+    [SerializeField]
+    private Data _helicopterData;
+
+    [SerializeField]
+    private AudioSource _audioSource;
 
     private int _lastRandomizedIndex;
     private bool _isActive;
@@ -40,7 +50,7 @@ public sealed class AirplaneManager : MonoBehaviour
     {
         _isActive = _splineAnimate.NormalizedTime > 0 && _splineAnimate.NormalizedTime < 1;
 
-        if (!_isPaused)
+        if (!_isPaused && !_isActive)
         {
             _time -= Time.deltaTime;
         }
@@ -67,14 +77,17 @@ public sealed class AirplaneManager : MonoBehaviour
 
         SetActive(randomizedIndex);
 
-        var splines =
+        var data =
             _airplanes[randomizedIndex].AirplaneType == AirplaneType.Helicopter
-                ? _splinesForHelicopter
-                : _splinesForPlane;
+                ? _helicopterData
+                : _planeData;
 
-        var splineIndex = Random.Range(0, splines.Length);
-        _splineAnimate.Container = splines[splineIndex];
+        var splineIndex = Random.Range(0, data.Splines.Length);
+        _splineAnimate.Container = data.Splines[splineIndex];
         _splineAnimate.Restart(true);
+
+        _audioSource.clip = data.AudioClip;
+        _audioSource.Play();
     }
 
     public void OnPauseChanged(bool isPaused)
