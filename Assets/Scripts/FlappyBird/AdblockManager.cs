@@ -23,4 +23,14 @@ public sealed class AdblockManager
 
         _advertisementManager.DestroyBannerAd();
     }
+
+    public void Reset()
+    {
+        _gameModel.HasAdblocker = false;
+        _gameModel.Save();
+
+        OnChanged.SafeInvoke();
+
+        _advertisementManager.CreateBannerView();
+    }
 }
