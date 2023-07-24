@@ -87,11 +87,7 @@ public sealed class FlappyBirdController : MonoBehaviour
 
         if (resetHorizontal)
         {
-            pos.x = Mathf.Lerp(
-                _bounds.TopLeft.x,
-                _bounds.BottomRight.x,
-                _gameSettings.BirdHorizontal01
-            );
+            pos.x = Mathf.Lerp(_bounds.Left, _bounds.Right, _gameSettings.BirdHorizontal01);
         }
 
         _bird.transform.position = pos;

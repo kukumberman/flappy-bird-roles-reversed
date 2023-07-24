@@ -80,14 +80,14 @@ public sealed class ParallaxLayerView : MonoBehaviour
 
     public float GetHeightLevel()
     {
-        return Mathf.Lerp(_boundsManager.BottomRight.y, _boundsManager.TopLeft.y, _heightRange01);
+        return Mathf.Lerp(_boundsManager.Bottom, _boundsManager.Top, _heightRange01);
     }
 
     private void RemoveIfNeeded()
     {
         var removedCount = 0;
 
-        var leftBound = _boundsManager.TopLeft.x;
+        var leftBound = _boundsManager.Left;
 
         for (int i = _objects.Count - 1; i >= 0; i--)
         {
@@ -141,8 +141,6 @@ public sealed class ParallaxLayerView : MonoBehaviour
             return pos;
         }
 
-        var left = _boundsManager.TopLeft;
-        left.y = y + heightOffset;
-        return left;
+        return new Vector3(_boundsManager.Left, y + heightOffset, _boundsManager.Depth);
     }
 }

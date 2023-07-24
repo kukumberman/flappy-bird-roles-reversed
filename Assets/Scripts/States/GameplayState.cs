@@ -219,7 +219,7 @@ namespace Project.States
             }
 
             pos.y = bushes.GetHeightLevel();
-            pos.z = bushes.Bounds.TopLeft.z;
+            pos.z = bushes.Bounds.Depth;
             _dogManager.ShowAt(pos);
         }
 

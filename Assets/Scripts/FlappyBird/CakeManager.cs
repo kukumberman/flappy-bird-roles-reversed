@@ -126,8 +126,8 @@ public sealed class CakeManager : MonoBehaviour
 
     private void CreateCake(float x)
     {
-        var bottomRight = _parallaxManager.Layers[0].Bounds.BottomRight;
-        _cake.transform.position = new Vector3(x, bottomRight.y, bottomRight.z);
+        var layer = _parallaxManager.Layers[0];
+        _cake.transform.position = new Vector3(x, layer.Bounds.Bottom, layer.Bounds.Depth);
         _cake.Show();
     }
 }

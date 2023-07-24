@@ -100,13 +100,13 @@ public sealed class PipeManager
         var lastPipe = _pipes[_pipes.Count - 1];
 
         var halfHeight = lastPipe.GetTotalHeight() * 0.5f;
-        var min = _boundsManager.TopLeft.y - halfHeight;
-        var max = _boundsManager.BottomRight.y + halfHeight;
+        var min = _boundsManager.Top - halfHeight;
+        var max = _boundsManager.Bottom + halfHeight;
 
-        _pipeTargetVerticalHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
+        var clampedHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
 
         var t01 = _gameConfig.GameSettings.PipeVerticalSmoothness01 * 50 * Time.deltaTime;
-        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, _pipeTargetVerticalHeight, t01);
+        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, clampedHeight, t01);
 
         lastPipe.SetHeight(_pipeVerticalHeight);
     }
@@ -149,7 +149,7 @@ public sealed class PipeManager
         {
             var pipe = _pipes[i];
 
-            if (pipe.transform.position.x + kPipeHorizontalOffset < _boundsManager.TopLeft.x)
+            if (pipe.transform.position.x + kPipeHorizontalOffset < _boundsManager.Left)
             {
                 DestroyPipe(pipe);
                 _pipes.RemoveAt(i);
@@ -218,9 +218,6 @@ public sealed class PipeManager
 
     private Vector3 GetPositionOutsideScreen()
     {
-        var horizontalOffset = Vector3.right * kPipeHorizontalOffset;
-        var right = _boundsManager.BottomRight;
-        right.y = 0;
-        return right + horizontalOffset;
+        return new Vector3(_boundsManager.Right + kPipeHorizontalOffset, 0, _boundsManager.Depth);
     }
 }

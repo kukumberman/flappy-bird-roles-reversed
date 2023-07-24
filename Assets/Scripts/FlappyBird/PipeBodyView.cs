@@ -20,6 +20,13 @@ public sealed class PipeBodyView : MonoBehaviour
         return point;
     }
 
+    public Vector3 GetInnerBoundPoint()
+    {
+        var point = _boxCollider.transform.position + (Vector3)_boxCollider.offset;
+        point.y -= Mathf.Sign(_boxCollider.offset.y) * _boxCollider.size.y * 0.5f;
+        return point;
+    }
+
     public void Rotate(float angle)
     {
         var angles = _meshRenderer.transform.eulerAngles;
@@ -32,7 +39,12 @@ public sealed class PipeBodyView : MonoBehaviour
         if (_boxCollider != null)
         {
             var point = GetBoundPoint();
+            Gizmos.color = Color.white;
             Gizmos.DrawWireSphere(point, 0.5f);
+
+            var point2 = GetInnerBoundPoint();
+            Gizmos.color = Color.black;
+            Gizmos.DrawWireSphere(point2, 0.5f);
         }
     }
 }

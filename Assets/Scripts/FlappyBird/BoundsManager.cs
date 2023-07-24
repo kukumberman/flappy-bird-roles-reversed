@@ -2,21 +2,26 @@ using UnityEngine;
 
 public sealed class BoundsManager
 {
+    private readonly float _depth;
     private readonly Camera _camera;
     private readonly Plane _plane;
 
     private Vector3 _topLeft;
     private Vector3 _bottomRight;
 
-    public Vector3 TopLeft => _topLeft;
-    public Vector3 BottomRight => _bottomRight;
+    public float Left => _topLeft.x;
+    public float Right => _bottomRight.x;
+    public float Top => _topLeft.y;
+    public float Bottom => _bottomRight.y;
+    public float Depth => _depth;
 
-    public float Width => BottomRight.x - TopLeft.x;
+    public float Width => _bottomRight.x - _topLeft.x;
 
-    public float Height => TopLeft.y - BottomRight.y;
+    public float Height => _topLeft.y - _bottomRight.y;
 
     public BoundsManager(Camera camera, float depth)
     {
+        _depth = depth;
         _camera = camera;
         _plane = new Plane(Vector3.forward, new Vector3(0, 0, depth));
     }
