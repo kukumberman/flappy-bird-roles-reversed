@@ -289,7 +289,7 @@ MonoBehaviour:
   - {fileID: 1273158711553389541, guid: 14cf6c823c9ff394c8134f3322fca999, type: 3}
   - {fileID: 5541774364938352646, guid: 688cce46fcab61c45a886703621174f4, type: 3}
   - {fileID: 1263300059717535697, guid: 138cf179eb945d448b04464e7857bb11, type: 3}
-  _heightRange01: 0.13
+  _heightRange01: 0.205
   _randomizedScale: {x: 1.2, y: 1.5}
   _randomizedHeight: {x: -0.1, y: 0.1}
 --- !u!1001 &59656309
@@ -1029,7 +1029,7 @@ MonoBehaviour:
   - {fileID: 8544289401068667146, guid: 59583a2b7888411408f4af98bdd533da, type: 3}
   - {fileID: 2657014416436335179, guid: a68afe495d9d3d944b81d621c4d617e4, type: 3}
   - {fileID: 523102718028287374, guid: d17dc8e3accabf54bbf9b19d51402080, type: 3}
-  _heightRange01: 0.05
+  _heightRange01: 0.13
   _randomizedScale: {x: 0.8, y: 1.2}
   _randomizedHeight: {x: -0.1, y: 0.1}
 --- !u!114 &231138606 stripped
@@ -6706,7 +6706,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -1372599738461222318, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -9185,7 +9185,7 @@ MonoBehaviour:
   _horizontalGapSize: 30.7
   _prefabs:
   - {fileID: 2293791319582551376, guid: 1aa108348b4f77842804c25907bd2177, type: 3}
-  _heightRange01: 0
+  _heightRange01: 0.08
   _randomizedScale: {x: 1, y: 1}
   _randomizedHeight: {x: 0, y: 0}
 --- !u!1 &963194225
