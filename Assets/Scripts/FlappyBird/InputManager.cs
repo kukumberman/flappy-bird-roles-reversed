@@ -1,6 +1,66 @@
 using Project.Enums;
 using UnityEngine;
 
+public interface IInputStrategy
+{
+    bool GetKeyDown();
+
+    bool GetKeyUp();
+
+    Vector3 MousePosition();
+}
+
+public sealed class MouseInputStrategy : IInputStrategy
+{
+    public bool GetKeyDown()
+    {
+        return Input.GetKeyDown(KeyCode.Mouse0);
+    }
+
+    public bool GetKeyUp()
+    {
+        return Input.GetKeyUp(KeyCode.Mouse0);
+    }
+
+    public Vector3 MousePosition()
+    {
+        return Input.mousePosition;
+    }
+}
+
+public sealed class TouchInputStrategy : IInputStrategy
+{
+    public bool GetKeyDown()
+    {
+        if (Input.touchCount == 1)
+        {
+            return Input.GetTouch(0).phase == TouchPhase.Began;
+        }
+
+        return false;
+    }
+
+    public bool GetKeyUp()
+    {
+        if (Input.touchCount == 1)
+        {
+            return Input.GetTouch(0).phase == TouchPhase.Ended;
+        }
+
+        return false;
+    }
+
+    public Vector3 MousePosition()
+    {
+        if (Input.touchCount == 1)
+        {
+            return Input.GetTouch(0).position;
+        }
+
+        return Vector3.zero;
+    }
+}
+
 public sealed class InputManager
 {
     public InputType InputType;
@@ -11,11 +71,15 @@ public sealed class InputManager
     private Vector3 _clickedPosition;
     private Vector3 _releasedPosition;
 
+    private IInputStrategy _inputStrategy = null;
+
     public float Sensitivity = 3;
 
     public InputManager()
     {
         Reset();
+
+        _inputStrategy = SetupInputStrategy();
     }
 
     public void Reset()
@@ -42,12 +106,12 @@ public sealed class InputManager
 
     private void HandlePointerDrag()
     {
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (_inputStrategy.GetKeyDown())
         {
-            _clickedPosition = Input.mousePosition;
+            _clickedPosition = _inputStrategy.MousePosition();
             _isDragging = true;
         }
-        else if (Input.GetKeyUp(KeyCode.Mouse0))
+        else if (_inputStrategy.GetKeyUp())
         {
             _releasedPosition = _mousePosition;
             _isDragging = false;
@@ -55,7 +119,7 @@ public sealed class InputManager
 
         if (_isDragging)
         {
-            var offset = Input.mousePosition.y - _clickedPosition.y;
+            var offset = _inputStrategy.MousePosition().y - _clickedPosition.y;
             _mousePosition.y = _releasedPosition.y + offset * Sensitivity;
         }
     }
@@ -63,5 +127,11 @@ public sealed class InputManager
     public Vector3 GetMousePosition()
     {
         return _mousePosition;
+    }
+
+    private IInputStrategy SetupInputStrategy()
+    {
+        // Dima: todo try touch on android platform if bug is present?
+        return new MouseInputStrategy();
     }
 }
