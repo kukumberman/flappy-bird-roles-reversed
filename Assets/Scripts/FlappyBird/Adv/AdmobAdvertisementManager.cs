@@ -8,8 +8,8 @@ using GoogleMobileAds.Api;
 #if UNITY_ANDROID
 public sealed class AdmobAdvertisementManager : IAdvertisementManager
 {
-    private const string ANDROID_REWARDED_ADV_ID = "ca-app-pub-5000239428930283/2817444146";
-    private const string ANDROID_BANNER_ADV_ID = "ca-app-pub-5000239428930283/6250574073";
+    private const string ANDROID_REWARDED_ADV_ID = "ca-app-pub-5000239428930283/7228344323";
+    private const string ANDROID_BANNER_ADV_ID = "ca-app-pub-5000239428930283/3863297467";
 
     public event Action OnInitialized;
     public event Action<string> OnRewardedShown;
