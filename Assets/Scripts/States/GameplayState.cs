@@ -118,7 +118,7 @@ namespace Project.States
 
             //Dima: also should work on Android when back button clicked
             //Dima: todo - add toggle?
-            if (Input.GetKeyDown(KeyCode.Escape) && !_pauseManager.IsPaused)
+            if (Input.GetKeyDown(KeyCode.Escape) && !_pauseManager.IsPaused && _isAlive)
             {
                 ShowPauseHud();
             }
