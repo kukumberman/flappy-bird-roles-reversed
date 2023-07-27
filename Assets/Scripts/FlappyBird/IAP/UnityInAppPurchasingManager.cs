@@ -52,11 +52,7 @@ public sealed class UnityInAppPurchasingManager : IDetailedStoreListener, IInApp
             return false;
         }
 
-        price = string.Format(
-            "{0} {1}",
-            product.metadata.localizedPriceString,
-            product.metadata.isoCurrencyCode
-        );
+        price = product.metadata.localizedPriceString;
 
         return true;
     }
