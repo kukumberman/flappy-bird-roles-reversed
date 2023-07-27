@@ -87,6 +87,8 @@ namespace Project.States
 
         public override void Dispose()
         {
+            _inputManager.Reset();
+
             _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
 
             _cakeManager.Dispose();
