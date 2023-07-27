@@ -97,6 +97,9 @@ namespace Project.States
             var advertisementManager = GetAdvertisementManager();
             _context.InstallByType(advertisementManager, typeof(IAdvertisementManager));
 
+            var inAppPurchasingManager = GetInAppPurchasingManager();
+            _context.InstallByType(inAppPurchasingManager, typeof(IInAppPurchasingManager));
+
             _context.ApplyInstall();
 
             _audioManager.SetSfxState(gameModel.IsSfxEnabled);
@@ -114,6 +117,8 @@ namespace Project.States
             };
 
             advertisementManager.Initialize();
+
+            inAppPurchasingManager.Initialize();
         }
 
         public override void Dispose() { }
@@ -177,6 +182,15 @@ namespace Project.States
             return new AdmobAdvertisementManager();
 #else
             return new EmptyAdvertisementManager();
+#endif
+        }
+
+        private IInAppPurchasingManager GetInAppPurchasingManager()
+        {
+#if UNITY_ANDROID || UNITY_IOS
+            return new UnityInAppPurchasingManager();
+#else
+            return new EmptyInAppPurchasingManager();
 #endif
         }
 

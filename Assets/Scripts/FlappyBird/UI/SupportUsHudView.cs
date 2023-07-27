@@ -58,11 +58,16 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
 
 public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
 {
+    private const string ADBLOCK_PRODUCT_ID = "adblock";
+
     [Inject]
     private HudManager _hudManager;
 
     [Inject]
     private AdblockManager _adblockManager;
+
+    [Inject]
+    private IInAppPurchasingManager _inAppPurchasingManager;
 
     private SupportUsModel _viewModel;
 
@@ -70,8 +75,14 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
     {
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
         _view.OnPurchaseButtonClicked += View_OnPurchaseButtonClicked;
+        _inAppPurchasingManager.OnPurchaseSucceeded += InAppPurchasingManager_OnPurchaseSucceeded;
 
         _viewModel = new SupportUsModel { PriceText = "300 bux", };
+
+        if (_inAppPurchasingManager.TryGetProductPrice(ADBLOCK_PRODUCT_ID, out string price))
+        {
+            _viewModel.PriceText = price;
+        }
 
         _view.Model = _viewModel;
     }
@@ -80,6 +91,7 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
     {
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
         _view.OnPurchaseButtonClicked -= View_OnPurchaseButtonClicked;
+        _inAppPurchasingManager.OnPurchaseSucceeded -= InAppPurchasingManager_OnPurchaseSucceeded;
     }
 
     private void View_OnCloseButtonClicked()
@@ -89,12 +101,21 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
 
     private void View_OnPurchaseButtonClicked()
     {
-        HideSelf();
-        _adblockManager.PurchasedSuccessfully();
+        // Dima: display loading screen?
+        _inAppPurchasingManager.Purchase(ADBLOCK_PRODUCT_ID);
     }
 
     private void HideSelf()
     {
         _hudManager.HideAdditional<SupportUsHudMediator>();
+    }
+
+    private void InAppPurchasingManager_OnPurchaseSucceeded(string id)
+    {
+        if (id == ADBLOCK_PRODUCT_ID)
+        {
+            HideSelf();
+            _adblockManager.PurchasedSuccessfully();
+        }
     }
 }

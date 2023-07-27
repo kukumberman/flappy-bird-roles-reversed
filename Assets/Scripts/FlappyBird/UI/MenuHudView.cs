@@ -139,6 +139,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private SpriteStorage _spriteStorage;
 
+    [Inject]
+    private IInAppPurchasingManager _inAppPurchasingManager;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -150,6 +153,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnSupportButtonClicked += View_OnSupportButtonClicked;
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
+        _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
 
         _viewModel = new MenuHudModel
         {
@@ -174,9 +178,16 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnSupportButtonClicked -= View_OnSupportButtonClicked;
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
+        _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
     }
 
     private void AdblockManager_OnChanged()
+    {
+        _viewModel.SupportVisible = IsSupportVisible();
+        _viewModel.SetChanged();
+    }
+
+    private void InAppPurchasingManager_OnInitializedEvent()
     {
         _viewModel.SupportVisible = IsSupportVisible();
         _viewModel.SetChanged();
@@ -198,6 +209,11 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     private bool IsSupportVisible()
     {
         if (Application.platform == RuntimePlatform.Android)
+        {
+            return false;
+        }
+
+        if (!_inAppPurchasingManager.IsInitialized)
         {
             return false;
         }
