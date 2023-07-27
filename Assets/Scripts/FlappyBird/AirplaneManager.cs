@@ -36,6 +36,7 @@ public sealed class AirplaneManager : MonoBehaviour
 
     private int _lastRandomizedIndex;
     private bool _isActive;
+    private bool _isActivePreviousFrame;
     private float _time;
     private bool _isPaused;
 
@@ -49,6 +50,13 @@ public sealed class AirplaneManager : MonoBehaviour
     private void Update()
     {
         _isActive = _splineAnimate.NormalizedTime > 0 && _splineAnimate.NormalizedTime < 1;
+
+        if (_isActive != _isActivePreviousFrame)
+        {
+            OnActiveStateChanged();
+        }
+
+        _isActivePreviousFrame = _isActive;
 
         if (!_isPaused && !_isActive)
         {
@@ -87,6 +95,7 @@ public sealed class AirplaneManager : MonoBehaviour
         _splineAnimate.Restart(true);
 
         _audioSource.clip = data.AudioClip;
+        _audioSource.enabled = true;
         _audioSource.Play();
     }
 
@@ -118,5 +127,10 @@ public sealed class AirplaneManager : MonoBehaviour
         {
             _airplanes[i].gameObject.SetActive(i == index);
         }
+    }
+
+    private void OnActiveStateChanged()
+    {
+        _audioSource.enabled = _isActive;
     }
 }
