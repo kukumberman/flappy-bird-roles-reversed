@@ -197,6 +197,11 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private bool IsSupportVisible()
     {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            return false;
+        }
+
         return _adblockManager.ShouldShowBanner();
     }
 
