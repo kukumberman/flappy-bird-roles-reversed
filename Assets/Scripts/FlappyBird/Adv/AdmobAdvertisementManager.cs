@@ -233,6 +233,8 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
 
         Debug.Log("Banner view created.");
 
+        _bannerView.LoadAd(new AdRequest());
+
         ShowBannerAd();
     }
 
