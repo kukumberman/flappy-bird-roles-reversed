@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using Core;
 using Game.Core.UI;
 using Game.Managers;
@@ -10,7 +9,6 @@ using Project;
 using Project.States;
 using UnityEngine;
 using UnityEngine.UI;
-using Text = TMPro.TextMeshProUGUI;
 
 public sealed class PauseHudModel : Observable
 {
@@ -26,36 +24,13 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     public event Action OnMusicButtonClicked;
 
     [SerializeField]
-    private int _countdownInSeconds = 3;
-
-    [SerializeField]
     private Button _btnContinue;
 
     [SerializeField]
     private Button _btnMenu;
 
     [SerializeField]
-    private Text _txtCountdown;
-
-    [SerializeField]
-    private GameObject _pauseContainer;
-
-    [SerializeField]
-    private GameObject _countdownContainer;
-
-    [SerializeField]
     private SoundButtonsView _soundButtonsView;
-
-    [SerializeField]
-    private CountdownTimerAnimated _countdownAnimated;
-
-    private Coroutine _countdownCoroutine;
-
-    private void Awake()
-    {
-        _pauseContainer.SetActive(true);
-        _countdownContainer.SetActive(false);
-    }
 
     protected override void OnEnable()
     {
@@ -71,12 +46,6 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
         _btnMenu.onClick.RemoveListener(ButtonMenuClickHandler);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
-
-        if (_countdownCoroutine != null)
-        {
-            StopCoroutine(_countdownCoroutine);
-            _countdownCoroutine = null;
-        }
     }
 
     protected override void OnModelChanged(PauseHudModel model)
@@ -85,34 +54,6 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     }
 
     private void ButtonContinueClickHandler()
-    {
-        _pauseContainer.SetActive(false);
-        _countdownContainer.SetActive(true);
-
-        _countdownCoroutine = StartCoroutine(Countdown());
-    }
-
-    private IEnumerator Countdown()
-    {
-        var countdown = _countdownInSeconds;
-
-        var wait = new WaitForSeconds(1);
-
-        while (countdown > 0)
-        {
-            _txtCountdown.text = $"{countdown}";
-            countdown -= 1;
-            if (_countdownAnimated != null)
-            {
-                _countdownAnimated.Animate();
-            }
-            yield return wait;
-        }
-
-        HideAndContinue();
-    }
-
-    private void HideAndContinue()
     {
         OnContinue.SafeInvoke();
     }
@@ -135,14 +76,8 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
 
 public sealed class PauseHudMediator : Mediator<PauseHudView>
 {
-    [Inject]
-    private PauseManager _pauseManager;
-
-    [Inject]
-    private HudManager _hudManager;
-
-    [Inject]
-    private GameStateManager _gameStateManager;
+    public event Action OnContinueClicked;
+    public event Action OnMenuClicked;
 
     [Inject]
     private ProjectGameModel _gameModel;
@@ -159,8 +94,6 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
 
-        _pauseManager.IsPaused = true;
-
         _viewModel = new PauseHudModel()
         {
             IsMusicEnabled = _gameModel.IsMusicEnabled,
@@ -176,24 +109,16 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
-
-        _pauseManager.IsPaused = false;
     }
 
     private void View_OnContinue()
     {
-        HideSelf();
+        OnContinueClicked.SafeInvoke();
     }
 
     private void View_OnMenuButtonClicked()
     {
-        HideSelf();
-        _gameStateManager.SwitchToState(new MainMenuState());
-    }
-
-    private void HideSelf()
-    {
-        _hudManager.HideAdditional<PauseHudMediator>();
+        OnMenuClicked.SafeInvoke();
     }
 
     private void View_OnSfxButtonClicked()

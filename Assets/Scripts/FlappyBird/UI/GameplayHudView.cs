@@ -46,11 +46,10 @@ public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
 
 public sealed class GameplayHudMediator : Mediator<GameplayHudView>
 {
-    [Inject]
-    private ScoreManager _scoreManager;
+    public event Action OnPauseClicked;
 
     [Inject]
-    private HudManager _hudManager;
+    private ScoreManager _scoreManager;
 
     private GameplayHudModel _viewModel;
 
@@ -78,6 +77,6 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
 
     private void View_OnPauseButtonClicked()
     {
-        _hudManager.ShowAdditional<PauseHudMediator>();
+        OnPauseClicked.SafeInvoke();
     }
 }

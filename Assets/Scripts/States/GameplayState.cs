@@ -52,6 +52,9 @@ namespace Project.States
         [Inject]
         private PipeManager _pipeManager;
 
+        [Inject]
+        private GameStateManager _gameStateManager;
+
         private bool _isAlive = true;
         private bool _isGrounded = false;
 
@@ -59,6 +62,10 @@ namespace Project.States
 
         private int _previousMaxScore;
         private int _attemptCounter;
+
+        private GameplayHudMediator _gameplayHud;
+        private PauseHudMediator _pauseHud;
+        private CountdownHudMediator _countdownHud;
 
         public override void Initialize()
         {
@@ -76,7 +83,8 @@ namespace Project.States
 
             _birdController.View.OnCollision += Bird_OnCollision;
 
-            _hudManager.ShowAdditional<GameplayHudMediator>();
+            _gameplayHud = _hudManager.ShowAdditional<GameplayHudMediator>();
+            _gameplayHud.OnPauseClicked += GameplayHud_OnPauseClicked;
 
             _birdController.DoReset();
 
@@ -87,6 +95,16 @@ namespace Project.States
 
         public override void Dispose()
         {
+            _gameplayHud.OnPauseClicked -= GameplayHud_OnPauseClicked;
+            _gameplayHud = null;
+
+            UnsubscribeFromPauseHud();
+
+            if (_hudManager.IsShowed<PauseHudMediator>())
+            {
+                _hudManager.HideAdditional<PauseHudMediator>();
+            }
+
             _inputManager.Reset();
 
             _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
@@ -239,7 +257,38 @@ namespace Project.States
 
         private void ShowPauseHud()
         {
-            _hudManager.ShowAdditional<PauseHudMediator>();
+            _pauseManager.IsPaused = true;
+            _pauseHud = _hudManager.ShowAdditional<PauseHudMediator>();
+            _pauseHud.OnContinueClicked += PauseHud_OnContinueClicked;
+            _pauseHud.OnMenuClicked += PauseHud_OnMenuClicked;
+        }
+
+        private void GameplayHud_OnPauseClicked()
+        {
+            ShowPauseHud();
+        }
+
+        private void PauseHud_OnMenuClicked()
+        {
+            _pauseManager.IsPaused = false;
+            _gameStateManager.SwitchToState(new MainMenuState());
+        }
+
+        private void PauseHud_OnContinueClicked()
+        {
+            UnsubscribeFromPauseHud();
+            _hudManager.HideAdditional<PauseHudMediator>();
+
+            _countdownHud = _hudManager.ShowAdditional<CountdownHudMediator>();
+            _countdownHud.OnEnd += CountdownHud_OnEnd;
+        }
+
+        private void CountdownHud_OnEnd()
+        {
+            _countdownHud.OnEnd -= CountdownHud_OnEnd;
+            _countdownHud = null;
+            _hudManager.HideAdditional<CountdownHudMediator>();
+            _pauseManager.IsPaused = false;
         }
 
         private void PauseManager_OnPauseChanged()
@@ -259,6 +308,16 @@ namespace Project.States
 
             _isAlive = true;
             _isGrounded = false;
+        }
+
+        private void UnsubscribeFromPauseHud()
+        {
+            if (_pauseHud != null)
+            {
+                _pauseHud.OnContinueClicked -= PauseHud_OnContinueClicked;
+                _pauseHud.OnMenuClicked -= PauseHud_OnMenuClicked;
+                _pauseHud = null;
+            }
         }
     }
 }
