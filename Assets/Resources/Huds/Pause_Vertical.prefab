@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7507717568191975658}
   - component: {fileID: 5027844773896067466}
   - component: {fileID: 6567442483715718757}
+  - component: {fileID: 1600120939186286919}
   m_Layer: 5
   m_Name: '[Text (TMP)] Countdown'
   m_TagString: Untagged
@@ -134,6 +135,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!225 &1600120939186286919
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551396945924487842}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &875809741967143016
 GameObject:
   m_ObjectHideFlags: 0
@@ -1152,6 +1165,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8023540399019590319}
   - component: {fileID: 3899740378257892338}
+  - component: {fileID: 4984082916172784516}
   m_Layer: 5
   m_Name: Pause_Vertical
   m_TagString: Untagged
@@ -1199,6 +1213,23 @@ MonoBehaviour:
   _pauseContainer: {fileID: 7394747123320604765}
   _countdownContainer: {fileID: 3536424654908442868}
   _soundButtonsView: {fileID: 7997582403164505538}
+  _countdownAnimated: {fileID: 4984082916172784516}
+--- !u!114 &4984082916172784516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7547462124447357252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43a777c2ddd89af4c9bfe9d611ca87ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1600120939186286919}
+  _tweenDuration: 0.5
+  _maxScale: 2
+  _maxAngle: 20
 --- !u!1001 &7983292701973301594
 PrefabInstance:
   m_ObjectHideFlags: 0

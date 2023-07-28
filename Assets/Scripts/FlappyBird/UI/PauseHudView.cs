@@ -46,6 +46,9 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
 
+    [SerializeField]
+    private CountdownTimerAnimated _countdownAnimated;
+
     private Coroutine _countdownCoroutine;
 
     private void Awake()
@@ -99,6 +102,10 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
         {
             _txtCountdown.text = $"{countdown}";
             countdown -= 1;
+            if (_countdownAnimated != null)
+            {
+                _countdownAnimated.Animate();
+            }
             yield return wait;
         }
 
