@@ -138,11 +138,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 {
     private const string REWARDED_ADV_CUSTOM_ID = "continueGameplay";
 
-    [Inject]
-    private GameStateManager _gameStateManager;
-
-    [Inject]
-    private HudManager _hudManager;
+    public event Action OnContinuePlaying;
+    public event Action OnRetryClicked;
+    public event Action OnMenuClicked;
 
     [Inject]
     private IAdvertisementManager _advertisementManager;
@@ -194,19 +192,19 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
     private void View_OnRetryButtonClicked()
     {
-        _gameStateManager.SwitchToState(new GameplayState());
+        OnRetryClicked.SafeInvoke();
     }
 
     private void View_OnMenuButtonClicked()
     {
-        _gameStateManager.SwitchToState(new MainMenuState());
+        OnMenuClicked.SafeInvoke();
     }
 
     private void View_OnAdvButtonClicked()
     {
         if (_gameModel.HasAdblocker)
         {
-            ContinuePlaying();
+            OnContinuePlaying.SafeInvoke();
         }
         else
         {
@@ -221,16 +219,6 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
             return;
         }
 
-        ContinuePlaying();
-    }
-
-    private void ContinuePlaying()
-    {
-        _hudManager.HideAdditional<GameFailureHudMediator>();
-
-        if (_gameStateManager.Current is GameplayState gameplayState)
-        {
-            gameplayState.ContinuePlaying();
-        }
+        OnContinuePlaying.SafeInvoke();
     }
 }

@@ -66,6 +66,7 @@ namespace Project.States
         private GameplayHudMediator _gameplayHud;
         private PauseHudMediator _pauseHud;
         private CountdownHudMediator _countdownHud;
+        private GameFailureHudMediator _failureHud;
 
         public override void Initialize()
         {
@@ -90,6 +91,7 @@ namespace Project.States
 
             _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
 
+            // Dima: redundant call if used has adblock
             _advertisementManager.LoadRewardedAd();
         }
 
@@ -112,6 +114,8 @@ namespace Project.States
             _cakeManager.Dispose();
 
             _delayer.Dispose();
+
+            UnsubscribeFromFailureHud();
 
             if (_hudManager.IsShowed<GameFailureHudMediator>())
             {
@@ -245,14 +249,43 @@ namespace Project.States
 
         private void ShowFailureHud()
         {
-            _hudManager.ShowAdditional(
-                new GameFailureHudMediator(
-                    _scoreManager.Score,
-                    _previousMaxScore,
-                    _scoreManager.Total,
-                    _attemptCounter == 0
-                )
+            _failureHud = new GameFailureHudMediator(
+                _scoreManager.Score,
+                _previousMaxScore,
+                _scoreManager.Total,
+                _attemptCounter == 0
             );
+
+            _failureHud.OnRetryClicked += FailureHud_OnRetryClicked;
+            _failureHud.OnMenuClicked += FailureHud_OnMenuClicked;
+            _failureHud.OnContinuePlaying += FailureHud_OnContinuePlaying;
+
+            _hudManager.ShowAdditional(_failureHud);
+        }
+
+        private void FailureHud_OnContinuePlaying()
+        {
+            _hudManager.HideAdditional<GameFailureHudMediator>();
+
+            UnsubscribeFromFailureHud();
+
+            _pauseManager.IsPaused = true;
+            _countdownHud = _hudManager.ShowAdditional<CountdownHudMediator>();
+            _countdownHud.OnEnd += Failure_CountdownHud_OnEnd;
+
+            _birdController.DoReset();
+            _pipeManager.ClearPipes();
+            _cakeManager.HandleContinue();
+        }
+
+        private void FailureHud_OnMenuClicked()
+        {
+            _gameStateManager.SwitchToState(new MainMenuState());
+        }
+
+        private void FailureHud_OnRetryClicked()
+        {
+            _gameStateManager.SwitchToState(new GameplayState());
         }
 
         private void ShowPauseHud()
@@ -280,15 +313,24 @@ namespace Project.States
             _hudManager.HideAdditional<PauseHudMediator>();
 
             _countdownHud = _hudManager.ShowAdditional<CountdownHudMediator>();
-            _countdownHud.OnEnd += CountdownHud_OnEnd;
+            _countdownHud.OnEnd += Pause_CountdownHud_OnEnd;
         }
 
-        private void CountdownHud_OnEnd()
+        private void Pause_CountdownHud_OnEnd()
         {
-            _countdownHud.OnEnd -= CountdownHud_OnEnd;
+            _countdownHud.OnEnd -= Pause_CountdownHud_OnEnd;
             _countdownHud = null;
             _hudManager.HideAdditional<CountdownHudMediator>();
             _pauseManager.IsPaused = false;
+        }
+
+        private void Failure_CountdownHud_OnEnd()
+        {
+            _countdownHud.OnEnd -= Failure_CountdownHud_OnEnd;
+            _countdownHud = null;
+            _hudManager.HideAdditional<CountdownHudMediator>();
+            _pauseManager.IsPaused = false;
+            ContinuePlaying();
         }
 
         private void PauseManager_OnPauseChanged()
@@ -297,13 +339,10 @@ namespace Project.States
             _airplaneManager.OnPauseChanged(_pauseManager.IsPaused);
         }
 
-        public void ContinuePlaying()
+        private void ContinuePlaying()
         {
             _attemptCounter += 1;
 
-            _birdController.DoReset();
-            _pipeManager.ClearPipes();
-            _cakeManager.HandleContinue();
             _dogManager.Hide();
 
             _isAlive = true;
@@ -317,6 +356,17 @@ namespace Project.States
                 _pauseHud.OnContinueClicked -= PauseHud_OnContinueClicked;
                 _pauseHud.OnMenuClicked -= PauseHud_OnMenuClicked;
                 _pauseHud = null;
+            }
+        }
+
+        private void UnsubscribeFromFailureHud()
+        {
+            if (_failureHud != null)
+            {
+                _failureHud.OnRetryClicked -= FailureHud_OnRetryClicked;
+                _failureHud.OnMenuClicked -= FailureHud_OnMenuClicked;
+                _failureHud.OnContinuePlaying -= FailureHud_OnContinuePlaying;
+                _failureHud = null;
             }
         }
     }
