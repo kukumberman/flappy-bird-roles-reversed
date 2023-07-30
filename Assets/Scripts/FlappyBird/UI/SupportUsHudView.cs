@@ -4,7 +4,7 @@ using Game.Core.UI;
 using Game.Managers;
 using Game.UI.Hud;
 using Injection;
-using Project;
+using Project.Config;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
@@ -69,6 +69,9 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
     [Inject]
     private IInAppPurchasingManager _inAppPurchasingManager;
 
+    [Inject]
+    private ProjectGameConfig _gameConfig;
+
     private SupportUsModel _viewModel;
 
     protected override void Show()
@@ -78,11 +81,7 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
         _inAppPurchasingManager.OnPurchaseSucceeded += InAppPurchasingManager_OnPurchaseSucceeded;
 
         _viewModel = new SupportUsModel { PriceText = "300 bux", };
-
-        if (_inAppPurchasingManager.TryGetProductPrice(ADBLOCK_PRODUCT_ID, out string price))
-        {
-            _viewModel.PriceText = price;
-        }
+        _viewModel.PriceText = GetPriceText();
 
         _view.Model = _viewModel;
     }
@@ -92,6 +91,21 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
         _view.OnPurchaseButtonClicked -= View_OnPurchaseButtonClicked;
         _inAppPurchasingManager.OnPurchaseSucceeded -= InAppPurchasingManager_OnPurchaseSucceeded;
+    }
+
+    private string GetPriceText()
+    {
+        if (_gameConfig.GameSettings.OverrideSupporterPackPriceText)
+        {
+            return _gameConfig.GameSettings.SupporterPackPriceText;
+        }
+
+        if (_inAppPurchasingManager.TryGetProductPrice(ADBLOCK_PRODUCT_ID, out string price))
+        {
+            return price;
+        }
+
+        return "unknown price";
     }
 
     private void View_OnCloseButtonClicked()
