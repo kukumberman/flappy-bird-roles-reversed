@@ -50,6 +50,9 @@ namespace Project.States
         private IAdvertisementManager _advertisementManager;
 
         [Inject]
+        private AdblockManager _adblockManager;
+
+        [Inject]
         private PipeManager _pipeManager;
 
         [Inject]
@@ -89,8 +92,10 @@ namespace Project.States
 
             _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
 
-            // Dima: redundant call if used has adblock
-            _advertisementManager.LoadRewardedAd();
+            if (!_adblockManager.HasAdblocker)
+            {
+                _advertisementManager.LoadRewardedAd();
+            }
         }
 
         public override void Dispose()

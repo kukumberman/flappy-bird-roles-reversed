@@ -95,6 +95,12 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
 
     public void LoadRewardedAd()
     {
+        // Dima: do not load in case if available
+        if (_rewardedAd != null && _rewardedAd.CanShowAd())
+        {
+            return;
+        }
+
         // Clean up the old ad before loading a new one.
         if (_rewardedAd != null)
         {

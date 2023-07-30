@@ -208,7 +208,15 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         }
         else
         {
-            _advertisementManager.ShowRewardedAd(REWARDED_ADV_CUSTOM_ID);
+            if (_advertisementManager.CanShowRewardedAdv())
+            {
+                _advertisementManager.ShowRewardedAd(REWARDED_ADV_CUSTOM_ID);
+            }
+            else
+            {
+                // Dima: video is not loaded, continue playing by default
+                OnContinuePlaying.SafeInvoke();
+            }
         }
     }
 
