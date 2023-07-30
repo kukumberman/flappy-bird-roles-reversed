@@ -55,9 +55,6 @@ namespace Project.States
         [Inject]
         private GameStateManager _gameStateManager;
 
-        private bool _isAlive = true;
-        private bool _isGrounded = false;
-
         private TimerDelayer _delayer;
 
         private int _previousMaxScore;
@@ -82,7 +79,8 @@ namespace Project.States
             _pipeManager.Initialize();
             _pipeManager.SpawnFirstPipe();
 
-            _birdController.View.OnCollision += Bird_OnCollision;
+            _birdController.OnCollision += BirdController_OnCollision;
+            _birdController.OnLanded += BirdController_OnLanded;
 
             _gameplayHud = _hudManager.ShowAdditional<GameplayHudMediator>();
             _gameplayHud.OnPauseClicked += GameplayHud_OnPauseClicked;
@@ -123,7 +121,8 @@ namespace Project.States
             }
             _hudManager.HideAdditional<GameplayHudMediator>();
 
-            _birdController.View.OnCollision -= Bird_OnCollision;
+            _birdController.OnCollision -= BirdController_OnCollision;
+            _birdController.OnLanded -= BirdController_OnLanded;
 
             _timer.TICK -= Timer_TICK;
 
@@ -140,7 +139,11 @@ namespace Project.States
 
             //Dima: also should work on Android when back button clicked
             //Dima: todo - add toggle?
-            if (Input.GetKeyDown(KeyCode.Escape) && !_pauseManager.IsPaused && _isAlive)
+            if (
+                Input.GetKeyDown(KeyCode.Escape)
+                && !_pauseManager.IsPaused
+                && _birdController.IsAlive
+            )
             {
                 ShowPauseHud();
             }
@@ -152,12 +155,12 @@ namespace Project.States
 
             _delayer.Tick();
 
-            if (!_isGrounded)
+            if (!_birdController.IsGrounded)
             {
                 _birdController.HandleRotation();
             }
 
-            if (_isAlive)
+            if (_birdController.IsAlive)
             {
                 _birdController.HandleHeightOrigin();
 
@@ -173,22 +176,16 @@ namespace Project.States
             }
         }
 
-        private void Bird_OnCollision(CollisionType collisionType)
+        private void BirdController_OnLanded()
         {
-            if (!_isAlive && collisionType == CollisionType.Ground)
-            {
-                _isGrounded = true;
-                _birdController.View.RotateSmoothlyToZero(
-                    _gameConfig.GameSettings.BirdRotationTweenDuration
-                );
-                _levelView.AudioBirdGroundHit.PlayRandomSound();
-            }
+            _birdController.View.RotateSmoothlyToZero(
+                _gameConfig.GameSettings.BirdRotationTweenDuration
+            );
+            _levelView.AudioBirdGroundHit.PlayRandomSound();
+        }
 
-            if (!_isAlive)
-            {
-                return;
-            }
-
+        private void BirdController_OnCollision(CollisionType collisionType)
+        {
             if (collisionType == CollisionType.Checkpoint)
             {
                 _scoreManager.Score += 1;
@@ -197,7 +194,6 @@ namespace Project.States
             }
             else if (collisionType == CollisionType.Pipe)
             {
-                _isAlive = false;
                 _scoreManager.ApplyMaxScoreIfGreater();
                 _birdController.View.ShowEyes(false);
                 _birdController.View.DoKnockback(_gameConfig.GameSettings.BirdKnockbackForce);
@@ -342,11 +338,7 @@ namespace Project.States
         private void ContinuePlaying()
         {
             _attemptCounter += 1;
-
             _dogManager.Hide();
-
-            _isAlive = true;
-            _isGrounded = false;
         }
 
         private void UnsubscribeFromPauseHud()

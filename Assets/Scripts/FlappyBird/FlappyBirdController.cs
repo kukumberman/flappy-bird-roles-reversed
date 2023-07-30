@@ -1,9 +1,13 @@
+using System;
 using Injection;
 using Project.Config;
 using UnityEngine;
 
 public sealed class FlappyBirdController : MonoBehaviour
 {
+    public event Action<CollisionType> OnCollision;
+    public event Action OnLanded;
+
     private const float kIndicatorVisibleTime = 0.5f;
 
     [SerializeField]
@@ -24,6 +28,9 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     // Dima - used in tutorial (dumb way)
     private float _timer1;
+
+    public bool IsAlive { get; private set; }
+    public bool IsGrounded { get; private set; }
 
     public FlappyBirdView View => _bird;
 
@@ -53,6 +60,24 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.SetGravity(_gameSettings.BirdGravity);
 
         _bounds = context.Get<ParallaxManager>().Layers[0].Bounds;
+
+        _bird.OnCollision += Bird_OnCollision;
+    }
+
+    private void Bird_OnCollision(CollisionType collisionType)
+    {
+        OnCollision.SafeInvoke(collisionType);
+
+        if (!IsAlive && collisionType == CollisionType.Ground)
+        {
+            IsGrounded = true;
+            OnLanded.SafeInvoke();
+        }
+
+        if (collisionType == CollisionType.Pipe)
+        {
+            IsAlive = false;
+        }
     }
 
     public void HandleRotation()
@@ -74,6 +99,9 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     public void DoReset(bool resetHeight = true, bool resetHorizontal = true)
     {
+        IsAlive = true;
+        IsGrounded = false;
+
         var pos = _bird.transform.position;
 
         _lastHeightIndex = _gameSettings.StartHeightIndex;
@@ -162,7 +190,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         }
         else
         {
-            _lastHeightIndex += Random.Range(0, 1f) > 0.5f ? 1 : -1;
+            _lastHeightIndex += UnityEngine.Random.Range(0, 1f) > 0.5f ? 1 : -1;
         }
 
         return _gameSettings.BirdHeightPoints[_lastHeightIndex];

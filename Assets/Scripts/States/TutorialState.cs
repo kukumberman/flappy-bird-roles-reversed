@@ -42,9 +42,6 @@ namespace Project.States
 
         private Coroutine _coroutine;
 
-        private bool _isAlive = true;
-        private bool _isGrounded = false;
-
         private int _score;
         private TutorialHudMediator _tutorialHud;
 
@@ -60,7 +57,8 @@ namespace Project.States
 
             _birdController.DoReset();
 
-            _birdController.View.OnCollision += Bird_OnCollision;
+            _birdController.OnCollision += BirdController_OnCollision;
+            _birdController.OnLanded += BirdController_OnLanded;
 
             _tutorialHud = _hudManager.ShowAdditional<TutorialHudMediator>();
 
@@ -82,17 +80,18 @@ namespace Project.States
 
             _pipeManager.Dispose();
 
-            _birdController.View.OnCollision -= Bird_OnCollision;
+            _birdController.OnLanded -= BirdController_OnLanded;
+            _birdController.OnCollision -= BirdController_OnCollision;
         }
 
         private void Timer_TICK()
         {
-            if (!_isGrounded)
+            if (!_birdController.IsGrounded)
             {
                 _birdController.HandleRotation();
             }
 
-            if (_isAlive)
+            if (_birdController.IsAlive)
             {
                 _birdController.HandleTimer1();
                 _birdController.HandleAutoJump();
@@ -191,22 +190,16 @@ namespace Project.States
             }
         }
 
-        private void Bird_OnCollision(CollisionType collisionType)
+        private void BirdController_OnLanded()
         {
-            if (!_isAlive && collisionType == CollisionType.Ground)
-            {
-                _isGrounded = true;
-                _birdController.View.RotateSmoothlyToZero(
-                    _gameConfig.GameSettings.BirdRotationTweenDuration
-                );
-                _levelView.AudioBirdGroundHit.PlayRandomSound();
-            }
+            _birdController.View.RotateSmoothlyToZero(
+                _gameConfig.GameSettings.BirdRotationTweenDuration
+            );
+            _levelView.AudioBirdGroundHit.PlayRandomSound();
+        }
 
-            if (!_isAlive)
-            {
-                return;
-            }
-
+        private void BirdController_OnCollision(CollisionType collisionType)
+        {
             if (collisionType == CollisionType.Checkpoint)
             {
                 _score += 1;
@@ -214,7 +207,6 @@ namespace Project.States
 
             if (collisionType == CollisionType.Pipe)
             {
-                _isAlive = false;
                 _birdController.View.ShowEyes(false);
                 _birdController.View.DoKnockback(_gameConfig.GameSettings.BirdKnockbackForce);
 
