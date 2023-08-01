@@ -64,14 +64,23 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.OnCollision += Bird_OnCollision;
     }
 
+    public void OnPauseChanged(bool isPaused)
+    {
+        _bird.OnPauseChanged(isPaused);
+    }
+
     private void Bird_OnCollision(CollisionType collisionType)
     {
-        OnCollision.SafeInvoke(collisionType);
+        if (IsAlive)
+        {
+            OnCollision.SafeInvoke(collisionType);
+        }
 
         if (!IsAlive && collisionType == CollisionType.Ground)
         {
             IsGrounded = true;
             OnLanded.SafeInvoke();
+            OnCollision.SafeInvoke(collisionType);
         }
 
         if (collisionType == CollisionType.Pipe)

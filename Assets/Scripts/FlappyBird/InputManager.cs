@@ -85,6 +85,8 @@ public sealed class InputManager
     public void Reset()
     {
         _mousePosition.y = Screen.height * 0.5f;
+        _clickedPosition.y = _mousePosition.y;
+        _releasedPosition.y = _mousePosition.y;
         _isDragging = false;
     }
 

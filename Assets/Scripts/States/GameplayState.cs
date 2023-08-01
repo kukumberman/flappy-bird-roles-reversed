@@ -70,6 +70,8 @@ namespace Project.States
 
         public override void Initialize()
         {
+            _inputManager.Reset();
+
             _previousMaxScore = _scoreManager.MaxScore;
 
             _delayer = new TimerDelayer();
