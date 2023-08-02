@@ -4,6 +4,7 @@ using Game.UI.Hud;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Text = TMPro.TextMeshProUGUI;
 
 public sealed class TutorialHudView : BaseHud
 {
@@ -30,17 +31,17 @@ public sealed class TutorialHudView : BaseHud
     private Sprite _spriteFingerDown;
 
     [Header("Popup")]
-    //[SerializeField]
-    //private Vector2 _popupAnchoredPositionTop;
+    [SerializeField]
+    private RectTransform _popup;
 
-    //[SerializeField]
-    //private Vector2 _popupAnchoredPositionBottom;
+    [SerializeField]
+    private int _popupVerticalSpacing;
 
     [SerializeField]
     private GameObject[] _texts;
 
     [SerializeField]
-    private GameObject _popup;
+    private GameObject _popupContainer;
 
     [SerializeField]
     private Button _btnContinue;
@@ -50,7 +51,7 @@ public sealed class TutorialHudView : BaseHud
     private GameObject _maskContainer;
 
     [SerializeField]
-    private GameObject _mask;
+    private RectTransform[] _mask;
 
     private Tween _fingerTween;
 
@@ -82,15 +83,25 @@ public sealed class TutorialHudView : BaseHud
 
     public void SetPopupActive(bool active)
     {
-        _popup.SetActive(active);
+        _popupContainer.SetActive(active);
     }
 
     public void SetPopupText(string id)
     {
         for (int i = 0; i < _texts.Length; i++)
         {
-            var active = _texts[i].name.Contains(id);
+            var active = _texts[i].name.EndsWith(id);
             _texts[i].SetActive(active);
+
+            if (active)
+            {
+                var text = _texts[i].GetComponent<Text>();
+                text.ExpandHeight();
+                var height = text.rectTransform.sizeDelta.y;
+                var sizeDelta = _popup.sizeDelta;
+                sizeDelta.y = height + _popupVerticalSpacing;
+                _popup.sizeDelta = sizeDelta;
+            }
         }
     }
 
@@ -101,7 +112,20 @@ public sealed class TutorialHudView : BaseHud
 
     public void SetMaskPosition(Vector3 screenPosition)
     {
-        _mask.transform.position = screenPosition;
+        foreach (var mask in _mask)
+        {
+            mask.position = screenPosition;
+        }
+    }
+
+    public void SetMaskSize(int circleSize)
+    {
+        var sizeDelta = Vector2.one * circleSize;
+
+        foreach (var mask in _mask)
+        {
+            mask.sizeDelta = sizeDelta;
+        }
     }
 
     public void PlayUp()

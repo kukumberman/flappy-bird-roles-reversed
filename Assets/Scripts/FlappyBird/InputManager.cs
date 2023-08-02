@@ -90,6 +90,13 @@ public sealed class InputManager
         _isDragging = false;
     }
 
+    public void OverridePosition(Vector3 position)
+    {
+        _mousePosition = position;
+        _clickedPosition = position;
+        _releasedPosition = position;
+    }
+
     public void DoUpdate()
     {
         if (InputType == InputType.MousePosition)

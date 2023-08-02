@@ -16,6 +16,13 @@ namespace Project.States
         private const int CENTER = 1;
         private const int BOTTOM = 2;
 
+        private const string HINT_BIRD = "bird";
+        private const string HINT_INDICATOR_BOTTOM = "indicator_bottom";
+        private const string HINT_PIPE = "pipe";
+        private const string HINT_TRY_MORE = "try_more";
+        private const string HINT_INDICATOR_TOP = "indicator_top";
+        private const string HINT_COMPLETED = "completed";
+
         [Inject]
         private Timer _timer;
 
@@ -33,9 +40,6 @@ namespace Project.States
 
         [Inject]
         private FlappyBirdController _birdController;
-
-        [Inject]
-        private LevelView _levelView;
 
         [Inject]
         private EmptyMonoBehaviourScript _monoBehaviour;
@@ -62,18 +66,13 @@ namespace Project.States
 
         private Coroutine _coroutine;
 
-        private int _score;
         private TutorialHudMediator _tutorialHud;
-
-        private bool _isClickAllowed;
 
         private bool _isPipeInputAllowed;
 
         public override void Initialize()
         {
             _inputManager.Reset();
-
-            _isClickAllowed = false;
 
             _camera = _gameView.Camera;
 
@@ -82,9 +81,6 @@ namespace Project.States
             _pipeManager.Initialize();
 
             _birdController.DoReset();
-
-            _birdController.OnCollision += BirdController_OnCollision;
-            _birdController.OnLanded += BirdController_OnLanded;
 
             _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
 
@@ -111,9 +107,6 @@ namespace Project.States
             _pipeManager.Dispose();
 
             _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
-
-            _birdController.OnLanded -= BirdController_OnLanded;
-            _birdController.OnCollision -= BirdController_OnCollision;
         }
 
         private void Timer_TICK()
@@ -121,22 +114,17 @@ namespace Project.States
             if (!_pauseManager.IsPaused)
             {
                 HandleBirdUpdate();
-
-                _pipeManager.MoveLastPipeVertically();
             }
+
+            _inputManager.DoUpdate();
 
             if (_isPipeInputAllowed)
             {
-                _inputManager.DoUpdate();
                 var mousePosition = _inputManager.GetMousePosition();
                 _pipeManager.SetTargetHeightUsingMousePosition(mousePosition);
-                _pipeManager.MoveLastPipeVertically();
             }
 
-            if (_isClickAllowed && Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                SwitchToGameplay();
-            }
+            _pipeManager.MoveLastPipeVertically();
         }
 
         private void PauseManager_OnPauseChanged()
@@ -165,7 +153,9 @@ namespace Project.States
         private void PipeSetHeight(int heightIndex)
         {
             var y = _gameConfig.GameSettings.BirdHeightPoints[heightIndex];
-            _pipeManager.SetTargetHeight(y);
+            _pipeManager.SetTargetHeightImmediately(y);
+            var screenY = _camera.WorldToScreenPoint(Vector3.up * y).y;
+            _inputManager.OverridePosition(Vector3.up * screenY);
         }
 
         private void BirdSetHeight(int heightIndex)
@@ -184,16 +174,25 @@ namespace Project.States
             yield return Tutorial_ShowBirdInfo();
 
             yield return new WaitForSeconds(1);
-            yield return Tutorial_ShowIndicatorInfo();
+            yield return Tutorial_ShowIndicatorBottom();
 
             yield return new WaitForSeconds(1);
-            yield return Tutorial_ShowPipeInfo();
+            yield return Tutorial_ShowPipeFirstTime();
+
+            yield return new WaitForSeconds(2);
+            yield return Tutorial_TryMore();
+
+            yield return new WaitForSeconds(1);
+            yield return Tutorial_ShowIndicatorTop();
+
+            yield return new WaitForSeconds(1);
+            yield return Tutorial_ShowPipeAgain();
 
             yield return new WaitForSeconds(2);
             yield return Tutorial_ShowCompleted();
 
             yield return new WaitForSeconds(1);
-            yield return Tutorial_End();
+            SwitchToGameplay();
         }
 
         private IEnumerator WaitUntil_BirdIsNearPipe()
@@ -265,10 +264,6 @@ namespace Project.States
                     action?.Invoke(sign);
                 }
 
-                //var moveUp = y1 < y2;
-                //if (moveUp) { }
-                //else { }
-
                 if (distance < 0.2f)
                 {
                     break;
@@ -304,8 +299,9 @@ namespace Project.States
         {
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText("bird");
+            _tutorialHud.Hud.SetPopupText(HINT_BIRD);
             _tutorialHud.Hud.SetMaskActive(true);
+            _tutorialHud.Hud.SetMaskSize(300);
             _tutorialHud.Hud.SetMaskPosition(
                 _camera.WorldToScreenPoint(_birdController.transform.position)
             );
@@ -316,14 +312,15 @@ namespace Project.States
             _tutorialHud.Hud.SetMaskActive(false);
         }
 
-        private IEnumerator Tutorial_ShowIndicatorInfo()
+        private IEnumerator Tutorial_ShowIndicatorBottom()
         {
             BirdSetHeight(BOTTOM);
 
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText("indicator");
+            _tutorialHud.Hud.SetPopupText(HINT_INDICATOR_BOTTOM);
             _tutorialHud.Hud.SetMaskActive(true);
+            _tutorialHud.Hud.SetMaskSize(400);
             _tutorialHud.Hud.SetMaskPosition(
                 _camera.WorldToScreenPoint(_birdController.transform.position - Vector3.up * 1)
             );
@@ -334,7 +331,7 @@ namespace Project.States
             _tutorialHud.Hud.SetMaskActive(false);
         }
 
-        private IEnumerator Tutorial_ShowPipeInfo()
+        private IEnumerator Tutorial_ShowPipeFirstTime()
         {
             Action<int> action = (direction) =>
             {
@@ -342,15 +339,63 @@ namespace Project.States
             };
 
             _pipeManager.SpawnPipeOutsideScreen();
-            PipeSetHeight(CENTER);
+            PipeSetHeight(TOP);
 
             yield return WaitUntil_BirdIsNearPipe();
             _pauseManager.IsPaused = true;
 
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText("pipe");
+            _tutorialHud.Hud.SetPopupText(HINT_PIPE);
             yield return WaitUntil_UserPressContinue();
             _tutorialHud.Hud.SetPopupActive(false);
+
+            _tutorialHud.Hud.SetFingerActive(true);
+            yield return WaitUntil_VerticalHeightAligned(action);
+            _tutorialHud.Hud.SetFingerActive(false);
+            _pauseManager.IsPaused = false;
+        }
+
+        private IEnumerator Tutorial_TryMore()
+        {
+            _pauseManager.IsPaused = true;
+            _tutorialHud.Hud.SetPopupActive(true);
+            _tutorialHud.Hud.SetPopupText(HINT_TRY_MORE);
+            yield return WaitUntil_UserPressContinue();
+            _tutorialHud.Hud.SetPopupActive(false);
+            _pauseManager.IsPaused = false;
+        }
+
+        private IEnumerator Tutorial_ShowIndicatorTop()
+        {
+            BirdSetHeight(CENTER);
+
+            _pauseManager.IsPaused = true;
+            _tutorialHud.Hud.SetPopupActive(true);
+            _tutorialHud.Hud.SetPopupText(HINT_INDICATOR_TOP);
+            _tutorialHud.Hud.SetMaskActive(true);
+            _tutorialHud.Hud.SetMaskSize(400);
+            _tutorialHud.Hud.SetMaskPosition(
+                _camera.WorldToScreenPoint(_birdController.transform.position + Vector3.up * 1)
+            );
+            _pauseManager.IsPaused = true;
+            yield return WaitUntil_UserPressContinue();
+            _pauseManager.IsPaused = false;
+            _tutorialHud.Hud.SetPopupActive(false);
+            _tutorialHud.Hud.SetMaskActive(false);
+        }
+
+        private IEnumerator Tutorial_ShowPipeAgain()
+        {
+            Action<int> action = (direction) =>
+            {
+                _tutorialHud.Hud.PlayInDirection(direction);
+            };
+
+            _pipeManager.SpawnPipeOutsideScreen();
+            PipeSetHeight(BOTTOM);
+
+            yield return WaitUntil_BirdIsNearPipe();
+            _pauseManager.IsPaused = true;
 
             _tutorialHud.Hud.SetFingerActive(true);
             yield return WaitUntil_VerticalHeightAligned(action);
@@ -363,45 +408,12 @@ namespace Project.States
             _pauseManager.IsPaused = true;
 
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText("completed");
+            _tutorialHud.Hud.SetPopupText(HINT_COMPLETED);
 
             yield return WaitUntil_UserPressContinue();
             _tutorialHud.Hud.SetPopupActive(false);
 
             _pauseManager.IsPaused = false;
-        }
-
-        private IEnumerator Tutorial_End()
-        {
-            BirdSetHeight(CENTER);
-            yield return new WaitForSeconds(2);
-            SwitchToGameplay();
-        }
-
-        private void BirdController_OnLanded()
-        {
-            _birdController.View.RotateSmoothlyToZero(
-                _gameConfig.GameSettings.BirdRotationTweenDuration
-            );
-            _levelView.AudioBirdGroundHit.PlayRandomSound();
-        }
-
-        private void BirdController_OnCollision(CollisionType collisionType)
-        {
-            if (collisionType == CollisionType.Checkpoint)
-            {
-                _score += 1;
-            }
-
-            if (collisionType == CollisionType.Pipe)
-            {
-                _birdController.View.ShowEyes(false);
-                _birdController.View.DoKnockback(_gameConfig.GameSettings.BirdKnockbackForce);
-
-                _levelView.AudioBirdPipeHit.PlayRandomSound();
-
-                _isClickAllowed = true;
-            }
         }
 
         private void SwitchToGameplay()

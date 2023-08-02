@@ -89,6 +89,18 @@ public sealed class PipeManager
         _pipeTargetVerticalHeight = y;
     }
 
+    public void SetTargetHeightImmediately(float y)
+    {
+        _pipeTargetVerticalHeight = y;
+        _pipeVerticalHeight = y;
+
+        if (_pipes.Count > 0)
+        {
+            var lastPipe = _pipes[_pipes.Count - 1];
+            lastPipe.SetHeight(_pipeTargetVerticalHeight);
+        }
+    }
+
     public void SetTargetHeightUsingMousePosition(Vector3 mousePosition)
     {
         _pipeTargetVerticalHeight = _boundsManager.ScreenToWorldPosition(mousePosition).y;
