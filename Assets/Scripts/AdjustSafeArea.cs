@@ -38,6 +38,8 @@ public sealed class AdjustSafeArea : MonoBehaviour
 
         var previousArea = Screen.safeArea;
 
+        Adjust(previousArea);
+
         while (true)
         {
             yield return wait;
