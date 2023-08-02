@@ -1762,12 +1762,44 @@ PrefabInstance:
       value: '[SoundButtonsView]'
       objectReference: {fileID: 0}
     - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_Pivot.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 9062298785318050521, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_LocalPosition.x

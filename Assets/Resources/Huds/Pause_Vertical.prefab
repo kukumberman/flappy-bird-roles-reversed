@@ -989,6 +989,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7258148447414650518, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 9062298785318050521, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
