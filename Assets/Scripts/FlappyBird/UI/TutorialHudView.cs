@@ -53,6 +53,9 @@ public sealed class TutorialHudView : BaseHud
     [SerializeField]
     private RectTransform[] _mask;
 
+    [SerializeField]
+    private TutorialHudViewAnimated _viewAnimated;
+
     private Tween _fingerTween;
 
     private Vector2 _fingerCachedAnchoredPosition;
@@ -88,6 +91,11 @@ public sealed class TutorialHudView : BaseHud
 
     public void SetPopupText(string id)
     {
+        if (_viewAnimated != null)
+        {
+            _viewAnimated.DoAnimation();
+        }
+
         for (int i = 0; i < _texts.Length; i++)
         {
             var active = _texts[i].name.EndsWith(id);

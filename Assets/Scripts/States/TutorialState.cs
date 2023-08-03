@@ -16,6 +16,7 @@ namespace Project.States
         private const int CENTER = 1;
         private const int BOTTOM = 2;
 
+        private const string HINT_GREETING = "greeting";
         private const string HINT_BIRD = "bird";
         private const string HINT_INDICATOR_BOTTOM = "indicator_bottom";
         private const string HINT_PIPE = "pipe";
@@ -171,6 +172,9 @@ namespace Project.States
             _tutorialHud.Hud.SetMaskActive(false);
 
             yield return new WaitForSeconds(1);
+            yield return Tutorial_ShowGreeting();
+
+            yield return new WaitForSeconds(1);
             yield return Tutorial_ShowBirdInfo();
 
             yield return new WaitForSeconds(1);
@@ -293,6 +297,18 @@ namespace Project.States
             }
 
             _tutorialHud.Hud.OnContinueClicked -= action;
+        }
+
+        private IEnumerator Tutorial_ShowGreeting()
+        {
+            _pauseManager.IsPaused = true;
+            _tutorialHud.Hud.SetPopupActive(true);
+            _tutorialHud.Hud.SetPopupText(HINT_GREETING);
+
+            yield return WaitUntil_UserPressContinue();
+
+            _pauseManager.IsPaused = false;
+            _tutorialHud.Hud.SetPopupActive(false);
         }
 
         private IEnumerator Tutorial_ShowBirdInfo()
