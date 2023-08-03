@@ -1,6 +1,7 @@
 using Game.Core;
 using Game.Managers;
 using Game.States;
+using Game.UI;
 using Game.Utilities;
 using Injection;
 using Project.Config;
@@ -10,6 +11,9 @@ namespace Project.States
 {
     public sealed class GameplayState : GameState
     {
+        [Inject]
+        private GameView _gameView;
+
         [Inject]
         private LevelView _levelView;
 
@@ -63,6 +67,8 @@ namespace Project.States
         private int _previousMaxScore;
         private int _attemptCounter;
 
+        private Camera _camera;
+
         private GameplayHudMediator _gameplayHud;
         private PauseHudMediator _pauseHud;
         private CountdownHudMediator _countdownHud;
@@ -70,6 +76,8 @@ namespace Project.States
 
         public override void Initialize()
         {
+            _camera = _gameView.Camera;
+
             _inputManager.Reset();
 
             _previousMaxScore = _scoreManager.MaxScore;
@@ -86,6 +94,7 @@ namespace Project.States
 
             _birdController.OnCollision += BirdController_OnCollision;
             _birdController.OnLanded += BirdController_OnLanded;
+            _birdController.View.SetColliderActive(true);
 
             _gameplayHud = _hudManager.ShowAdditional<GameplayHudMediator>();
             _gameplayHud.OnPauseClicked += GameplayHud_OnPauseClicked;
@@ -340,6 +349,13 @@ namespace Project.States
         {
             _birdController.View.OnPauseChanged(_pauseManager.IsPaused);
             _airplaneManager.OnPauseChanged(_pauseManager.IsPaused);
+
+            if (!_pauseManager.IsPaused)
+            {
+                var pipe = _pipeManager.Pipes[_pipeManager.Pipes.Count - 1];
+                var screenY = _camera.WorldToScreenPoint(Vector3.up * pipe.transform.position.y).y;
+                _inputManager.OverridePosition(Vector3.up * screenY);
+            }
         }
 
         private void ContinuePlaying()

@@ -7083,6 +7083,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rotationContent: {fileID: 1178182202}
   _rigidbody: {fileID: 476475797}
+  _collider: {fileID: 476475796}
   _animator: {fileID: 919132148617523224}
   _jumpParticle: {fileID: 7081775224887316727}
   _stunParticle: {fileID: 1264080098}

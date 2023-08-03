@@ -82,6 +82,7 @@ namespace Project.States
             _pipeManager.Initialize();
 
             _birdController.DoReset();
+            _birdController.View.SetColliderActive(false);
 
             _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
 
@@ -245,6 +246,9 @@ namespace Project.States
         private IEnumerator WaitUntil_VerticalHeightAligned(Action<int> action)
         {
             var pipe = _pipeManager.Pipes[_pipeManager.Pipes.Count - 1];
+
+            var screenY = _camera.WorldToScreenPoint(Vector3.up * pipe.transform.position.y).y;
+            _inputManager.OverridePosition(Vector3.up * screenY);
 
             var wait = new WaitForSeconds(1f / 10);
 

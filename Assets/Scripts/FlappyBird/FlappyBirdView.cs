@@ -13,6 +13,9 @@ public sealed class FlappyBirdView : MonoBehaviour
     private Rigidbody2D _rigidbody;
 
     [SerializeField]
+    private Collider2D _collider;
+
+    [SerializeField]
     private Animator _animator;
 
     [SerializeField]
@@ -82,6 +85,11 @@ public sealed class FlappyBirdView : MonoBehaviour
         {
             _tween.Kill();
         }
+    }
+
+    public void SetColliderActive(bool active)
+    {
+        _collider.enabled = active;
     }
 
     public void DoKnockback(Vector2 force)
