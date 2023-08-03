@@ -28,10 +28,18 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
     [SerializeField]
     private Text _txtPrice;
 
+    [SerializeField]
+    private SupportUsHudViewAnimated _viewAnimated;
+
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
         _btnPurchase.onClick.AddListener(ButtonPurchaseClickHandler);
+
+        if (_viewAnimated != null)
+        {
+            _viewAnimated.DoAnimation();
+        }
     }
 
     protected override void OnDisable()

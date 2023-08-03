@@ -957,6 +957,7 @@ GameObject:
   - component: {fileID: 3689235839120540800}
   - component: {fileID: 4748280671093674736}
   - component: {fileID: 5564110182667085150}
+  - component: {fileID: 5328083898457663499}
   m_Layer: 5
   m_Name: '[Image] Panel'
   m_TagString: Untagged
@@ -1028,6 +1029,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &5328083898457663499
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5879418402039539889}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &7150758148226763763
 GameObject:
   m_ObjectHideFlags: 0
@@ -1262,6 +1275,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7992011402771826255}
   - component: {fileID: 6898948161036009525}
+  - component: {fileID: 8652728764443950556}
   m_Layer: 5
   m_Name: SupportUs_Vertical
   m_TagString: Untagged
@@ -1305,6 +1319,72 @@ MonoBehaviour:
   _btnClose: {fileID: 7714890260215846306}
   _btnPurchase: {fileID: 1373584073072591081}
   _txtPrice: {fileID: 4100945882558241043}
+  _viewAnimated: {fileID: 8652728764443950556}
+--- !u!114 &8652728764443950556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7207976866548169604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8d70e04b51285d449e633dc2242c638, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tweenDuration: 0.5
+  _fadeDuration: 0.5
+  _panelContent: {fileID: 3689235839120540800}
+  _panelCanvasGroup: {fileID: 5328083898457663499}
+  _imgFade: {fileID: 7272185537677900570}
+  _curveAlpha:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _curveScale:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -0.8072777
+      outSlope: -0.8072777
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.035905242
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &7521334744885871804
 GameObject:
   m_ObjectHideFlags: 0
