@@ -9,6 +9,9 @@ public sealed class PipeView : MonoBehaviour
     private PipeBodyView _pipeBottom;
 
     [SerializeField]
+    private Animator _animator;
+
+    [SerializeField]
     private BoxCollider2D _boxTriggerCollider;
 
     [SerializeField]
@@ -82,5 +85,20 @@ public sealed class PipeView : MonoBehaviour
     {
         _pipeTop.SetMaterial(material);
         _pipeBottom.SetMaterial(material);
+    }
+
+    public void PlayHitAnimation(float birdY)
+    {
+        var dstTop = Mathf.Abs(birdY - _pipeTop.transform.position.y);
+        var dstBottom = Mathf.Abs(birdY - _pipeBottom.transform.position.y);
+
+        if (dstTop < dstBottom)
+        {
+            _animator.SetTrigger("hitTop");
+        }
+        else
+        {
+            _animator.SetTrigger("hitBottom");
+        }
     }
 }

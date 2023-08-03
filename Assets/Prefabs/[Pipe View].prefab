@@ -109,6 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea246c403323c5348a324fc19a45053c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AssociatedWith: {fileID: 0}
   CollisionType: 2
 --- !u!61 &742019664075067431
 BoxCollider2D:
@@ -206,6 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pipeTop: {fileID: 3968233033008560048}
   _pipeBottom: {fileID: 7730032300607865055}
+  _animator: {fileID: 109635309608699598}
   _boxTriggerCollider: {fileID: 742019664075067431}
   _particleSystem: {fileID: 7763199800996472893}
   _solidMaterial: {fileID: 2100000, guid: 7deebd5db0e5d2747994a106a515b5b7, type: 2}
@@ -325,6 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea246c403323c5348a324fc19a45053c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AssociatedWith: {fileID: 8886282366804132358}
   CollisionType: 1
 --- !u!114 &3968233033008560048
 MonoBehaviour:
@@ -450,6 +453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea246c403323c5348a324fc19a45053c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AssociatedWith: {fileID: 8886282366804132358}
   CollisionType: 1
 --- !u!114 &7730032300607865055
 MonoBehaviour:

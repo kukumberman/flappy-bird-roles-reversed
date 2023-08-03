@@ -4,7 +4,7 @@ using DG.Tweening;
 
 public sealed class FlappyBirdView : MonoBehaviour
 {
-    public event Action<CollisionType> OnCollision;
+    public event Action<CollisionObstacleView, CollisionType> OnCollision;
 
     [SerializeField]
     private Transform _rotationContent;
@@ -187,7 +187,7 @@ public sealed class FlappyBirdView : MonoBehaviour
             return;
         }
 
-        OnCollision.SafeInvoke(obstacle.CollisionType);
+        OnCollision.SafeInvoke(obstacle, obstacle.CollisionType);
 
         if (obstacle.CollisionType == CollisionType.Checkpoint)
         {

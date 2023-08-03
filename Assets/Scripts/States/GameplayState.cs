@@ -200,7 +200,10 @@ namespace Project.States
             _levelView.AudioBirdGroundHit.PlayRandomSound();
         }
 
-        private void BirdController_OnCollision(CollisionType collisionType)
+        private void BirdController_OnCollision(
+            CollisionObstacleView obstacle,
+            CollisionType collisionType
+        )
         {
             if (collisionType == CollisionType.Checkpoint)
             {
@@ -228,6 +231,11 @@ namespace Project.States
                 if (showDog)
                 {
                     ShowDog();
+                }
+
+                if (obstacle.AssociatedWith.TryGetComponent<PipeView>(out var pipe))
+                {
+                    pipe.PlayHitAnimation(_birdController.transform.position.y);
                 }
             }
         }

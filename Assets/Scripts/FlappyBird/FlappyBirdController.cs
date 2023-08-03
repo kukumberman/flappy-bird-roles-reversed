@@ -5,7 +5,7 @@ using UnityEngine;
 
 public sealed class FlappyBirdController : MonoBehaviour
 {
-    public event Action<CollisionType> OnCollision;
+    public event Action<CollisionObstacleView, CollisionType> OnCollision;
     public event Action OnLanded;
 
     private const float kIndicatorVisibleTime = 0.5f;
@@ -69,18 +69,18 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.OnPauseChanged(isPaused);
     }
 
-    private void Bird_OnCollision(CollisionType collisionType)
+    private void Bird_OnCollision(CollisionObstacleView obstacle, CollisionType collisionType)
     {
         if (IsAlive)
         {
-            OnCollision.SafeInvoke(collisionType);
+            OnCollision.SafeInvoke(obstacle, collisionType);
         }
 
         if (!IsAlive && collisionType == CollisionType.Ground)
         {
             IsGrounded = true;
             OnLanded.SafeInvoke();
-            OnCollision.SafeInvoke(collisionType);
+            OnCollision.SafeInvoke(obstacle, collisionType);
         }
 
         if (collisionType == CollisionType.Pipe)
