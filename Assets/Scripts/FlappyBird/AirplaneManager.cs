@@ -44,7 +44,7 @@ public sealed class AirplaneManager : MonoBehaviour
     {
         _time = _minMaxSpawnTimeInSeconds.x;
 
-        SetActive(-1);
+        HideAll();
     }
 
     private void Update()
@@ -129,8 +129,18 @@ public sealed class AirplaneManager : MonoBehaviour
         }
     }
 
+    private void HideAll()
+    {
+        SetActive(-1);
+    }
+
     private void OnActiveStateChanged()
     {
         _audioSource.enabled = _isActive;
+
+        if (!_isActive)
+        {
+            HideAll();
+        }
     }
 }
