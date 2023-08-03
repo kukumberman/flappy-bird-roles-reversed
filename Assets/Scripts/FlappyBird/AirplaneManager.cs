@@ -108,10 +108,12 @@ public sealed class AirplaneManager : MonoBehaviour
             if (isPaused)
             {
                 _splineAnimate.Pause();
+                _audioSource.Pause();
             }
             else
             {
                 _splineAnimate.Play();
+                _audioSource.UnPause();
             }
         }
 
