@@ -237,6 +237,8 @@ namespace Project.States
                 {
                     pipe.PlayHitAnimation(_birdController.transform.position.y);
                 }
+
+                _gameplayHud.DoWhiteAnimation();
             }
         }
 

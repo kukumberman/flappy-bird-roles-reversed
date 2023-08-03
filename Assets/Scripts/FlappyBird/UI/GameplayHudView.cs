@@ -6,6 +6,7 @@ using Game.UI.Hud;
 using Injection;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 using Text = TMPro.TextMeshProUGUI;
 
 public sealed class GameplayHudModel : Observable
@@ -23,6 +24,19 @@ public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
     [SerializeField]
     private Button _btnPause;
 
+    [Header("White flash animation")]
+    [SerializeField]
+    private Image _imgWhite;
+
+    [SerializeField]
+    private AnimationCurve _curveAlpha;
+
+    [SerializeField]
+    private float _tweenDuration;
+
+    private float _tweenProgress01;
+    private Tween _tween;
+
     protected override void OnEnable()
     {
         _btnPause.onClick.AddListener(ButtonPauseClickHandler);
@@ -31,6 +45,8 @@ public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
     protected override void OnDisable()
     {
         _btnPause.onClick.RemoveListener(ButtonPauseClickHandler);
+
+        KillTween();
     }
 
     protected override void OnModelChanged(GameplayHudModel model)
@@ -41,6 +57,47 @@ public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
     private void ButtonPauseClickHandler()
     {
         OnPauseButtonClicked.SafeInvoke();
+    }
+
+    public void DoWhtieAnimation()
+    {
+        KillTween();
+
+        if (_imgWhite == null)
+        {
+            return;
+        }
+
+        _tweenProgress01 = 0;
+        SetImageAlpha(0);
+
+        var tween1 = DOTween.To(
+            () => _tweenProgress01,
+            (value) =>
+            {
+                _tweenProgress01 = value;
+                var alpha = _curveAlpha.Evaluate(_tweenProgress01);
+                SetImageAlpha(alpha);
+            },
+            1,
+            _tweenDuration
+        );
+    }
+
+    private void SetImageAlpha(float alpha)
+    {
+        var color = Color.white;
+        color.a = alpha;
+        _imgWhite.color = color;
+    }
+
+    private void KillTween()
+    {
+        if (_tween != null)
+        {
+            _tween.Kill();
+            _tween = null;
+        }
     }
 }
 
@@ -67,6 +124,11 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     {
         _view.OnPauseButtonClicked -= View_OnPauseButtonClicked;
         _scoreManager.OnScoreChanged -= ScoreManager_OnScoreChanged;
+    }
+
+    public void DoWhiteAnimation()
+    {
+        _view.DoWhtieAnimation();
     }
 
     private void ScoreManager_OnScoreChanged()
