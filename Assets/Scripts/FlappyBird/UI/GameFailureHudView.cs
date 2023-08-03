@@ -13,7 +13,7 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class GameFailureHudModel : Observable
 {
-    public bool ShowMobileAdvContent;
+    public bool ShowContinueButton;
     public bool HasAdblocker;
     public int Score;
     public int PreviousMaxScore;
@@ -87,7 +87,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     {
         if (_mobileView != null)
         {
-            _mobileView.Show(model.ShowMobileAdvContent);
+            _mobileView.Show(model.ShowContinueButton);
 
             if (model.HasAdblocker)
             {
@@ -175,7 +175,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
             Total = _total,
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
-            ShowMobileAdvContent = _allowContinue && _advertisementManager.CanShowRewardedAdv(),
+            ShowContinueButton =
+                _allowContinue
+                && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
         };
 
