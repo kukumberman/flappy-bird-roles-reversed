@@ -114,7 +114,7 @@ public sealed class PipeManager
         }
 
         // Dima: dumb way
-        var offset = 3;
+        var offset = 4;
         if (_hudManager.Orientation == Game.Enums.HudOrientation.Vertical)
         {
             offset = 0;
