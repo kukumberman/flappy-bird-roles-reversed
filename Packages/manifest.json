@@ -4,6 +4,7 @@
     "com.kukumberman.unity-core-template": "https://github.com/kukumberman/Unity-Core-Template.git",
     "com.madsbangh.easybuttons": "https://github.com/madsbangh/EasyButtons.git#upm",
     "com.tayx.graphy": "https://github.com/Tayx94/graphy.git",
+    "com.unity.2d.sprite": "1.0.0",
     "com.unity.collab-proxy": "2.0.5",
     "com.unity.device-simulator.devices": "1.0.0",
     "com.unity.feature.development": "1.0.1",
