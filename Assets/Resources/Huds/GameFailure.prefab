@@ -1120,7 +1120,7 @@ RectTransform:
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 125}
-  m_Pivot: {x: 0.5, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3538450817278432139
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1172,11 +1172,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnLeft: {fileID: 3256722424889540489}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
@@ -1215,6 +1215,7 @@ GameObject:
   - component: {fileID: 3538450817746907399}
   - component: {fileID: 8386399164365913126}
   - component: {fileID: 5275364514179169670}
+  - component: {fileID: 6615286623333216932}
   m_Layer: 5
   m_Name: GameFailure
   m_TagString: Untagged
@@ -1236,6 +1237,7 @@ RectTransform:
   m_Children:
   - {fileID: 3023035591793922910}
   - {fileID: 3538450816674846586}
+  - {fileID: 8739041785420879953}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1277,6 +1279,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fd633663368882478800957952eb867, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnCompleted:
+    m_PersistentCalls:
+      m_Calls: []
   _panelContent: {fileID: 3538450816674846586}
   _panelCanvasGroup: {fileID: 2906258274311487523}
   _btnContent: {fileID: 3487550759771073666}
@@ -1352,6 +1357,20 @@ MonoBehaviour:
   _txtScore: {fileID: 8442779105035148218}
   _txtMaxScore: {fileID: 2774053946602501599}
   _newScore: {fileID: 9017739198076131837}
+--- !u!114 &6615286623333216932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3538450817746907397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53e14ef66ab1ee479960e7a6f78f291, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _fingerPointer: {fileID: 5999070355538851835}
+  _selectedAtStart: {fileID: 3538450817278432143}
 --- !u!1 &3781618588396639318
 GameObject:
   m_ObjectHideFlags: 0
@@ -2166,7 +2185,7 @@ RectTransform:
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 125}
-  m_Pivot: {x: 0.5, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7140248281827771222
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2218,12 +2237,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 3538450817278432137}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2434,3 +2453,60 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!1001 &5781549045240237153
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3538450817746907396}
+    m_Modifications:
+    - target: {fileID: 2989088375170241584, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989088375170241584, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989088375170241584, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989088375170241584, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989088375170241584, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339368799657942104, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_Name
+      value: '[FingerPointerView]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7339368799657942104, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+--- !u!114 &5999070355538851835 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 251298389142223770, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+  m_PrefabInstance: {fileID: 5781549045240237153}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c590be2b13de96446bb038b54dc5c50f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!224 &8739041785420879953 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2989088375170241584, guid: ade7e98d86f173a4e910a67e32ef4cb7, type: 3}
+  m_PrefabInstance: {fileID: 5781549045240237153}
+  m_PrefabAsset: {fileID: 0}

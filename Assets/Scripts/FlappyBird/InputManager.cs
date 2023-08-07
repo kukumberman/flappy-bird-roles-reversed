@@ -1,5 +1,10 @@
 using Project.Enums;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using TouchPhase = UnityEngine.TouchPhase;
 
 public interface IInputStrategy
 {
@@ -63,7 +68,10 @@ public sealed class TouchInputStrategy : IInputStrategy
 
 public sealed class InputManager
 {
-    public InputType InputType;
+    public event Action OnInputTypeChanged;
+
+    public InputType InputType { get; set; }
+    public MouseInputType MouseInputType { get; set; }
 
     private Vector3 _mousePosition;
 
@@ -73,10 +81,23 @@ public sealed class InputManager
 
     private IInputStrategy _inputStrategy = null;
 
-    public float Sensitivity = 3;
+    private const float _dragSensitivity = 3;
+    private const float _verticalAxisSensitivity = 0.25f;
+
+    private InputControls _inputControls;
+
+    private List<ButtonControl> _keyboardControls = new();
+    private List<ButtonControl> _gamepadControls = new();
+
+    private float _verticalAxisRaw;
+
+    public float VerticalAxis => _verticalAxisRaw * _verticalAxisSensitivity;
 
     public InputManager()
     {
+        _inputControls = new InputControls();
+        _inputControls.Enable();
+
         Reset();
 
         _inputStrategy = SetupInputStrategy();
@@ -97,13 +118,32 @@ public sealed class InputManager
         _releasedPosition = position;
     }
 
+    public void DetectInput()
+    {
+        if (InputType == InputType.KeyboardOrGamepad && MouseInputDetectedThisFrame())
+        {
+            InputType = InputType.Mouse;
+            OnInputTypeChanged.SafeInvoke();
+        }
+        else if (
+            InputType == InputType.Mouse
+            && (KeyboardInputDetectedThisFrame() || GamepadInputDetectedThisFrame())
+        )
+        {
+            InputType = InputType.KeyboardOrGamepad;
+            OnInputTypeChanged.SafeInvoke();
+        }
+    }
+
     public void DoUpdate()
     {
-        if (InputType == InputType.MousePosition)
+        _verticalAxisRaw = _inputControls.Newactionmap.VerticalMovement.ReadValue<float>();
+
+        if (MouseInputType == MouseInputType.MousePosition)
         {
             _mousePosition = Input.mousePosition;
         }
-        else if (InputType == InputType.PointerDrag)
+        else if (MouseInputType == MouseInputType.PointerDrag)
         {
             HandlePointerDrag();
         }
@@ -111,6 +151,15 @@ public sealed class InputManager
         {
             // unknown
         }
+    }
+
+    public bool PauseButtonPressedThisFrame()
+    {
+#if UNITY_ANDROID
+        return Input.GetKeyDown(KeyCode.Escape);
+#else
+        return _inputControls.Newactionmap.Pause.WasPressedThisFrame();
+#endif
     }
 
     private void HandlePointerDrag()
@@ -129,7 +178,7 @@ public sealed class InputManager
         if (_isDragging)
         {
             var offset = _inputStrategy.MousePosition().y - _clickedPosition.y;
-            _mousePosition.y = _releasedPosition.y + offset * Sensitivity;
+            _mousePosition.y = _releasedPosition.y + offset * _dragSensitivity;
         }
     }
 
@@ -142,5 +191,67 @@ public sealed class InputManager
     {
         // Dima: todo try touch on android platform if bug is present?
         return new MouseInputStrategy();
+    }
+
+    private bool MouseInputDetectedThisFrame()
+    {
+        return Mouse.current.rightButton.wasPressedThisFrame;
+    }
+
+    private bool KeyboardInputDetectedThisFrame()
+    {
+        var keyboard = Keyboard.current;
+
+        if (keyboard == null)
+        {
+            return false;
+        }
+
+        if (!keyboard.enabled)
+        {
+            return false;
+        }
+
+        _keyboardControls.Clear();
+        _keyboardControls.Add(keyboard.spaceKey);
+
+        for (int i = 0, length = _keyboardControls.Count; i < length; i++)
+        {
+            if (_keyboardControls[i].wasPressedThisFrame)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool GamepadInputDetectedThisFrame()
+    {
+        var gamepad = Gamepad.current;
+
+        if (gamepad == null)
+        {
+            return false;
+        }
+
+        if (!gamepad.enabled)
+        {
+            return false;
+        }
+
+        _gamepadControls.Clear();
+        _gamepadControls.Add(gamepad.startButton);
+        _gamepadControls.Add(gamepad.selectButton);
+
+        for (int i = 0, length = _gamepadControls.Count; i < length; i++)
+        {
+            if (_gamepadControls[i].wasPressedThisFrame)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

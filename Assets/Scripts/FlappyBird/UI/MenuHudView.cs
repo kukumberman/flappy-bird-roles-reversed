@@ -7,6 +7,7 @@ using Game.States;
 using Game.UI.Hud;
 using Injection;
 using Project;
+using Project.Enums;
 using Project.States;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,7 @@ public sealed class MenuHudModel : Observable
     public bool TutorialToggleVisible;
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
+    public InputType InputType;
 }
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
@@ -49,6 +51,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
 
+    [SerializeField]
+    private Text _inputText;
+
+    private InputType _previousInputType;
+
     protected override void OnEnable()
     {
         _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
@@ -75,6 +82,12 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
     }
 
+    protected override void OnApplyModel(MenuHudModel model)
+    {
+        _previousInputType = model.InputType;
+        UpdateInput();
+    }
+
     protected override void OnModelChanged(MenuHudModel model)
     {
         _txtMaxScore.text = $"{model.MaxScore}";
@@ -88,6 +101,23 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
 
         _imgLogo.sprite = model.LogoSprite;
+
+        if (model.InputType != _previousInputType)
+        {
+            _previousInputType = model.InputType;
+
+            UpdateInput();
+        }
+    }
+
+    private void UpdateInput()
+    {
+        HudWithSelection.UpdateHudView(gameObject, Model.InputType);
+
+        if (_inputText != null)
+        {
+            _inputText.text = $"Current input type: {Model.InputType}";
+        }
     }
 
     private void ButtonPlayClickHandler()
@@ -142,6 +172,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private IInAppPurchasingManager _inAppPurchasingManager;
 
+    [Inject]
+    private InputManager _inputManager;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -155,6 +188,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
 
+        _inputManager.OnInputTypeChanged += InputManager_OnInputTypeChanged;
+
         _viewModel = new MenuHudModel
         {
             MaxScore = _scoreManager.MaxScore,
@@ -164,6 +199,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
+            InputType = _inputManager.InputType,
         };
 
         _view.Model = _viewModel;
@@ -179,6 +215,14 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
+
+        _inputManager.OnInputTypeChanged -= InputManager_OnInputTypeChanged;
+    }
+
+    private void InputManager_OnInputTypeChanged()
+    {
+        _viewModel.InputType = _inputManager.InputType;
+        _viewModel.SetChanged();
     }
 
     private void AdblockManager_OnChanged()

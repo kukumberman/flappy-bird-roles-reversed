@@ -1,11 +1,9 @@
 using Core;
 using Game.Core.UI;
-using Game.Managers;
-using Game.States;
 using Game.UI.Hud;
 using Injection;
 using Project;
-using Project.States;
+using Project.Enums;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +16,7 @@ public sealed class GameFailureHudModel : Observable
     public int Score;
     public int PreviousMaxScore;
     public int Total;
+    public InputType InputType;
 }
 
 public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
@@ -56,6 +55,16 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     [SerializeField]
     private GameFailureMobileView _mobileView;
 
+    private InputType _previousInputType;
+
+    private void Awake()
+    {
+        if (_viewAnimated != null)
+        {
+            _viewAnimated.OnCompleted.AddListener(UpdateInput);
+        }
+    }
+
     protected override void OnEnable()
     {
         _btnRetry.onClick.AddListener(ButtonRetryClickHandler);
@@ -85,6 +94,23 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     protected override void OnApplyModel(GameFailureHudModel model)
     {
+        if (_animateScore && _scoreAnimated != null)
+        {
+            _scoreAnimated.DoAnimation(model.Score, model.PreviousMaxScore);
+        }
+        else
+        {
+            var newMaxScore = model.Score > model.PreviousMaxScore;
+            var maxScore = newMaxScore ? model.Score : model.PreviousMaxScore;
+            _txtScore.text = $"{model.Score}";
+            _txtMaxScore.text = $"{maxScore}";
+            _newScore.SetActive(newMaxScore);
+        }
+
+        _txtTotal.text = $"{model.Total}";
+
+        _previousInputType = model.InputType;
+
         if (_mobileView != null)
         {
             _mobileView.Show(model.ShowContinueButton);
@@ -102,20 +128,17 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     protected override void OnModelChanged(GameFailureHudModel model)
     {
-        if (_animateScore && _scoreAnimated != null)
+        if (model.InputType != _previousInputType)
         {
-            _scoreAnimated.DoAnimation(model.Score, model.PreviousMaxScore);
-        }
-        else
-        {
-            var newMaxScore = model.Score > model.PreviousMaxScore;
-            var maxScore = newMaxScore ? model.Score : model.PreviousMaxScore;
-            _txtScore.text = $"{model.Score}";
-            _txtMaxScore.text = $"{maxScore}";
-            _newScore.SetActive(newMaxScore);
-        }
+            _previousInputType = model.InputType;
 
-        _txtTotal.text = $"{model.Total}";
+            UpdateInput();
+        }
+    }
+
+    private void UpdateInput()
+    {
+        HudWithSelection.UpdateHudView(gameObject, Model.InputType);
     }
 
     private void ButtonRetryClickHandler()
@@ -148,6 +171,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     [Inject]
     private ProjectGameModel _gameModel;
 
+    [Inject]
+    private InputManager _inputManager;
+
     private GameFailureHudModel _viewModel;
 
     private int _total;
@@ -170,6 +196,8 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         _view.OnAdvButtonClicked += View_OnAdvButtonClicked;
         _advertisementManager.OnRewardedShown += AdvertisementManager_OnRewardedShown;
 
+        _inputManager.OnInputTypeChanged += InputManager_OnInputTypeChanged;
+
         _viewModel = new GameFailureHudModel
         {
             Total = _total,
@@ -179,6 +207,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
                 _allowContinue
                 && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
+            InputType = _inputManager.InputType,
         };
 
         _view.Model = _viewModel;
@@ -190,6 +219,14 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         _view.OnAdvButtonClicked -= View_OnAdvButtonClicked;
         _advertisementManager.OnRewardedShown -= AdvertisementManager_OnRewardedShown;
+
+        _inputManager.OnInputTypeChanged -= InputManager_OnInputTypeChanged;
+    }
+
+    private void InputManager_OnInputTypeChanged()
+    {
+        _viewModel.InputType = _inputManager.InputType;
+        _viewModel.SetChanged();
     }
 
     private void View_OnRetryButtonClicked()

@@ -87,12 +87,14 @@ public sealed class PipeManager
     public void SetTargetHeight(float y)
     {
         _pipeTargetVerticalHeight = y;
+        ClampHeight();
     }
 
     public void SetTargetHeightImmediately(float y)
     {
         _pipeTargetVerticalHeight = y;
         _pipeVerticalHeight = y;
+        ClampHeight();
 
         if (_pipes.Count > 0)
         {
@@ -104,15 +106,17 @@ public sealed class PipeManager
     public void SetTargetHeightUsingMousePosition(Vector3 mousePosition)
     {
         _pipeTargetVerticalHeight = _boundsManager.ScreenToWorldPosition(mousePosition).y;
+        ClampHeight();
     }
 
-    public void MoveLastPipeVertically()
+    public void SetTargetHeightUsingAxis(float axis)
     {
-        if (_pipes.Count == 0)
-        {
-            return;
-        }
+        _pipeTargetVerticalHeight += axis;
+        ClampHeight();
+    }
 
+    private void ClampHeight()
+    {
         // Dima: dumb way
         var offset = 4;
         if (_hudManager.Orientation == Game.Enums.HudOrientation.Vertical)
@@ -129,11 +133,20 @@ public sealed class PipeManager
         min += offset;
         max -= offset;
 
-        var clampedHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
+        _pipeTargetVerticalHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
+    }
+
+    public void MoveLastPipeVertically()
+    {
+        if (_pipes.Count == 0)
+        {
+            return;
+        }
 
         var t01 = _gameConfig.GameSettings.PipeVerticalSmoothness01 * 50 * Time.deltaTime;
-        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, clampedHeight, t01);
+        _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, _pipeTargetVerticalHeight, t01);
 
+        var lastPipe = _pipes[_pipes.Count - 1];
         lastPipe.SetHeight(_pipeVerticalHeight);
     }
 

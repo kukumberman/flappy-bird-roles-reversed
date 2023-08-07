@@ -1,9 +1,12 @@
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public sealed class GameFailureHudViewAnimated : MonoBehaviour
 {
+    public UnityEvent OnCompleted;
+
     [SerializeField]
     private Transform _panelContent;
 
@@ -95,6 +98,10 @@ public sealed class GameFailureHudViewAnimated : MonoBehaviour
         _sequence.Append(tween1);
         _sequence.AppendInterval(_tweenPauseDuration);
         _sequence.Append(tween2);
+        _sequence.OnComplete(() =>
+        {
+            OnCompleted?.Invoke();
+        });
     }
 
     private void DoFade()

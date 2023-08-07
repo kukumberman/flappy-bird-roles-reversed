@@ -19,6 +19,9 @@ namespace Project.States
         [Inject]
         private ParallaxManager _parallaxManager;
 
+        [Inject]
+        private InputManager _inputManager;
+
         public override void Initialize()
         {
             _hudManager.ShowAdditional<MenuHudMediator>();
@@ -38,6 +41,11 @@ namespace Project.States
             _birdController.HandleAutoJump();
 
             _parallaxManager.DoUpdate();
+
+            if (_hudManager.Orientation != Game.Enums.HudOrientation.Vertical)
+            {
+                _inputManager.DetectInput();
+            }
         }
     }
 }

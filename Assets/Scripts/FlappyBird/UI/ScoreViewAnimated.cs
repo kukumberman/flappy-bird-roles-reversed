@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Text = TMPro.TextMeshProUGUI;
 using DG.Tweening;
+using System;
 
 public sealed class ScoreViewAnimated : MonoBehaviour
 {

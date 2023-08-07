@@ -1,12 +1,10 @@
 using System;
 using Core;
 using Game.Core.UI;
-using Game.Managers;
-using Game.States;
 using Game.UI.Hud;
 using Injection;
 using Project;
-using Project.States;
+using Project.Enums;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +12,7 @@ public sealed class PauseHudModel : Observable
 {
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
+    public InputType InputType;
 }
 
 public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
@@ -32,6 +31,8 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
 
+    private InputType _previousInputType;
+
     protected override void OnEnable()
     {
         _btnContinue.onClick.AddListener(ButtonContinueClickHandler);
@@ -48,9 +49,27 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
     }
 
+    protected override void OnApplyModel(PauseHudModel model)
+    {
+        _previousInputType = model.InputType;
+        UpdateInput();
+    }
+
     protected override void OnModelChanged(PauseHudModel model)
     {
         _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
+
+        if (model.InputType != _previousInputType)
+        {
+            _previousInputType = model.InputType;
+
+            UpdateInput();
+        }
+    }
+
+    private void UpdateInput()
+    {
+        HudWithSelection.UpdateHudView(gameObject, Model.InputType);
     }
 
     private void ButtonContinueClickHandler()
@@ -85,6 +104,9 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
     [Inject]
     private AudioManager _audioManager;
 
+    [Inject]
+    private InputManager _inputManager;
+
     private PauseHudModel _viewModel;
 
     protected override void Show()
@@ -94,10 +116,13 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
 
+        _inputManager.OnInputTypeChanged += InputManager_OnInputTypeChanged;
+
         _viewModel = new PauseHudModel()
         {
             IsMusicEnabled = _gameModel.IsMusicEnabled,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
+            InputType = _inputManager.InputType,
         };
 
         _view.Model = _viewModel;
@@ -105,10 +130,18 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
 
     protected override void Hide()
     {
+        _inputManager.OnInputTypeChanged -= InputManager_OnInputTypeChanged;
+
         _view.OnContinue -= View_OnContinue;
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
+    }
+
+    private void InputManager_OnInputTypeChanged()
+    {
+        _viewModel.InputType = _inputManager.InputType;
+        _viewModel.SetChanged();
     }
 
     private void View_OnContinue()

@@ -5,6 +5,7 @@ using Game.UI;
 using Game.Utilities;
 using Injection;
 using Project.Config;
+using Project.Enums;
 using UnityEngine;
 
 namespace Project.States
@@ -60,6 +61,9 @@ namespace Project.States
         private PipeManager _pipeManager;
 
         [Inject]
+        private GamepadManager _gamepadManager;
+
+        [Inject]
         private GameStateManager _gameStateManager;
 
         private TimerDelayer _delayer;
@@ -91,6 +95,10 @@ namespace Project.States
             _cakeManager.Initialize();
             _pipeManager.Initialize();
             _pipeManager.SpawnFirstPipe();
+
+            var heightIndex = _gameConfig.GameSettings.StartHeightIndex;
+            var y = _gameConfig.GameSettings.BirdHeightPoints[heightIndex];
+            _pipeManager.SetTargetHeightImmediately(y);
 
             _birdController.OnCollision += BirdController_OnCollision;
             _birdController.OnLanded += BirdController_OnLanded;
@@ -153,10 +161,15 @@ namespace Project.States
         {
             _inputManager.DoUpdate();
 
+            if (_hudManager.Orientation != Game.Enums.HudOrientation.Vertical)
+            {
+                _inputManager.DetectInput();
+            }
+
             //Dima: also should work on Android when back button clicked
             //Dima: todo - add toggle?
             if (
-                Input.GetKeyDown(KeyCode.Escape)
+                _inputManager.PauseButtonPressedThisFrame()
                 && !_pauseManager.IsPaused
                 && _birdController.IsAlive
             )
@@ -184,8 +197,19 @@ namespace Project.States
                 _pipeManager.MovePipes();
                 _cakeManager.DoUpdate();
 
-                var mousePosition = _inputManager.GetMousePosition();
-                _pipeManager.SetTargetHeightUsingMousePosition(mousePosition);
+                if (_inputManager.InputType == InputType.Mouse)
+                {
+                    var mousePosition = _inputManager.GetMousePosition();
+                    _pipeManager.SetTargetHeightUsingMousePosition(mousePosition);
+                }
+                else if (_inputManager.InputType == InputType.KeyboardOrGamepad)
+                {
+                    _pipeManager.SetTargetHeightUsingAxis(_inputManager.VerticalAxis);
+                }
+                else
+                {
+                    // unknown
+                }
                 _pipeManager.MoveLastPipeVertically();
 
                 _parallaxManager.DoUpdate();
@@ -219,6 +243,9 @@ namespace Project.States
                 _birdController.View.HideIndicators();
 
                 _levelView.AudioBirdPipeHit.PlayRandomSound();
+
+                var vibro = _gameConfig.GameSettings.BirdHitVibration;
+                _gamepadManager.Vibrate(vibro.Frequency, vibro.Duration);
 
                 var settings = _gameConfig.GameSettings;
                 var showDog = settings.DogSpawnChance01 > Random.Range(0, 1f);

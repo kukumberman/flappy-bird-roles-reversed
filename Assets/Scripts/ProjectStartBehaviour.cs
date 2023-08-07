@@ -25,7 +25,7 @@ namespace Project
         [SerializeField]
         private bool _overrideInputType;
 
-        public InputType InputType;
+        public MouseInputType InputType;
 
         public bool OverrideInitialState => Application.isEditor ? _overrideInitialState : false;
         public bool OverrideHudOrientation =>

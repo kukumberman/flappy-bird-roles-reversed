@@ -59,7 +59,11 @@ namespace Project.States
             }
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
-            var inputManager = new InputManager { InputType = ConfigureInputType() };
+            var inputManager = new InputManager
+            {
+                MouseInputType = ConfigureInputType(),
+                InputType = InputType.Mouse
+            };
             var adblockManager = new AdblockManager();
             _game.SpriteStorage.Initialize();
 
@@ -161,7 +165,7 @@ namespace Project.States
             return HudOrientation.Default;
         }
 
-        private InputType ConfigureInputType()
+        private MouseInputType ConfigureInputType()
         {
             if (_game.OverrideInputType)
             {
@@ -170,10 +174,10 @@ namespace Project.States
 
             if (Application.platform == RuntimePlatform.Android)
             {
-                return InputType.PointerDrag;
+                return MouseInputType.PointerDrag;
             }
 
-            return InputType.MousePosition;
+            return MouseInputType.MousePosition;
         }
 
         private IAdvertisementManager GetAdvertisementManager()
