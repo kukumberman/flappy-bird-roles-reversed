@@ -9,6 +9,7 @@ public sealed class EmptyInAppPurchasingManager : IInAppPurchasingManager
     public bool IsInitialized { get; private set; }
 
     public bool AlwaysPurchaseSuccessfully;
+    public bool IsNextProductAlreadyPurchased;
 
     public void Initialize()
     {
@@ -33,5 +34,12 @@ public sealed class EmptyInAppPurchasingManager : IInAppPurchasingManager
         price = $"[{id}]";
 
         return true;
+    }
+
+    public bool IsProductAlreadyPurchased(string id)
+    {
+        var purchased = IsNextProductAlreadyPurchased;
+        IsNextProductAlreadyPurchased = false;
+        return purchased;
     }
 }

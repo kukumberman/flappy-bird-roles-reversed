@@ -66,8 +66,6 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
 
 public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
 {
-    private const string ADBLOCK_PRODUCT_ID = "adblock";
-
     [Inject]
     private HudManager _hudManager;
 
@@ -108,7 +106,12 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
             return _gameConfig.GameSettings.SupporterPackPriceText;
         }
 
-        if (_inAppPurchasingManager.TryGetProductPrice(ADBLOCK_PRODUCT_ID, out string price))
+        if (
+            _inAppPurchasingManager.TryGetProductPrice(
+                AdblockManager.ADBLOCK_PRODUCT_ID,
+                out string price
+            )
+        )
         {
             return price;
         }
@@ -124,7 +127,7 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
     private void View_OnPurchaseButtonClicked()
     {
         // Dima: display loading screen?
-        _inAppPurchasingManager.Purchase(ADBLOCK_PRODUCT_ID);
+        _inAppPurchasingManager.Purchase(AdblockManager.ADBLOCK_PRODUCT_ID);
     }
 
     private void HideSelf()
@@ -134,7 +137,7 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
 
     private void InAppPurchasingManager_OnPurchaseSucceeded(string id)
     {
-        if (id == ADBLOCK_PRODUCT_ID)
+        if (id == AdblockManager.ADBLOCK_PRODUCT_ID)
         {
             HideSelf();
             _adblockManager.PurchasedSuccessfully();

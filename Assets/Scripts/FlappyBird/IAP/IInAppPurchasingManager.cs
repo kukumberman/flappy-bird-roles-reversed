@@ -12,5 +12,7 @@ public interface IInAppPurchasingManager
 
     bool TryGetProductPrice(string id, out string price);
 
+    bool IsProductAlreadyPurchased(string id);
+
     void Purchase(string id);
 }

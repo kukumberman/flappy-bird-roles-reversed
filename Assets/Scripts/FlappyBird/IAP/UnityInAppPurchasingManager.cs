@@ -62,6 +62,18 @@ public sealed class UnityInAppPurchasingManager : IDetailedStoreListener, IInApp
         _storeController.InitiatePurchase(id);
     }
 
+    public bool IsProductAlreadyPurchased(string id)
+    {
+        var product = GetProduct(id);
+
+        if (product == null)
+        {
+            return false;
+        }
+
+        return product.hasReceipt;
+    }
+
     private Product GetProduct(string id)
     {
         return _storeController.products.all.FirstOrDefault(p => p.definition.id == id);

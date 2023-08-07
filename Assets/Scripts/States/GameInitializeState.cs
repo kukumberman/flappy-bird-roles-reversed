@@ -119,6 +119,18 @@ namespace Project.States
             advertisementManager.Initialize();
 
             inAppPurchasingManager.Initialize();
+
+            inAppPurchasingManager.OnInitializedEvent += () =>
+            {
+                if (
+                    inAppPurchasingManager.IsProductAlreadyPurchased(
+                        AdblockManager.ADBLOCK_PRODUCT_ID
+                    )
+                )
+                {
+                    adblockManager.PurchasedSuccessfully();
+                }
+            };
         }
 
         public override void Dispose() { }

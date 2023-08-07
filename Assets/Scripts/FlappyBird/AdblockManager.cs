@@ -6,6 +6,8 @@ using Project;
 
 public sealed class AdblockManager
 {
+    public const string ADBLOCK_PRODUCT_ID = "adblock";
+
     public event Action OnChanged;
 
     [Inject]
