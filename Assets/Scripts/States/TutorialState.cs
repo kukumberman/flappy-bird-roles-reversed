@@ -63,6 +63,12 @@ namespace Project.States
         [Inject]
         private InputManager _inputManager;
 
+        [Inject]
+        private AdblockManager _adblockManager;
+
+        [Inject]
+        private IAdvertisementManager _advertisementManager;
+
         private Camera _camera;
 
         private Coroutine _coroutine;
@@ -442,6 +448,11 @@ namespace Project.States
             _gameModel.TutorialCompleted = true;
             _gameModel.Save();
             _gameStateManager.SwitchToState(new GameplayState());
+
+            if (_adblockManager.ShouldShowBanner())
+            {
+                _advertisementManager.CreateBannerView();
+            }
         }
     }
 }
