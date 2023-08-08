@@ -8,6 +8,8 @@ using GoogleMobileAds.Api;
 #if UNITY_ANDROID
 public sealed class AdmobAdvertisementManager : IAdvertisementManager
 {
+    // csharpier-ignore
+    private const string ANDROID_REWARDED_INTERSTITIAL_ADV_ID = "ca-app-pub-5000239428930283/8289405867";
     private const string ANDROID_REWARDED_ADV_ID = "ca-app-pub-5000239428930283/7228344323";
     private const string ANDROID_BANNER_ADV_ID = "ca-app-pub-5000239428930283/3863297467";
 
@@ -16,7 +18,7 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
 
     private bool _isInitialized;
 
-    private RewardedAd _rewardedAd;
+    private RewardedInterstitialAd _rewardedAd;
     private BannerView _bannerView;
 
     public void Initialize()
@@ -113,10 +115,10 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
         var adRequest = new AdRequest();
 
         // Send the request to load the ad.
-        RewardedAd.Load(
-            ANDROID_REWARDED_ADV_ID,
+        RewardedInterstitialAd.Load(
+            ANDROID_REWARDED_INTERSTITIAL_ADV_ID,
             adRequest,
-            (RewardedAd ad, LoadAdError error) =>
+            (RewardedInterstitialAd ad, LoadAdError error) =>
             {
                 // If the operation failed with a reason.
                 if (error != null)
@@ -185,7 +187,7 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
         }
     }
 
-    private void RegisterEventHandlers(RewardedAd ad)
+    private void RegisterEventHandlers(RewardedInterstitialAd ad)
     {
         // Raised when the ad is estimated to have earned money.
         ad.OnAdPaid += (AdValue adValue) =>
