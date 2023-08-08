@@ -19,19 +19,18 @@ public sealed class GameFailureMobileView : MonoBehaviour
     private Button _btnAdv;
 
     [SerializeField]
-    private GameObject _containerAdv;
-
-    [SerializeField]
-    private GameObject _containerFree;
+    private Button _btnContinue;
 
     private void OnEnable()
     {
         _btnAdv.onClick.AddListener(ButtonAdvClickHandler);
+        _btnContinue.onClick.AddListener(ButtonAdvClickHandler);
     }
 
     private void OnDisable()
     {
         _btnAdv.onClick.RemoveListener(ButtonAdvClickHandler);
+        _btnContinue.onClick.RemoveListener(ButtonAdvClickHandler);
     }
 
     private void ButtonAdvClickHandler()
@@ -48,18 +47,22 @@ public sealed class GameFailureMobileView : MonoBehaviour
         sizeDelta.y = active ? _heightWithAdv : _heightWithoutAdv;
         _panelContent.sizeDelta = sizeDelta;
 
-        _btnAdv.gameObject.SetActive(active);
+        if (!active)
+        {
+            _btnAdv.gameObject.SetActive(false);
+            _btnContinue.gameObject.SetActive(false);
+        }
     }
 
     public void ShowAsAdvertisement()
     {
-        _containerAdv.SetActive(true);
-        _containerFree.SetActive(false);
+        _btnAdv.gameObject.SetActive(true);
+        _btnContinue.gameObject.SetActive(false);
     }
 
     public void ShowAsFree()
     {
-        _containerAdv.SetActive(false);
-        _containerFree.SetActive(true);
+        _btnAdv.gameObject.SetActive(false);
+        _btnContinue.gameObject.SetActive(true);
     }
 }

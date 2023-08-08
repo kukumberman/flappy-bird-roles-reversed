@@ -3,11 +3,12 @@ using UnityEngine;
 public sealed class TMPro_Text_Autosize : MonoBehaviour
 {
 #if UNITY_EDITOR
-    [EasyButtons.Button(nameof(ExpandHeight))]
+    [EasyButtons.Button(nameof(Resize))]
 #endif
-    private void ExpandHeight()
+    private void Resize()
     {
         var text = GetComponent<TMPro.TMP_Text>();
         text.ExpandHeight();
+        text.ExpandWidth();
     }
 }

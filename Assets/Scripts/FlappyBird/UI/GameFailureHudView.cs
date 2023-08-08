@@ -87,8 +87,6 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     {
         if (_mobileView != null)
         {
-            _mobileView.Show(model.ShowContinueButton);
-
             if (model.HasAdblocker)
             {
                 _mobileView.ShowAsFree();
@@ -97,6 +95,8 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
             {
                 _mobileView.ShowAsAdvertisement();
             }
+
+            _mobileView.Show(model.ShowContinueButton);
         }
     }
 
