@@ -35,6 +35,7 @@ public sealed class GameFailureMobileView : MonoBehaviour
 
     private void ButtonAdvClickHandler()
     {
+        Show(false);
         OnAdvButtonClicked.SafeInvoke();
     }
 

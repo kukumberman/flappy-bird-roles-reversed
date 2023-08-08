@@ -217,6 +217,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
             else
             {
                 // Dima: video is not loaded, continue playing by default
+                // Dima: this code is executed when user closes rewarded-interstitial video and clicks "continue" button again
                 OnContinuePlaying.SafeInvoke();
             }
         }
