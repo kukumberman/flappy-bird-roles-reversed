@@ -10,8 +10,6 @@ namespace Project
 
         public GameConfigScriptableObject ConfigAsScriptableObject;
 
-        public SpriteStorage SpriteStorage;
-
         [SerializeField]
         private bool _overrideInitialState;
 

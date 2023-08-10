@@ -34,6 +34,18 @@ namespace Project.States
         [Inject]
         private HudManager _hudManager;
 
+        [Inject]
+        private ParallaxManager _parallaxManager;
+
+        [Inject]
+        private DogManager _dogManager;
+
+        [Inject]
+        private AirplaneManager _airplaneManager;
+
+        [Inject]
+        private SpriteStorage _spriteStorage;
+
         private ProjectGameConfig _config;
 
         public override void Initialize()
@@ -50,9 +62,6 @@ namespace Project.States
 
             _config = config;
 
-#if UNITY_WEBGL && !UNITY_EDITOR
-            GameModel.CurrentSaveSystem = new WebglSaveSystem();
-#endif
             if (config.GameSettings.UseSecuredSave)
             {
                 GameModel.CurrentSaveEncoderDecoder = new Base64SaveEncoderDecoder();
@@ -61,7 +70,7 @@ namespace Project.States
 
             var inputManager = new InputManager { InputType = ConfigureInputType() };
             var adblockManager = new AdblockManager();
-            _game.SpriteStorage.Initialize();
+            _spriteStorage.Initialize();
 
             _context.Install(config);
             _context.Install(gameModel);
@@ -70,23 +79,15 @@ namespace Project.States
             _context.Install(new PipeManager());
             _context.Install(inputManager);
             _context.Install(adblockManager);
-            _context.Install(_game.SpriteStorage);
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
             SetupScene();
 
-            var parallaxManager = _levelView.ParallaxManager;
-            parallaxManager.Create(_gameView.Camera);
-            parallaxManager.Layers[0].SetSpeed(config.GameSettings.PipeHorizontalSpeed * -1);
+            _parallaxManager.Create(_gameView.Camera);
+            _parallaxManager.Layers[0].SetSpeed(config.GameSettings.PipeHorizontalSpeed * -1);
 
-            var dogManager = _levelView.DogManager;
-            dogManager.Hide();
-
-            _context.Install(parallaxManager);
-            _context.Install(_levelView.CakeManager);
-            _context.Install(dogManager);
-            _context.Install(_levelView.AirplaneManager);
+            _dogManager.Hide();
 
             var birdController = _levelView.BirdController;
             birdController.Initialize(_context);
@@ -217,7 +218,7 @@ namespace Project.States
 
             _gameView.Camera.fieldOfView = platformSettings.CameraFov;
 
-            _levelView.AirplaneManager.gameObject.SetActive(isVertical);
+            _airplaneManager.gameObject.SetActive(isVertical);
         }
     }
 }

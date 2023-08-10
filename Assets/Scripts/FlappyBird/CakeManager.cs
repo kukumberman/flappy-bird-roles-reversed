@@ -20,15 +20,12 @@ public sealed class CakeManager : MonoBehaviour
     private ParallaxManager _parallaxManager;
 
     [Inject]
-    private ScoreManager _scoreManager;
-
-    [Inject]
-    private ProjectGameConfig _gameConfig;
-
-    [Inject]
     private Context _context;
 
+    // Dima: this gameObject is auto-injected at the start, some dependencies are not present, so we need get them manually
     private PipeManager _pipeManager;
+    private ScoreManager _scoreManager;
+    private ProjectGameConfig _gameConfig;
 
     private int _pipeCounter;
     private bool _particleShown;
@@ -39,6 +36,8 @@ public sealed class CakeManager : MonoBehaviour
         _particleShown = false;
 
         _pipeManager = _context.Get<PipeManager>();
+        _scoreManager = _context.Get<ScoreManager>();
+        _gameConfig = _context.Get<ProjectGameConfig>();
         _pipeManager.OnPipeSpawned += PipeManager_OnPipeSpawned;
         _pipeManager.OnFirstPipeSpawned += PipeManager_OnFirstPipeSpawned;
         _scoreManager.OnScoreChanged += ScoreManager_OnScoreChanged;
