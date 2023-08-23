@@ -14,6 +14,7 @@ namespace Project
         public bool SkipTutorial;
         public bool TutorialCompleted;
         public bool HasAdblocker;
+        public int Coins;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {
@@ -33,6 +34,7 @@ namespace Project
             SkipTutorial = false;
             TutorialCompleted = false;
             HasAdblocker = false;
+            Coins = 0;
         }
     }
 }

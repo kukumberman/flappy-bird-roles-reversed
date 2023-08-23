@@ -18,6 +18,7 @@ public sealed class GameFailureHudModel : Observable
     public int Score;
     public int PreviousMaxScore;
     public int Total;
+    public int Coins;
 }
 
 public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
@@ -34,6 +35,9 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     [SerializeField]
     private Text _txtTotal;
+
+    [SerializeField]
+    private Text _txtCoins;
 
     [SerializeField]
     private GameObject _newScore;
@@ -115,6 +119,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
             _newScore.SetActive(newMaxScore);
         }
 
+        _txtCoins.text = $"{model.Coins}";
         _txtTotal.text = $"{model.Total}";
     }
 
@@ -148,6 +153,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
     [Inject]
     private ProjectGameModel _gameModel;
 
+    [Inject]
+    private CurrencyManager _currencyManager;
+
     private GameFailureHudModel _viewModel;
 
     private int _total;
@@ -179,6 +187,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
                 _allowContinue
                 && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
+            Coins = _currencyManager.CollectedCoins,
         };
 
         _view.Model = _viewModel;

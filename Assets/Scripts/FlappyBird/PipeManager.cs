@@ -9,6 +9,7 @@ public sealed class PipeManager
 {
     public event System.Action<PipeView> OnFirstPipeSpawned;
     public event System.Action<PipeView> OnPipeSpawned;
+    public event System.Action<PipeView> OnPipeDestroyed;
 
     private const float kPipeHorizontalOffset = 2;
 
@@ -71,6 +72,7 @@ public sealed class PipeManager
     {
         for (int i = _pipes.Count - 1; i >= 0; i--)
         {
+            OnPipeDestroyed(_pipes[i]);
             DestroyPipe(_pipes[i]);
             _pipes.RemoveAt(i);
         }
@@ -177,6 +179,7 @@ public sealed class PipeManager
 
             if (pipe.transform.position.x + kPipeHorizontalOffset < _boundsManager.Left)
             {
+                OnPipeDestroyed.SafeInvoke(pipe);
                 DestroyPipe(pipe);
                 _pipes.RemoveAt(i);
             }

@@ -12,6 +12,7 @@ using Text = TMPro.TextMeshProUGUI;
 public sealed class GameplayHudModel : Observable
 {
     public int Score;
+    public int Coins;
 }
 
 public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
@@ -20,6 +21,9 @@ public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
 
     [SerializeField]
     private Text _txtScore;
+
+    [SerializeField]
+    private Text _txtCoins;
 
     [SerializeField]
     private Button _btnPause;
@@ -52,6 +56,7 @@ public sealed class GameplayHudView : BaseHudWithModel<GameplayHudModel>
     protected override void OnModelChanged(GameplayHudModel model)
     {
         _txtScore.text = $"{model.Score}";
+        _txtCoins.text = $"{model.Coins}";
     }
 
     private void ButtonPauseClickHandler()
@@ -108,14 +113,22 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     [Inject]
     private ScoreManager _scoreManager;
 
+    [Inject]
+    private CurrencyManager _currencyManager;
+
     private GameplayHudModel _viewModel;
 
     protected override void Show()
     {
         _view.OnPauseButtonClicked += View_OnPauseButtonClicked;
         _scoreManager.OnScoreChanged += ScoreManager_OnScoreChanged;
+        _currencyManager.OnCollectedCoinsChanged += CurrencyManager_OnCollectedCoinsChanged;
 
-        _viewModel = new GameplayHudModel { Score = _scoreManager.Score, };
+        _viewModel = new GameplayHudModel
+        {
+            Score = _scoreManager.Score,
+            Coins = _currencyManager.CollectedCoins,
+        };
 
         _view.Model = _viewModel;
     }
@@ -124,6 +137,7 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     {
         _view.OnPauseButtonClicked -= View_OnPauseButtonClicked;
         _scoreManager.OnScoreChanged -= ScoreManager_OnScoreChanged;
+        _currencyManager.OnCollectedCoinsChanged -= CurrencyManager_OnCollectedCoinsChanged;
     }
 
     public void DoWhiteAnimation()
@@ -134,6 +148,12 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     private void ScoreManager_OnScoreChanged()
     {
         _viewModel.Score = _scoreManager.Score;
+        _viewModel.SetChanged();
+    }
+
+    private void CurrencyManager_OnCollectedCoinsChanged()
+    {
+        _viewModel.Coins = _currencyManager.CollectedCoins;
         _viewModel.SetChanged();
     }
 

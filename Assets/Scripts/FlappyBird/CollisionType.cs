@@ -3,4 +3,5 @@
     Ground,
     Pipe,
     Checkpoint,
+    Coin,
 }

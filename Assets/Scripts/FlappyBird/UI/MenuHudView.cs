@@ -21,6 +21,7 @@ public sealed class MenuHudModel : Observable
     public bool TutorialToggleVisible;
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
+    public int Coins;
 }
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
@@ -36,6 +37,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private Text _txtMaxScore;
+
+    [SerializeField]
+    private Text _txtCoins;
 
     [SerializeField]
     private Button _btnPlay;
@@ -77,6 +81,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     protected override void OnModelChanged(MenuHudModel model)
     {
+        _txtCoins.text = $"{model.Coins}";
         _txtMaxScore.text = $"{model.MaxScore}";
         _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
         _tutorialToggle.gameObject.SetActive(model.TutorialToggleVisible);
@@ -142,6 +147,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private IInAppPurchasingManager _inAppPurchasingManager;
 
+    [Inject]
+    private CurrencyManager _currencyManager;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -154,6 +162,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
+        _currencyManager.OnTotalCoinsChanged += CurrencyManager_OnTotalCoinsChanged;
 
         _viewModel = new MenuHudModel
         {
@@ -164,6 +173,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
+            Coins = _currencyManager.TotalCoins,
         };
 
         _view.Model = _viewModel;
@@ -179,6 +189,13 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
+        _currencyManager.OnTotalCoinsChanged -= CurrencyManager_OnTotalCoinsChanged;
+    }
+
+    private void CurrencyManager_OnTotalCoinsChanged()
+    {
+        _viewModel.Coins = _currencyManager.TotalCoins;
+        _viewModel.SetChanged();
     }
 
     private void AdblockManager_OnChanged()

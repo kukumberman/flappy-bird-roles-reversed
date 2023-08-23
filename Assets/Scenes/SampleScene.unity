@@ -978,6 +978,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _props: {fileID: 1400131769}
   _content: {fileID: 201169108}
+--- !u!1 &212006233
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 212006235}
+  - component: {fileID: 212006234}
+  m_Layer: 0
+  m_Name: '[CoinManager]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &212006234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212006233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce935c4051d5f1d41ada4e9e8eda29d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _prefab: {fileID: 6848618663078241217, guid: 15419a23945f66449a001972013698b3, type: 3}
+--- !u!4 &212006235
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212006233}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &225533109
 GameObject:
   m_ObjectHideFlags: 0
@@ -23181,6 +23226,7 @@ MonoBehaviour:
   - {fileID: 2007346006}
   - {fileID: 7264337073387193062}
   - {fileID: 481781731}
+  - {fileID: 212006234}
   _injectableScriptableObjects:
   - {fileID: 11400000, guid: 0399f32a36b49a44c81d5795a4313657, type: 2}
 --- !u!114 &1914212482
@@ -23234,6 +23280,7 @@ MonoBehaviour:
   AudioBirdGroundHit: {fileID: 642025498}
   AudioScore: {fileID: 451228374}
   AudioPipeConstruction: {fileID: 602402387}
+  AudioCoin: {fileID: 2019856849}
 --- !u!114 &1914212485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23295,6 +23342,7 @@ Transform:
   - {fileID: 866103063}
   - {fileID: 642025497}
   - {fileID: 451228373}
+  - {fileID: 2019856848}
   - {fileID: 602402386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -24138,6 +24186,53 @@ Transform:
   - {fileID: 371434369}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2019856847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2019856848}
+  - component: {fileID: 2019856849}
+  m_Layer: 0
+  m_Name: Coin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2019856848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019856847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1918687985}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2019856849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019856847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 392744f5ccbc6cf4d9e93171c16bb725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioManager: {fileID: 1914212485}
+  _clips:
+  - {fileID: 8300000, guid: f63019caf87ac954eb676e19d53fef9f, type: 3}
 --- !u!1001 &2020968926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27901,3 +27996,4 @@ SceneRoots:
   - {fileID: 2915236885374946078}
   - {fileID: 481781732}
   - {fileID: 691641211}
+  - {fileID: 212006235}

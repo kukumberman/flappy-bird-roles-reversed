@@ -11,6 +11,7 @@ namespace Project.States
 {
     public sealed class GameplayState : GameState
     {
+        #region Inject
         [Inject]
         private GameView _gameView;
 
@@ -62,6 +63,13 @@ namespace Project.States
         [Inject]
         private GameStateManager _gameStateManager;
 
+        [Inject]
+        private CurrencyManager _currencyManager;
+
+        [Inject]
+        private CoinManager _coinManager;
+        #endregion
+
         private TimerDelayer _delayer;
 
         private int _previousMaxScore;
@@ -87,10 +95,12 @@ namespace Project.States
             _timer.TICK += Timer_TICK;
 
             _scoreManager.Score = 0;
+            _currencyManager.CollectedCoins = 0;
 
             _cakeManager.Initialize();
             _pipeManager.Initialize();
             _pipeManager.SpawnFirstPipe();
+            _coinManager.Initialize();
 
             _birdController.OnCollision += BirdController_OnCollision;
             _birdController.OnLanded += BirdController_OnLanded;
@@ -143,6 +153,7 @@ namespace Project.States
             _timer.TICK -= Timer_TICK;
 
             _pipeManager.Dispose();
+            _coinManager.Dispose();
 
             _birdController.DoReset();
 
@@ -239,6 +250,15 @@ namespace Project.States
                 }
 
                 _gameplayHud.DoWhiteAnimation();
+
+                _currencyManager.TotalCoins += _currencyManager.CollectedCoins;
+            }
+            else if (collisionType == CollisionType.Coin)
+            {
+                _levelView.AudioCoin.PlayRandomSound();
+                var coinView = obstacle.GetComponent<CoinView>();
+                _currencyManager.CollectedCoins += coinView.Amount;
+                _coinManager.RemoveCoin(coinView);
             }
         }
 

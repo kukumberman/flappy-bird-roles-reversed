@@ -79,6 +79,7 @@ namespace Project.States
             _context.Install(new PipeManager());
             _context.Install(inputManager);
             _context.Install(adblockManager);
+            _context.Install(new CurrencyManager());
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
