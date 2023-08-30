@@ -206,7 +206,7 @@ namespace Project.States
         private void BirdController_OnLanded()
         {
             _birdController.View.RotateSmoothlyToZero(
-                _gameConfig.GameSettings.BirdRotationTweenDuration
+                _gameConfig.GameSettings.Bird.RotationTweenDuration
             );
             _levelView.AudioBirdGroundHit.PlayRandomSound();
         }
@@ -226,7 +226,7 @@ namespace Project.States
             {
                 _scoreManager.ApplyMaxScoreIfGreater();
                 _birdController.View.ShowEyes(false);
-                _birdController.View.DoKnockback(_gameConfig.GameSettings.BirdKnockbackForce);
+                _birdController.View.DoKnockback(_gameConfig.GameSettings.Bird.KnockbackForce);
                 _birdController.View.HideIndicators();
 
                 _levelView.AudioBirdPipeHit.PlayRandomSound();
@@ -234,8 +234,8 @@ namespace Project.States
                 var settings = _gameConfig.GameSettings;
                 var showDog = settings.DogSpawnChance01 > Random.Range(0, 1f);
                 var uiDelay = showDog
-                    ? settings.FailureHudDelayInSecondsWithDog
-                    : settings.FailureHudDelayInSeconds;
+                    ? settings.UI.FailureHudDelayInSecondsWithDog
+                    : settings.UI.FailureHudDelayInSeconds;
 
                 _delayer.DelayAction(uiDelay, ShowFailureHud);
 
@@ -277,7 +277,8 @@ namespace Project.States
             else if (count == 1)
             {
                 var p1 = _pipeManager.Pipes[0];
-                pos.x = p1.transform.position.x + _gameConfig.GameSettings.PipeHorizontalGap * 0.5f;
+                pos.x =
+                    p1.transform.position.x + _gameConfig.GameSettings.Pipe.HorizontalGap * 0.5f;
             }
             else
             {

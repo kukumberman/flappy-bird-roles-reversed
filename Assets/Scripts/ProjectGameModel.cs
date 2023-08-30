@@ -30,8 +30,8 @@ namespace Project
 
             MaxScore = 0;
             Total = 0;
-            IsSfxEnabled = config.GameSettings.AudioEnabledByDefault;
-            IsMusicEnabled = config.GameSettings.AudioEnabledByDefault;
+            IsSfxEnabled = config.GameSettings.Preferences.AudioEnabledByDefault;
+            IsMusicEnabled = config.GameSettings.Preferences.AudioEnabledByDefault;
             SkipTutorial = false;
             TutorialCompleted = false;
             HasAdblocker = false;

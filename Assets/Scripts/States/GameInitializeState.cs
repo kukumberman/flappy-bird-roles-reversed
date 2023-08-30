@@ -62,15 +62,15 @@ namespace Project.States
 
             _config = config;
 
-            if (config.GameSettings.UseSecuredSave)
+            if (config.GameSettings.Preferences.UseSecuredSave)
             {
                 GameModel.CurrentSaveEncoderDecoder = new Base64SaveEncoderDecoder();
             }
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
             var inputManager = new InputManager(
-                _config.GameSettings.MinSensitivity,
-                _config.GameSettings.MaxSensitivity
+                _config.GameSettings.Preferences.MinSensitivity,
+                _config.GameSettings.Preferences.MaxSensitivity
             )
             {
                 InputType = ConfigureInputType()
@@ -94,7 +94,7 @@ namespace Project.States
             SetupScene();
 
             _parallaxManager.Create(_gameView.Camera);
-            _parallaxManager.Layers[0].SetSpeed(config.GameSettings.PipeHorizontalSpeed * -1);
+            _parallaxManager.Layers[0].SetSpeed(config.GameSettings.Pipe.HorizontalSpeed * -1);
 
             _dogManager.Hide();
 

@@ -42,9 +42,9 @@ public sealed class FlappyBirdController : MonoBehaviour
 
             var position = new Vector3(transform.position.x, 0, 0);
 
-            for (int i = 0, length = _gameSettings.BirdHeightPoints.Length; i < length; i++)
+            for (int i = 0, length = _gameSettings.Bird.HeightPoints.Length; i < length; i++)
             {
-                position.y = _gameSettings.BirdHeightPoints[i];
+                position.y = _gameSettings.Bird.HeightPoints[i];
                 Gizmos.DrawWireSphere(position, 0.5f);
             }
         }
@@ -57,7 +57,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         var levelView = context.Get<LevelView>();
         _swingSounds = levelView.AudioBirdSwing;
 
-        _bird.SetGravity(_gameSettings.BirdGravity);
+        _bird.SetGravity(_gameSettings.Bird.Gravity);
 
         _bounds = context.Get<ParallaxManager>().Layers[0].Bounds;
 
@@ -91,7 +91,7 @@ public sealed class FlappyBirdController : MonoBehaviour
 
     public void HandleRotation()
     {
-        _bird.HandleRotation(_gameSettings.BirdRotationAmount);
+        _bird.HandleRotation(_gameSettings.Bird.MaxRotationAngle);
     }
 
     public void HandleAutoJump()
@@ -100,7 +100,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         {
             if (Time.time > _nextJumpTime)
             {
-                _nextJumpTime = Time.time + _gameSettings.BirdAutoJumpDelayInSeconds;
+                _nextJumpTime = Time.time + _gameSettings.Bird.AutoJumpDelayInSeconds;
                 Jump();
             }
         }
@@ -113,8 +113,8 @@ public sealed class FlappyBirdController : MonoBehaviour
 
         var pos = _bird.transform.position;
 
-        _lastHeightIndex = _gameSettings.StartHeightIndex;
-        _currentHeightOrigin = _gameSettings.BirdHeightPoints[_gameSettings.StartHeightIndex];
+        _lastHeightIndex = _gameSettings.Bird.StartHeightIndex;
+        _currentHeightOrigin = _gameSettings.Bird.HeightPoints[_gameSettings.Bird.StartHeightIndex];
         _nextHeightOrigin = _currentHeightOrigin;
 
         if (resetHeight)
@@ -124,7 +124,11 @@ public sealed class FlappyBirdController : MonoBehaviour
 
         if (resetHorizontal)
         {
-            pos.x = Mathf.Lerp(_bounds.Left, _bounds.Right, _gameSettings.BirdHorizontal01);
+            pos.x = Mathf.Lerp(
+                _bounds.Left,
+                _bounds.Right,
+                _gameSettings.Bird.HorizontalPosition01
+            );
         }
 
         _bird.transform.position = pos;
@@ -132,7 +136,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         _bird.ResetRotation();
         _bird.HideIndicatorsImmediately();
         _isIndicatorActive = false;
-        _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.BirdChangeHeightTimeDelay;
+        _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.Bird.ChangeHeightTimeDelay;
     }
 
     public void SetHextHeightOrigin(float y)
@@ -153,7 +157,7 @@ public sealed class FlappyBirdController : MonoBehaviour
     {
         if (Time.time > _nextTimeToChangeHeightOrigin)
         {
-            _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.BirdChangeHeightTimeDelay;
+            _nextTimeToChangeHeightOrigin = Time.time + _gameSettings.Bird.ChangeHeightTimeDelay;
             JumpTowardsHeight();
         }
 
@@ -193,7 +197,7 @@ public sealed class FlappyBirdController : MonoBehaviour
         {
             _lastHeightIndex += 1;
         }
-        else if (_lastHeightIndex == _gameSettings.BirdHeightPoints.Length - 1)
+        else if (_lastHeightIndex == _gameSettings.Bird.HeightPoints.Length - 1)
         {
             _lastHeightIndex -= 1;
         }
@@ -202,12 +206,12 @@ public sealed class FlappyBirdController : MonoBehaviour
             _lastHeightIndex += UnityEngine.Random.Range(0, 1f) > 0.5f ? 1 : -1;
         }
 
-        return _gameSettings.BirdHeightPoints[_lastHeightIndex];
+        return _gameSettings.Bird.HeightPoints[_lastHeightIndex];
     }
 
     private void Jump()
     {
-        _bird.Jump(_gameSettings.BirdJumpHeight);
+        _bird.Jump(_gameSettings.Bird.JumpHeight);
 
         _swingSounds.PlayRandomSound();
     }

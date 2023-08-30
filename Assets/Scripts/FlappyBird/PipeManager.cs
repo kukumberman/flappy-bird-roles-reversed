@@ -133,7 +133,7 @@ public sealed class PipeManager
 
         var clampedHeight = Mathf.Clamp(_pipeTargetVerticalHeight, min, max);
 
-        var t01 = _gameConfig.GameSettings.PipeVerticalSmoothness01 * 50 * Time.deltaTime;
+        var t01 = _gameConfig.GameSettings.Pipe.VerticalSmoothness01 * 50 * Time.deltaTime;
         _pipeVerticalHeight = Mathf.Lerp(_pipeVerticalHeight, clampedHeight, t01);
 
         lastPipe.SetHeight(_pipeVerticalHeight);
@@ -164,7 +164,7 @@ public sealed class PipeManager
             _levelView.PipeParent.transform
         );
         pipe.RandomizeAngle();
-        pipe.SetVerticalGap(_gameConfig.GameSettings.PipeVerticalGap);
+        pipe.SetVerticalGap(_gameConfig.GameSettings.Pipe.VerticalGap);
         pipe.DisplayAsGhost();
         _pipes.Add(pipe);
         OnPipeSpawned.SafeInvoke(pipe);
@@ -210,7 +210,7 @@ public sealed class PipeManager
 
         var distance = firstPipeInFrontOfBird.transform.position.x - x;
 
-        if (distance < _gameConfig.GameSettings.PipeAutoConstructDistance)
+        if (distance < _gameConfig.GameSettings.Pipe.AutoConstructDistance)
         {
             MakeLastPipeSolid();
 
@@ -224,7 +224,7 @@ public sealed class PipeManager
     private void MovePipe(PipeView pipe)
     {
         pipe.transform.position +=
-            _gameConfig.GameSettings.PipeHorizontalSpeed * Time.deltaTime * Vector3.left;
+            _gameConfig.GameSettings.Pipe.HorizontalSpeed * Time.deltaTime * Vector3.left;
     }
 
     private void DestroyPipe(PipeView pipe)
@@ -237,7 +237,7 @@ public sealed class PipeManager
         if (_pipes.Count > 0)
         {
             var lastPipePos = _pipes[_pipes.Count - 1].transform.position;
-            var gapOffset = Vector3.right * _gameConfig.GameSettings.PipeHorizontalGap;
+            var gapOffset = Vector3.right * _gameConfig.GameSettings.Pipe.HorizontalGap;
             var pos = lastPipePos + gapOffset;
             return pos;
         }

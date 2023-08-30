@@ -17,30 +17,34 @@ MonoBehaviour:
       CameraFov: 20
     PlatformVertical:
       CameraFov: 26
-    BirdJumpHeight: 5
-    BirdRotationAmount: 10
-    BirdGravity: 2
-    BirdHorizontal01: 0.3
-    StartHeightIndex: 1
-    BirdHeightPoints:
-    - 3
-    - 0
-    - -3
-    BirdChangeHeightTimeDelay: 2
-    BirdAutoJumpDelayInSeconds: 0.2
-    BirdKnockbackForce: {x: -2, y: 5}
-    BirdRotationTweenDuration: 0.2
-    PipeVerticalGap: 4.6
-    PipeHorizontalGap: 5
-    PipeHorizontalSpeed: 5
-    PipeAutoConstructDistance: 2
-    PipeVerticalSmoothness01: 0.2
+    Bird:
+      JumpHeight: 5
+      MaxRotationAngle: 10
+      Gravity: 2
+      HorizontalPosition01: 0.3
+      StartHeightIndex: 1
+      HeightPoints:
+      - 3
+      - 0
+      - -3
+      ChangeHeightTimeDelay: 2
+      AutoJumpDelayInSeconds: 0.2
+      KnockbackForce: {x: -2, y: 5}
+      RotationTweenDuration: 0.2
+    Pipe:
+      VerticalGap: 4.6
+      HorizontalGap: 5
+      HorizontalSpeed: 5
+      AutoConstructDistance: 2
+      VerticalSmoothness01: 0.2
+    UI:
+      FailureHudDelayInSeconds: 0.4
+      FailureHudDelayInSecondsWithDog: 2
+      OverrideSupporterPackPriceText: 1
+      SupporterPackPriceText: $0.99
+    Preferences:
+      MinSensitivity: 1
+      MaxSensitivity: 3
+      AudioEnabledByDefault: 1
+      UseSecuredSave: 1
     DogSpawnChance01: 0.15
-    FailureHudDelayInSeconds: 0.4
-    FailureHudDelayInSecondsWithDog: 2
-    MinSensitivity: 1
-    MaxSensitivity: 3
-    OverrideSupporterPackPriceText: 1
-    SupporterPackPriceText: $0.99
-    AudioEnabledByDefault: 1
-    UseSecuredSave: 1

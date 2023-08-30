@@ -160,7 +160,7 @@ namespace Project.States
 
         private void PipeSetHeight(int heightIndex)
         {
-            var y = _gameConfig.GameSettings.BirdHeightPoints[heightIndex];
+            var y = _gameConfig.GameSettings.Bird.HeightPoints[heightIndex];
             _pipeManager.SetTargetHeightImmediately(y);
             var screenY = _camera.WorldToScreenPoint(Vector3.up * y).y;
             _inputManager.OverridePosition(Vector3.up * screenY);
@@ -168,7 +168,7 @@ namespace Project.States
 
         private void BirdSetHeight(int heightIndex)
         {
-            var y = _gameConfig.GameSettings.BirdHeightPoints[heightIndex];
+            var y = _gameConfig.GameSettings.Bird.HeightPoints[heightIndex];
             _birdController.SetHextHeightOrigin(y);
         }
 
@@ -208,7 +208,7 @@ namespace Project.States
 
         private IEnumerator WaitUntil_BirdIsNearPipe()
         {
-            var distanceThreshold = _gameConfig.GameSettings.PipeHorizontalGap;
+            var distanceThreshold = _gameConfig.GameSettings.Pipe.HorizontalGap;
 
             var pipe = _pipeManager.Pipes[_pipeManager.Pipes.Count - 1];
 

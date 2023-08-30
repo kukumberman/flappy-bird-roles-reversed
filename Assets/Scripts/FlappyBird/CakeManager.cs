@@ -55,7 +55,7 @@ public sealed class CakeManager : MonoBehaviour
     public void DoUpdate()
     {
         _cake.transform.position +=
-            _gameConfig.GameSettings.PipeHorizontalSpeed * Time.deltaTime * Vector3.left;
+            _gameConfig.GameSettings.Pipe.HorizontalSpeed * Time.deltaTime * Vector3.left;
     }
 
     public void HandleContinue()
@@ -89,7 +89,7 @@ public sealed class CakeManager : MonoBehaviour
 
         if (_pipeCounter == _scoreManager.MaxScore)
         {
-            var gap = _gameConfig.GameSettings.PipeHorizontalGap;
+            var gap = _gameConfig.GameSettings.Pipe.HorizontalGap;
             var x = pipe.transform.position.x + gap + gap * 0.5f;
             CreateCake(x);
         }
@@ -118,7 +118,7 @@ public sealed class CakeManager : MonoBehaviour
             return;
         }
 
-        var gap = _gameConfig.GameSettings.PipeHorizontalGap;
+        var gap = _gameConfig.GameSettings.Pipe.HorizontalGap;
         var x = pipe.transform.position.x + gap * scoreDifference + gap * 0.5f;
         CreateCake(x);
     }

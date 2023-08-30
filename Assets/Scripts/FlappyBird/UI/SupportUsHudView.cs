@@ -101,9 +101,9 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
 
     private string GetPriceText()
     {
-        if (_gameConfig.GameSettings.OverrideSupporterPackPriceText)
+        if (_gameConfig.GameSettings.UI.OverrideSupporterPackPriceText)
         {
-            return _gameConfig.GameSettings.SupporterPackPriceText;
+            return _gameConfig.GameSettings.UI.SupporterPackPriceText;
         }
 
         if (
