@@ -68,7 +68,15 @@ namespace Project.States
             }
             var gameModel = GameModel.Load<ProjectGameModel>(config);
 
-            var inputManager = new InputManager { InputType = ConfigureInputType() };
+            var inputManager = new InputManager(
+                _config.GameSettings.MinSensitivity,
+                _config.GameSettings.MaxSensitivity
+            )
+            {
+                InputType = ConfigureInputType()
+            };
+            inputManager.SetSensitivity01(gameModel.Sensitivity01);
+
             var adblockManager = new AdblockManager();
             _spriteStorage.Initialize();
 

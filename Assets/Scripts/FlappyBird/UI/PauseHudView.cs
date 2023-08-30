@@ -14,6 +14,7 @@ public sealed class PauseHudModel : Observable
 {
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
+    public float Sensitivity01;
 }
 
 public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
@@ -22,6 +23,7 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     public event Action OnMenuButtonClicked;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
+    public event Action<float> OnSensitivitySliderChanged;
 
     [SerializeField]
     private Button _btnContinue;
@@ -32,12 +34,16 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
 
+    [SerializeField]
+    private Slider _sliderSensitivity;
+
     protected override void OnEnable()
     {
         _btnContinue.onClick.AddListener(ButtonContinueClickHandler);
         _btnMenu.onClick.AddListener(ButtonMenuClickHandler);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
+        _sliderSensitivity.onValueChanged.AddListener(SliderSensitivityOnChanged);
     }
 
     protected override void OnDisable()
@@ -46,11 +52,20 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
         _btnMenu.onClick.RemoveListener(ButtonMenuClickHandler);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
+        _sliderSensitivity.onValueChanged.RemoveListener(SliderSensitivityOnChanged);
+    }
+
+    protected override void OnApplyModel(PauseHudModel model)
+    {
+        _sliderSensitivity.minValue = 0;
+        _sliderSensitivity.maxValue = 1;
+        _sliderSensitivity.SetValueWithoutNotify(model.Sensitivity01);
     }
 
     protected override void OnModelChanged(PauseHudModel model)
     {
         _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
+        _sliderSensitivity.SetValueWithoutNotify(model.Sensitivity01);
     }
 
     private void ButtonContinueClickHandler()
@@ -72,6 +87,11 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     {
         OnMusicButtonClicked.SafeInvoke();
     }
+
+    private void SliderSensitivityOnChanged(float value)
+    {
+        OnSensitivitySliderChanged.SafeInvoke(value);
+    }
 }
 
 public sealed class PauseHudMediator : Mediator<PauseHudView>
@@ -85,6 +105,9 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
     [Inject]
     private AudioManager _audioManager;
 
+    [Inject]
+    private InputManager _inputManager;
+
     private PauseHudModel _viewModel;
 
     protected override void Show()
@@ -93,11 +116,13 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _view.OnMenuButtonClicked += View_OnMenuButtonClicked;
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
+        _view.OnSensitivitySliderChanged += View_OnSensitivitySliderChanged;
 
         _viewModel = new PauseHudModel()
         {
             IsMusicEnabled = _gameModel.IsMusicEnabled,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
+            Sensitivity01 = _gameModel.Sensitivity01,
         };
 
         _view.Model = _viewModel;
@@ -109,6 +134,7 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
+        _view.OnSensitivitySliderChanged -= View_OnSensitivitySliderChanged;
     }
 
     private void View_OnContinue()
@@ -137,5 +163,16 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _viewModel.IsMusicEnabled = _gameModel.IsMusicEnabled;
         _viewModel.SetChanged();
         _audioManager.SetMusicState(_gameModel.IsMusicEnabled);
+    }
+
+    private void View_OnSensitivitySliderChanged(float value)
+    {
+        _viewModel.Sensitivity01 = value;
+        _viewModel.SetChanged();
+
+        _inputManager.SetSensitivity01(value);
+
+        _gameModel.Sensitivity01 = value;
+        _gameModel.Save();
     }
 }

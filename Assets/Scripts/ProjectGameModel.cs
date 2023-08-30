@@ -15,6 +15,7 @@ namespace Project
         public bool TutorialCompleted;
         public bool HasAdblocker;
         public int Coins;
+        public float Sensitivity01;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {
@@ -35,6 +36,7 @@ namespace Project
             TutorialCompleted = false;
             HasAdblocker = false;
             Coins = 0;
+            Sensitivity01 = 0.5f;
         }
     }
 }

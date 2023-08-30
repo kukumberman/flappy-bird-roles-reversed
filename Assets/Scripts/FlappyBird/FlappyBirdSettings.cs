@@ -25,6 +25,8 @@ public sealed class FlappyBirdSettings
     public float DogSpawnChance01;
     public float FailureHudDelayInSeconds;
     public float FailureHudDelayInSecondsWithDog;
+    public float MinSensitivity;
+    public float MaxSensitivity;
     public bool OverrideSupporterPackPriceText;
     public string SupporterPackPriceText;
     public bool AudioEnabledByDefault;

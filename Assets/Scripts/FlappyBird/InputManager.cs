@@ -73,10 +73,16 @@ public sealed class InputManager
 
     private IInputStrategy _inputStrategy = null;
 
-    public float Sensitivity = 3;
+    private float _sensitivity = 3;
 
-    public InputManager()
+    private readonly float _minSensitivity;
+    private readonly float _maxSensitivity;
+
+    public InputManager(float minSensitivity, float maxSensitivity)
     {
+        _minSensitivity = minSensitivity;
+        _maxSensitivity = maxSensitivity;
+
         Reset();
 
         _inputStrategy = SetupInputStrategy();
@@ -129,13 +135,19 @@ public sealed class InputManager
         if (_isDragging)
         {
             var offset = _inputStrategy.MousePosition().y - _clickedPosition.y;
-            _mousePosition.y = _releasedPosition.y + offset * Sensitivity;
+            _mousePosition.y = _releasedPosition.y + offset * _sensitivity;
         }
     }
 
     public Vector3 GetMousePosition()
     {
         return _mousePosition;
+    }
+
+    public void SetSensitivity01(float value01)
+    {
+        value01 = Mathf.Clamp01(value01);
+        _sensitivity = Mathf.Lerp(_minSensitivity, _maxSensitivity, value01);
     }
 
     private IInputStrategy SetupInputStrategy()
