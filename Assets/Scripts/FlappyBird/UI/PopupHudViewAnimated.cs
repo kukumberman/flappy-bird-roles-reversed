@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 
-public sealed class SupportUsHudViewAnimated : MonoBehaviour
+public sealed class PopupHudViewAnimated : MonoBehaviour
 {
     [SerializeField]
     private float _tweenDuration;

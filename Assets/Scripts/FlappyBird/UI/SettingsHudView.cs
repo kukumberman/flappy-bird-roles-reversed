@@ -23,10 +23,18 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     [SerializeField]
     private Slider _sliderSensitivity;
 
+    [SerializeField]
+    private PopupHudViewAnimated _popupAnimated;
+
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
         _sliderSensitivity.onValueChanged.AddListener(SliderSensitivityOnChanged);
+
+        if (_popupAnimated != null)
+        {
+            _popupAnimated.DoAnimation();
+        }
     }
 
     protected override void OnDisable()

@@ -1275,7 +1275,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7992011402771826255}
   - component: {fileID: 6898948161036009525}
-  - component: {fileID: 8652728764443950556}
+  - component: {fileID: 8559561468515649882}
   m_Layer: 5
   m_Name: SupportUs_Vertical
   m_TagString: Untagged
@@ -1319,8 +1319,8 @@ MonoBehaviour:
   _btnClose: {fileID: 7714890260215846306}
   _btnPurchase: {fileID: 1373584073072591081}
   _txtPrice: {fileID: 4100945882558241043}
-  _viewAnimated: {fileID: 8652728764443950556}
---- !u!114 &8652728764443950556
+  _popupAnimated: {fileID: 8559561468515649882}
+--- !u!114 &8559561468515649882
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1329,7 +1329,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7207976866548169604}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8d70e04b51285d449e633dc2242c638, type: 3}
+  m_Script: {fileID: 11500000, guid: 954e43e7ea2d89a498313bb226cfa6f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tweenDuration: 0.5
