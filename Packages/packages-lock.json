@@ -16,6 +16,14 @@
       },
       "hash": "74c9683a042a5822298c3d8a3c82a31afec96809"
     },
+    "com.kukumberman.unity-remote-input": {
+      "version": "file:D:/dev/github/gamedev/unity-remote-input-project/Packages/unity-remote-input",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.1.0"
+      }
+    },
     "com.madsbangh.easybuttons": {
       "version": "https://github.com/madsbangh/EasyButtons.git#upm",
       "depth": 0,

@@ -92,7 +92,7 @@ public sealed class InputManager
     {
         if (InputType == InputType.MousePosition)
         {
-            _mousePosition = Input.mousePosition;
+            _mousePosition = _inputStrategy.MousePosition();
         }
         else if (InputType == InputType.PointerDrag)
         {
@@ -131,6 +131,19 @@ public sealed class InputManager
 
     private IInputStrategy SetupInputStrategy()
     {
+        // ensure that object exists and it is active to use remote input
+        var remoteInputListener =
+            Object.FindObjectOfType<Kukumberman.UnityRemoteInput.RemoteInputMessageListener>();
+
+        if (remoteInputListener != null)
+        {
+            var customInput = Object.FindObjectOfType<Kukumberman.UnityRemoteInput.CustomInput>();
+            if (customInput != null)
+            {
+                return new CustomInputStrategy(customInput);
+            }
+        }
+
         // Dima: todo try touch on android platform if bug is present?
         return new MouseInputStrategy();
     }
