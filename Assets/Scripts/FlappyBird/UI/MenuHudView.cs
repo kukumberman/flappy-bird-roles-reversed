@@ -27,6 +27,7 @@ public sealed class MenuHudModel : Observable
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 {
     public event Action OnPlayButtonClicked;
+    public event Action OnSettingsButtonClicked;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
     public event Action OnSupportButtonClicked;
@@ -45,6 +46,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private Button _btnPlay;
 
     [SerializeField]
+    private Button _btnSettings;
+
+    [SerializeField]
     private Button _btnSupport;
 
     [SerializeField]
@@ -56,6 +60,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     protected override void OnEnable()
     {
         _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
+        _btnSettings.onClick.AddListener(ButtonSettingsClickHandler);
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
@@ -69,6 +74,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     protected override void OnDisable()
     {
         _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
+        _btnSettings.onClick.RemoveListener(ButtonSettingsClickHandler);
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
@@ -98,6 +104,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private void ButtonPlayClickHandler()
     {
         OnPlayButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonSettingsClickHandler()
+    {
+        OnSettingsButtonClicked.SafeInvoke();
     }
 
     private void ButtonSfxClickHandler()
@@ -155,6 +166,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     protected override void Show()
     {
         _view.OnPlayButtonClicked += View_OnPlayButtonClicked;
+        _view.OnSettingsButtonClicked += View_OnSettingsButtonClicked;
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
         _view.OnToggleValueChanged += View_OnToggleValueChanged;
@@ -182,6 +194,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     protected override void Hide()
     {
         _view.OnPlayButtonClicked -= View_OnPlayButtonClicked;
+        _view.OnSettingsButtonClicked -= View_OnSettingsButtonClicked;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
         _view.OnToggleValueChanged -= View_OnToggleValueChanged;
@@ -249,6 +262,12 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         {
             _gameStateManager.SwitchToState(new TutorialState());
         }
+    }
+
+    private void View_OnSettingsButtonClicked()
+    {
+        var settingsHud = _hudManager.ShowAdditional<SettingsHudMediator>();
+        settingsHud.OnClose += () => _hudManager.HideAdditional<SettingsHudMediator>();
     }
 
     private void View_OnSfxButtonClicked()
