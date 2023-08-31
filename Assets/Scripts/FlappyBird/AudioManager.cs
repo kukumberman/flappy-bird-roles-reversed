@@ -28,8 +28,31 @@ public sealed class AudioManager : MonoBehaviour
         _audioMixer.SetFloat(kAudioMusicVolumeName, value);
     }
 
+    public void SetSfxVolume(bool active, float value01)
+    {
+        var value = active ? ConvertToAudioMixer(value01) : kAudioMixerMutedValue;
+        _audioMixer.SetFloat(kAudioSfxVolumeName, value);
+    }
+
+    public void SetMusicVolume(bool active, float value01)
+    {
+        var value = active ? ConvertToAudioMixer(value01) : kAudioMixerMutedValue;
+        _audioMixer.SetFloat(kAudioMusicVolumeName, value);
+    }
+
     public void PlayOneShot(AudioClip clip)
     {
         _sfxSource.PlayOneShot(clip);
+    }
+
+    private static float ConvertToAudioMixer(float value01)
+    {
+        return LogarithmicIsBetter(value01);
+    }
+
+    private static float LogarithmicIsBetter(float value01)
+    {
+        float value = Mathf.Clamp(value01, (float)1e-6, 1);
+        return Mathf.Log10(value) * 20;
     }
 }

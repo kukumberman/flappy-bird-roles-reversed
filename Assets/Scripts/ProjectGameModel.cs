@@ -11,6 +11,8 @@ namespace Project
         public int Total;
         public bool IsSfxEnabled;
         public bool IsMusicEnabled;
+        public float SfxVolume01;
+        public float MusicVolume01;
         public bool SkipTutorial;
         public bool TutorialCompleted;
         public bool HasAdblocker;
@@ -32,6 +34,8 @@ namespace Project
             Total = 0;
             IsSfxEnabled = config.GameSettings.Preferences.AudioEnabledByDefault;
             IsMusicEnabled = config.GameSettings.Preferences.AudioEnabledByDefault;
+            SfxVolume01 = 0.5f;
+            MusicVolume01 = 0.5f;
             SkipTutorial = false;
             TutorialCompleted = false;
             HasAdblocker = false;
