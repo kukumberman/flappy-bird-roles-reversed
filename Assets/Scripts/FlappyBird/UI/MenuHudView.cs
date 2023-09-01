@@ -27,6 +27,7 @@ public sealed class MenuHudModel : Observable
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 {
     public event Action OnPlayButtonClicked;
+    public event Action OnSkinShopButtonClicked;
     public event Action OnSettingsButtonClicked;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
@@ -46,6 +47,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private Button _btnPlay;
 
     [SerializeField]
+    private Button _btnSkinShop;
+
+    [SerializeField]
     private Button _btnSettings;
 
     [SerializeField]
@@ -60,6 +64,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     protected override void OnEnable()
     {
         _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
+        _btnSkinShop.onClick.AddListener(ButtonSkinShopClickHandler);
         _btnSettings.onClick.AddListener(ButtonSettingsClickHandler);
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
@@ -74,6 +79,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     protected override void OnDisable()
     {
         _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
+        _btnSkinShop.onClick.RemoveListener(ButtonSkinShopClickHandler);
         _btnSettings.onClick.RemoveListener(ButtonSettingsClickHandler);
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
@@ -104,6 +110,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private void ButtonPlayClickHandler()
     {
         OnPlayButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonSkinShopClickHandler()
+    {
+        OnSkinShopButtonClicked.SafeInvoke();
     }
 
     private void ButtonSettingsClickHandler()
@@ -166,6 +177,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     protected override void Show()
     {
         _view.OnPlayButtonClicked += View_OnPlayButtonClicked;
+        _view.OnSkinShopButtonClicked += View_OnSkinShopButtonClicked;
         _view.OnSettingsButtonClicked += View_OnSettingsButtonClicked;
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
@@ -197,6 +209,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     protected override void Hide()
     {
         _view.OnPlayButtonClicked -= View_OnPlayButtonClicked;
+        _view.OnSkinShopButtonClicked -= View_OnSkinShopButtonClicked;
         _view.OnSettingsButtonClicked -= View_OnSettingsButtonClicked;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
@@ -268,6 +281,12 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         {
             _gameStateManager.SwitchToState(new TutorialState());
         }
+    }
+
+    private void View_OnSkinShopButtonClicked()
+    {
+        var hud = _hudManager.ShowAdditional<SkinShopHudMediator>();
+        hud.OnClose += () => _hudManager.HideAdditional<SkinShopHudMediator>();
     }
 
     private void View_OnSettingsButtonClicked()

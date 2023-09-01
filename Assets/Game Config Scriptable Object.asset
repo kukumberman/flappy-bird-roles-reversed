@@ -47,4 +47,27 @@ MonoBehaviour:
       MaxSensitivity: 3
       AudioEnabledByDefault: 1
       UseSecuredSave: 1
+    Skins:
+    - Id: body_0
+      Price: 0
+      Slot: 0
+    - Id: head_0
+      Price: 0
+      Slot: 1
+    - Id: eyes_0
+      Price: 0
+      Slot: 2
+    - Id: body_1
+      Price: 100
+      Slot: 0
+    - Id: head_1
+      Price: 100
+      Slot: 1
+    - Id: eyes_1
+      Price: 100
+      Slot: 2
+    UnlockedSkinsByDefault:
+    - body_0
+    - head_0
+    - eyes_0
     DogSpawnChance01: 0.15

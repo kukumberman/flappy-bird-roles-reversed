@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
@@ -10,6 +11,8 @@ public sealed class FlappyBirdSettings
     public PipeProperties Pipe;
     public UserInterfaceProperties UI;
     public PreferencesProperties Preferences;
+    public List<SerializedSkin> Skins;
+    public List<string> UnlockedSkinsByDefault;
 
     public float DogSpawnChance01;
 }
@@ -61,4 +64,19 @@ public sealed class PreferencesProperties
     public float MaxSensitivity;
     public bool AudioEnabledByDefault;
     public bool UseSecuredSave;
+}
+
+[Serializable]
+public sealed class SerializedSkin
+{
+    public string Id;
+    public int Price;
+    public SkinSlotType Slot;
+}
+
+public enum SkinSlotType
+{
+    Body,
+    Head,
+    Eyes,
 }

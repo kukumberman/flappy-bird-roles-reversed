@@ -1,0 +1,65 @@
+using System;
+using Core;
+using UnityEngine;
+using UnityEngine.UI;
+using Text = TMPro.TextMeshProUGUI;
+
+public sealed class SkinShopCollectionItemModel : Observable
+{
+    public string Id;
+    public int Price;
+    public bool IsUnlocked;
+    public bool IsEnoughMoney;
+    public Sprite Sprite;
+}
+
+public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopCollectionItemModel>
+{
+    public event Action<string> OnSkinMainButtonClicked;
+    public event Action<string> OnSkinPurchaseButtonClicked;
+
+    [SerializeField]
+    private Image _img;
+
+    [SerializeField]
+    private Text _txtPrice;
+
+    [SerializeField]
+    private Text _txtId;
+
+    [SerializeField]
+    private Button _btnMain;
+
+    [SerializeField]
+    private Button _btnPurchase;
+
+    protected override void OnEnable()
+    {
+        _btnMain.onClick.AddListener(ButtonMainClickHandler);
+        _btnPurchase.onClick.AddListener(ButtonPurchaseClickHandler);
+    }
+
+    protected override void OnDisable()
+    {
+        _btnMain.onClick.RemoveListener(ButtonMainClickHandler);
+        _btnPurchase.onClick.RemoveListener(ButtonPurchaseClickHandler);
+    }
+
+    protected override void OnModelChanged(SkinShopCollectionItemModel model)
+    {
+        _txtId.text = model.Id;
+        _txtPrice.text = $"{model.Price}";
+        _txtPrice.color = model.IsEnoughMoney ? Color.black : Color.red;
+        _btnPurchase.gameObject.SetActive(!model.IsUnlocked);
+    }
+
+    private void ButtonMainClickHandler()
+    {
+        OnSkinMainButtonClicked.SafeInvoke(Model.Id);
+    }
+
+    private void ButtonPurchaseClickHandler()
+    {
+        OnSkinPurchaseButtonClicked.SafeInvoke(Model.Id);
+    }
+}
