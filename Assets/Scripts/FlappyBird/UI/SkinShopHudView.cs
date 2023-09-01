@@ -33,6 +33,18 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     [SerializeField]
     private SkinShopCollectionView _collectionView;
 
+    [SerializeField]
+    private DraggableImageSkinPreview _draggablePreview;
+
+    private Transform _previewTarget;
+
+    private void Awake()
+    {
+        // test
+        _previewTarget = GameObject.Find("Skin Preview/Root").transform;
+        _draggablePreview.SetTarget(_previewTarget);
+    }
+
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
