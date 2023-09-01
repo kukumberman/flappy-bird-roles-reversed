@@ -150,10 +150,10 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _viewModel = new SettingsHudModel()
         {
             Sensitivity01 = Mathf.Clamp01(_gameModel.Sensitivity01),
-            SfxVolume01 = _settingsManager.SfxVolume01,
-            MusicVolume01 = _settingsManager.MusicVolume01,
-            IsSfxEnabled = _gameModel.IsSfxEnabled,
-            IsMusicEnabled = _gameModel.IsMusicEnabled,
+            SfxVolume01 = _settingsManager.IsSfxEnabled ? _settingsManager.SfxVolume01 : 0,
+            MusicVolume01 = _settingsManager.IsMusicEnabled ? _settingsManager.MusicVolume01 : 0,
+            IsSfxEnabled = _settingsManager.IsSfxEnabled,
+            IsMusicEnabled = _settingsManager.IsMusicEnabled,
         };
 
         _view.Model = _viewModel;
