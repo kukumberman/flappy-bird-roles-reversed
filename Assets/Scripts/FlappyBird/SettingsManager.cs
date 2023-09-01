@@ -1,9 +1,13 @@
+using System;
 using Injection;
 using Project;
 using UnityEngine;
 
 public sealed class SettingsManager
 {
+    public event Action OnSfxStateChanged;
+    public event Action OnMusicStateChanged;
+
     [Inject]
     private ProjectGameModel _gameModel;
 
@@ -30,8 +34,36 @@ public sealed class SettingsManager
         }
     }
 
+    public bool IsSfxEnabled
+    {
+        get => _gameModel.IsSfxEnabled;
+        set
+        {
+            _gameModel.IsSfxEnabled = value;
+            _audioManager.SetSfxVolume(_gameModel.IsSfxEnabled, _gameModel.SfxVolume01);
+            OnSfxStateChanged.SafeInvoke();
+        }
+    }
+
+    public bool IsMusicEnabled
+    {
+        get => _gameModel.IsMusicEnabled;
+        set
+        {
+            _gameModel.IsMusicEnabled = value;
+            _audioManager.SetMusicVolume(_gameModel.IsMusicEnabled, _gameModel.MusicVolume01);
+            OnMusicStateChanged.SafeInvoke();
+        }
+    }
+
     public void Save()
     {
         _gameModel.Save();
+    }
+
+    public void ApplyAudio()
+    {
+        _audioManager.SetSfxVolume(_gameModel.IsSfxEnabled, _gameModel.SfxVolume01);
+        _audioManager.SetMusicVolume(_gameModel.IsMusicEnabled, _gameModel.MusicVolume01);
     }
 }

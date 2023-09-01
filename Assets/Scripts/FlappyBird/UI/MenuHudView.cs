@@ -144,7 +144,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     private ProjectGameModel _gameModel;
 
     [Inject]
-    private AudioManager _audioManager;
+    private SettingsManager _settingsManager;
 
     [Inject]
     private HudManager _hudManager;
@@ -176,6 +176,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
         _currencyManager.OnTotalCoinsChanged += CurrencyManager_OnTotalCoinsChanged;
 
+        _settingsManager.OnSfxStateChanged += SettingsManager_OnSfxStateChanged;
+        _settingsManager.OnMusicStateChanged += SettingsManager_OnMusicStateChanged;
+
         _viewModel = new MenuHudModel
         {
             MaxScore = _scoreManager.MaxScore,
@@ -203,6 +206,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
         _currencyManager.OnTotalCoinsChanged -= CurrencyManager_OnTotalCoinsChanged;
+
+        _settingsManager.OnSfxStateChanged -= SettingsManager_OnSfxStateChanged;
+        _settingsManager.OnMusicStateChanged -= SettingsManager_OnMusicStateChanged;
     }
 
     private void CurrencyManager_OnTotalCoinsChanged()
@@ -272,20 +278,30 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private void View_OnSfxButtonClicked()
     {
-        _gameModel.IsSfxEnabled = !_gameModel.IsSfxEnabled;
-        _gameModel.Save();
-        _viewModel.IsSfxEnabled = _gameModel.IsSfxEnabled;
+        _settingsManager.IsSfxEnabled = !_settingsManager.IsSfxEnabled;
+        _settingsManager.Save();
+        _viewModel.IsSfxEnabled = _settingsManager.IsSfxEnabled;
         _viewModel.SetChanged();
-        _audioManager.SetSfxState(_gameModel.IsSfxEnabled);
     }
 
     private void View_OnMusicButtonClicked()
     {
-        _gameModel.IsMusicEnabled = !_gameModel.IsMusicEnabled;
-        _gameModel.Save();
-        _viewModel.IsMusicEnabled = _gameModel.IsMusicEnabled;
+        _settingsManager.IsMusicEnabled = !_settingsManager.IsMusicEnabled;
+        _settingsManager.Save();
+        _viewModel.IsMusicEnabled = _settingsManager.IsMusicEnabled;
         _viewModel.SetChanged();
-        _audioManager.SetMusicState(_gameModel.IsMusicEnabled);
+    }
+
+    private void SettingsManager_OnSfxStateChanged()
+    {
+        _viewModel.IsSfxEnabled = _settingsManager.IsSfxEnabled;
+        _viewModel.SetChanged();
+    }
+
+    private void SettingsManager_OnMusicStateChanged()
+    {
+        _viewModel.IsMusicEnabled = _settingsManager.IsMusicEnabled;
+        _viewModel.SetChanged();
     }
 
     private void View_OnToggleValueChanged(bool isOn)

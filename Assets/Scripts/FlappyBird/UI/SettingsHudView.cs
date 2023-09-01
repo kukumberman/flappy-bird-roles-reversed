@@ -22,6 +22,8 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     public event Action<float> OnSensitivitySliderChanged;
     public event Action<float> OnSfxVolumeSliderChanged;
     public event Action<float> OnMusicVolumeSliderChanged;
+    public event Action OnSfxButtonClicked;
+    public event Action OnMusicButtonClicked;
 
     [SerializeField]
     private Button _btnClose;
@@ -36,6 +38,9 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     private Slider _sliderMusicVolume;
 
     [SerializeField]
+    private SoundButtonsView _soundsButtons;
+
+    [SerializeField]
     private PopupHudViewAnimated _popupAnimated;
 
     protected override void OnEnable()
@@ -44,6 +49,9 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
         _sliderSensitivity.onValueChanged.AddListener(SliderSensitivityOnChanged);
         _sliderSfxVolume.onValueChanged.AddListener(SliderSfxVolumeOnChanged);
         _sliderMusicVolume.onValueChanged.AddListener(SliderMusicVolumeOnChanged);
+
+        _soundsButtons.OnSfxButtonClicked += SoundsButtons_OnSfxButtonClicked;
+        _soundsButtons.OnMusicButtonClicked += SoundsButtons_OnMusicButtonClicked;
 
         if (_popupAnimated != null)
         {
@@ -57,6 +65,9 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
         _sliderSensitivity.onValueChanged.RemoveListener(SliderSensitivityOnChanged);
         _sliderSfxVolume.onValueChanged.RemoveListener(SliderSfxVolumeOnChanged);
         _sliderMusicVolume.onValueChanged.RemoveListener(SliderMusicVolumeOnChanged);
+
+        _soundsButtons.OnSfxButtonClicked -= SoundsButtons_OnSfxButtonClicked;
+        _soundsButtons.OnMusicButtonClicked -= SoundsButtons_OnMusicButtonClicked;
     }
 
     protected override void OnApplyModel(SettingsHudModel model)
@@ -68,12 +79,10 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
         _sliderSfxVolume.minValue = 0;
         _sliderSfxVolume.maxValue = 1;
         _sliderSfxVolume.SetValueWithoutNotify(model.SfxVolume01);
-        _sliderSfxVolume.interactable = model.IsSfxEnabled;
 
         _sliderMusicVolume.minValue = 0;
         _sliderMusicVolume.maxValue = 1;
         _sliderMusicVolume.SetValueWithoutNotify(model.MusicVolume01);
-        _sliderMusicVolume.interactable = model.IsMusicEnabled;
     }
 
     protected override void OnModelChanged(SettingsHudModel model)
@@ -81,6 +90,7 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
         _sliderSensitivity.SetValueWithoutNotify(model.Sensitivity01);
         _sliderSfxVolume.SetValueWithoutNotify(model.SfxVolume01);
         _sliderMusicVolume.SetValueWithoutNotify(model.MusicVolume01);
+        _soundsButtons.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
     }
 
     private void ButtonCloseClickHandler()
@@ -102,10 +112,22 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     {
         OnMusicVolumeSliderChanged.SafeInvoke(value);
     }
+
+    private void SoundsButtons_OnSfxButtonClicked()
+    {
+        OnSfxButtonClicked.SafeInvoke();
+    }
+
+    private void SoundsButtons_OnMusicButtonClicked()
+    {
+        OnMusicButtonClicked.SafeInvoke();
+    }
 }
 
 public sealed class SettingsHudMediator : Mediator<SettingsHudView>
 {
+    private const float kAudioMinThreshold = 0.05f;
+
     public event Action OnClose;
 
     [Inject]
@@ -122,6 +144,8 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _view.OnSensitivitySliderChanged += View_OnSensitivitySliderChanged;
         _view.OnSfxVolumeSliderChanged += View_OnSfxVolumeSliderChanged;
         _view.OnMusicVolumeSliderChanged += View_OnMusicVolumeSliderChanged;
+        _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
+        _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
 
         _viewModel = new SettingsHudModel()
         {
@@ -141,6 +165,8 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _view.OnSensitivitySliderChanged -= View_OnSensitivitySliderChanged;
         _view.OnSfxVolumeSliderChanged -= View_OnSfxVolumeSliderChanged;
         _view.OnMusicVolumeSliderChanged -= View_OnMusicVolumeSliderChanged;
+        _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
+        _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
     }
 
     private void View_OnCloseButtonClicked()
@@ -160,8 +186,10 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
     private void View_OnSfxVolumeSliderChanged(float value)
     {
         _settingsManager.SfxVolume01 = value;
+        _settingsManager.IsSfxEnabled = _settingsManager.SfxVolume01 > kAudioMinThreshold;
         _settingsManager.Save();
 
+        _viewModel.IsSfxEnabled = _settingsManager.IsSfxEnabled;
         _viewModel.SfxVolume01 = _settingsManager.SfxVolume01;
         _viewModel.SetChanged();
     }
@@ -169,9 +197,31 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
     private void View_OnMusicVolumeSliderChanged(float value)
     {
         _settingsManager.MusicVolume01 = value;
+        _settingsManager.IsMusicEnabled = _settingsManager.MusicVolume01 > kAudioMinThreshold;
         _settingsManager.Save();
 
+        _viewModel.IsMusicEnabled = _settingsManager.IsMusicEnabled;
         _viewModel.MusicVolume01 = _settingsManager.MusicVolume01;
+        _viewModel.SetChanged();
+    }
+
+    private void View_OnSfxButtonClicked()
+    {
+        _settingsManager.IsSfxEnabled = !_settingsManager.IsSfxEnabled;
+        _settingsManager.Save();
+
+        _viewModel.IsSfxEnabled = _settingsManager.IsSfxEnabled;
+        _viewModel.SfxVolume01 = _viewModel.IsSfxEnabled ? _settingsManager.SfxVolume01 : 0;
+        _viewModel.SetChanged();
+    }
+
+    private void View_OnMusicButtonClicked()
+    {
+        _settingsManager.IsMusicEnabled = !_settingsManager.IsMusicEnabled;
+        _settingsManager.Save();
+
+        _viewModel.IsMusicEnabled = _settingsManager.IsMusicEnabled;
+        _viewModel.MusicVolume01 = _viewModel.IsMusicEnabled ? _settingsManager.MusicVolume01 : 0;
         _viewModel.SetChanged();
     }
 }

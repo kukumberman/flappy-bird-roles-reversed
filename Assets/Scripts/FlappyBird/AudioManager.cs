@@ -16,18 +16,6 @@ public sealed class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioSource _sfxSource;
 
-    public void SetSfxState(bool active)
-    {
-        var value = active ? kAudioMixerDefaultValue : kAudioMixerMutedValue;
-        _audioMixer.SetFloat(kAudioSfxVolumeName, value);
-    }
-
-    public void SetMusicState(bool active)
-    {
-        var value = active ? kAudioMixerDefaultValue : kAudioMixerMutedValue;
-        _audioMixer.SetFloat(kAudioMusicVolumeName, value);
-    }
-
     public void SetSfxVolume(bool active, float value01)
     {
         var value = active ? ConvertToAudioMixer(value01) : kAudioMixerMutedValue;

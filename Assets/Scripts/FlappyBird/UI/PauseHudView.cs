@@ -103,7 +103,7 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
     private ProjectGameModel _gameModel;
 
     [Inject]
-    private AudioManager _audioManager;
+    private SettingsManager _settingsManager;
 
     [Inject]
     private InputManager _inputManager;
@@ -149,20 +149,18 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
 
     private void View_OnSfxButtonClicked()
     {
-        _gameModel.IsSfxEnabled = !_gameModel.IsSfxEnabled;
-        _gameModel.Save();
-        _viewModel.IsSfxEnabled = _gameModel.IsSfxEnabled;
+        _settingsManager.IsSfxEnabled = !_settingsManager.IsSfxEnabled;
+        _settingsManager.Save();
+        _viewModel.IsSfxEnabled = _settingsManager.IsSfxEnabled;
         _viewModel.SetChanged();
-        _audioManager.SetSfxState(_gameModel.IsSfxEnabled);
     }
 
     private void View_OnMusicButtonClicked()
     {
-        _gameModel.IsMusicEnabled = !_gameModel.IsMusicEnabled;
-        _gameModel.Save();
-        _viewModel.IsMusicEnabled = _gameModel.IsMusicEnabled;
+        _settingsManager.IsMusicEnabled = !_settingsManager.IsMusicEnabled;
+        _settingsManager.Save();
+        _viewModel.IsMusicEnabled = _settingsManager.IsMusicEnabled;
         _viewModel.SetChanged();
-        _audioManager.SetMusicState(_gameModel.IsMusicEnabled);
     }
 
     private void View_OnSensitivitySliderChanged(float value)
