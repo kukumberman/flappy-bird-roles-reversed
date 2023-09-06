@@ -8161,7 +8161,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 7562513851427674931, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   m_audioClip: {fileID: 8300000, guid: d70e00547f5d0224da537294afee1ffa, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
+  m_Volume: 0.69
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -24094,6 +24094,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Config: {fileID: 4900000, guid: 8d3a4b9c50b5c6843a732977c2d4fd10, type: 3}
   ConfigAsScriptableObject: {fileID: 11400000, guid: c9ca709236095e34b999c56fb3394e00, type: 2}
+  LocalizationJsonTextAsset: {fileID: 4900000, guid: 2147ca52b29f3de47b22b1f3ac55086f, type: 3}
   _overrideInitialState: 0
   InitialState: 0
   _overrideHudOrientation: 1
