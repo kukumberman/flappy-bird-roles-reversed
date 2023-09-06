@@ -90,6 +90,7 @@ namespace Project.States
             _context.Install(adblockManager);
             _context.Install(new CurrencyManager());
             _context.Install(new SkinManager());
+            _context.Install(new LocalizationManager());
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
@@ -116,6 +117,9 @@ namespace Project.States
 
             _context.Get<SettingsManager>().ApplyAudio();
             _context.Get<SkinManager>().UnlockDefaultIfNeeded();
+            _context
+                .Get<LocalizationManager>()
+                .CreateFromJson(_game.LocalizationJsonTextAsset.text);
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);

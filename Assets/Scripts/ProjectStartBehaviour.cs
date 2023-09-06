@@ -10,6 +10,8 @@ namespace Project
 
         public GameConfigScriptableObject ConfigAsScriptableObject;
 
+        public TextAsset LocalizationJsonTextAsset;
+
         [SerializeField]
         private bool _overrideInitialState;
 

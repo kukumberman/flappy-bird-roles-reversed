@@ -298,7 +298,7 @@ GameObject:
   - component: {fileID: 4152729558899878088}
   - component: {fileID: 7799077144655490129}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Support Us'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -485,6 +485,11 @@ MonoBehaviour:
   _btnSupport: {fileID: 183231382814815821}
   _tutorialToggle: {fileID: 1202046672653281073}
   _soundButtonsView: {fileID: 3191875354875818515}
+  _txtPlay: {fileID: 936719765009645511}
+  _txtSkins: {fileID: 5401075719346234486}
+  _txtSettings: {fileID: 5337815837185289799}
+  _txtSupportUs: {fileID: 7799077144655490129}
+  _txtSkipTutorial: {fileID: 7430903689797645288}
 --- !u!114 &6349740126737279869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -700,7 +705,7 @@ GameObject:
   - component: {fileID: 936719765009645528}
   - component: {fileID: 936719765009645511}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Play'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1224,7 +1229,7 @@ GameObject:
   - component: {fileID: 477073013229431214}
   - component: {fileID: 7430903689797645288}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Tutorial'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1637,7 +1642,7 @@ GameObject:
   - component: {fileID: 1606048406388804795}
   - component: {fileID: 5337815837185289799}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Settings'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2568,7 +2573,7 @@ GameObject:
   - component: {fileID: 8909970881802728576}
   - component: {fileID: 5401075719346234486}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Skins'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

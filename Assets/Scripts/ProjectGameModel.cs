@@ -20,6 +20,7 @@ namespace Project
         public int Coins;
         public float Sensitivity01;
         public List<string> UnlockedSkins = new();
+        public string PreferredLanguage;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {

@@ -1,0 +1,16 @@
+{
+  "English": {
+    "menu_play": "PLAY",
+    "menu_skins": "SKINS",
+    "menu_settings": "SETTINGS",
+    "menu_support": "SUPPORT\nUS",
+    "menu_skip_tutorial": "Skip tutorial"
+  },
+  "Ukrainian": {
+    "menu_play": "ГРАТИ",
+    "menu_skins": "СКІНИ",
+    "menu_settings": "НАЛАШТУВАННЯ",
+    "menu_support": "ДАЙ\nГРОШЕЙ",
+    "menu_skip_tutorial": "Пропустити навчання"
+  }
+}

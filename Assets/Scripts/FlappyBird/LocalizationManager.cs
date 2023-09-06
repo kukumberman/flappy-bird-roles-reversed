@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Injection;
+using Project;
+using UnityEngine;
+using Newtonsoft.Json;
+
+public sealed class LocalizationManager
+{
+    public event Action OnLanguageChanged;
+
+    [Inject]
+    private ProjectGameModel _gameModel;
+
+    private Dictionary<string, Dictionary<string, string>> _languagesMap = new();
+
+    private string _systemLanguage;
+
+    public string CurrentLanguage => _gameModel.PreferredLanguage;
+
+    public List<string> SupportedLanguages => _languagesMap.Keys.ToList();
+
+    public void CreateFromJson(string json)
+    {
+        _languagesMap = JsonConvert.DeserializeObject<
+            Dictionary<string, Dictionary<string, string>>
+        >(json);
+
+        SetInitialLanguage();
+    }
+
+    public bool TrySetLanguage(string language)
+    {
+        if (_gameModel.PreferredLanguage == language)
+        {
+            return false;
+        }
+
+        if (_languagesMap.ContainsKey(language))
+        {
+            _gameModel.PreferredLanguage = language;
+            _gameModel.Save();
+
+            OnLanguageChanged.SafeInvoke();
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public string GetValue(string key)
+    {
+        if (
+            _languagesMap.TryGetValue(CurrentLanguage, out var map)
+            && map.TryGetValue(key, out var value)
+        )
+        {
+            return value;
+        }
+
+        return key;
+    }
+
+    private void SetInitialLanguage()
+    {
+        _systemLanguage = Application.systemLanguage.ToString();
+
+        if (_gameModel.PreferredLanguage == null)
+        {
+            _gameModel.PreferredLanguage = _systemLanguage;
+        }
+
+        if (!TrySetLanguage(_gameModel.PreferredLanguage) && !TrySetLanguage(_systemLanguage))
+        {
+            if (!TrySetLanguage(SupportedLanguages[0]))
+            {
+                Debug.LogError("Failed to set intiial language");
+            }
+        }
+    }
+}

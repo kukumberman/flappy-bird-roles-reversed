@@ -14,6 +14,15 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class MenuHudModel : Observable
 {
+    public class Localization
+    {
+        public string Play;
+        public string Skins;
+        public string Settings;
+        public string SupportUs;
+        public string SkipTutorial;
+    }
+
     public int MaxScore;
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
@@ -22,6 +31,7 @@ public sealed class MenuHudModel : Observable
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
     public int Coins;
+    public Localization I18N;
 }
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
@@ -60,6 +70,22 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
+
+    [Header("Localization")]
+    [SerializeField]
+    private Text _txtPlay;
+
+    [SerializeField]
+    private Text _txtSkins;
+
+    [SerializeField]
+    private Text _txtSettings;
+
+    [SerializeField]
+    private Text _txtSupportUs;
+
+    [SerializeField]
+    private Text _txtSkipTutorial;
 
     protected override void OnEnable()
     {
@@ -105,6 +131,8 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
 
         _imgLogo.sprite = model.LogoSprite;
+
+        UpdateLocalizedText();
     }
 
     private void ButtonPlayClickHandler()
@@ -141,6 +169,15 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     {
         OnToggleValueChanged.SafeInvoke(isOn);
     }
+
+    private void UpdateLocalizedText()
+    {
+        _txtPlay.text = Model.I18N.Play;
+        _txtSkins.text = Model.I18N.Skins;
+        _txtSettings.text = Model.I18N.Settings;
+        _txtSupportUs.text = Model.I18N.SupportUs;
+        _txtSkipTutorial.text = Model.I18N.SkipTutorial;
+    }
 }
 
 public sealed class MenuHudMediator : Mediator<MenuHudView>
@@ -167,6 +204,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     private SpriteStorage _spriteStorage;
 
     [Inject]
+    private LocalizationManager _localizationManager;
+
+    [Inject]
     private IInAppPurchasingManager _inAppPurchasingManager;
 
     [Inject]
@@ -191,6 +231,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _settingsManager.OnSfxStateChanged += SettingsManager_OnSfxStateChanged;
         _settingsManager.OnMusicStateChanged += SettingsManager_OnMusicStateChanged;
 
+        _localizationManager.OnLanguageChanged += LocalizationManager_OnLanguageChanged;
+
         _viewModel = new MenuHudModel
         {
             MaxScore = _scoreManager.MaxScore,
@@ -201,7 +243,10 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
             Coins = _currencyManager.TotalCoins,
+            I18N = new MenuHudModel.Localization(),
         };
+
+        PopulateLocalizedText();
 
         _view.Model = _viewModel;
     }
@@ -222,6 +267,17 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _settingsManager.OnSfxStateChanged -= SettingsManager_OnSfxStateChanged;
         _settingsManager.OnMusicStateChanged -= SettingsManager_OnMusicStateChanged;
+
+        _localizationManager.OnLanguageChanged -= LocalizationManager_OnLanguageChanged;
+    }
+
+    private void PopulateLocalizedText()
+    {
+        _viewModel.I18N.Play = _localizationManager.GetValue("menu_play");
+        _viewModel.I18N.Skins = _localizationManager.GetValue("menu_skins");
+        _viewModel.I18N.Settings = _localizationManager.GetValue("menu_settings");
+        _viewModel.I18N.SupportUs = _localizationManager.GetValue("menu_support");
+        _viewModel.I18N.SkipTutorial = _localizationManager.GetValue("menu_skip_tutorial");
     }
 
     private void CurrencyManager_OnTotalCoinsChanged()
@@ -239,6 +295,13 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     private void InAppPurchasingManager_OnInitializedEvent()
     {
         _viewModel.SupportVisible = IsSupportVisible();
+        _viewModel.SetChanged();
+    }
+
+    private void LocalizationManager_OnLanguageChanged()
+    {
+        PopulateLocalizedText();
+
         _viewModel.SetChanged();
     }
 

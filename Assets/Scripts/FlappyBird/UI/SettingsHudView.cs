@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Core;
 using Game.Core.UI;
 using Game.UI.Hud;
@@ -14,6 +15,7 @@ public sealed class SettingsHudModel : Observable
     public float MusicVolume01;
     public bool IsSfxEnabled;
     public bool IsMusicEnabled;
+    public LanguageCollectionModel LanguageCollectionModel;
 }
 
 public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
@@ -24,6 +26,7 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     public event Action<float> OnMusicVolumeSliderChanged;
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
+    public event Action<string> OnLanguageButtonClicked;
 
     [SerializeField]
     private Button _btnClose;
@@ -41,6 +44,9 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     private SoundButtonsView _soundsButtons;
 
     [SerializeField]
+    private LanguageCollectionView _languageCollection;
+
+    [SerializeField]
     private PopupHudViewAnimated _popupAnimated;
 
     protected override void OnEnable()
@@ -52,6 +58,8 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
 
         _soundsButtons.OnSfxButtonClicked += SoundsButtons_OnSfxButtonClicked;
         _soundsButtons.OnMusicButtonClicked += SoundsButtons_OnMusicButtonClicked;
+
+        _languageCollection.OnItemClicked += LanguageCollection_OnItemClicked;
 
         if (_popupAnimated != null)
         {
@@ -68,6 +76,8 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
 
         _soundsButtons.OnSfxButtonClicked -= SoundsButtons_OnSfxButtonClicked;
         _soundsButtons.OnMusicButtonClicked -= SoundsButtons_OnMusicButtonClicked;
+
+        _languageCollection.OnItemClicked -= LanguageCollection_OnItemClicked;
     }
 
     protected override void OnApplyModel(SettingsHudModel model)
@@ -83,6 +93,8 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
         _sliderMusicVolume.minValue = 0;
         _sliderMusicVolume.maxValue = 1;
         _sliderMusicVolume.SetValueWithoutNotify(model.MusicVolume01);
+
+        _languageCollection.Model = model.LanguageCollectionModel;
     }
 
     protected override void OnModelChanged(SettingsHudModel model)
@@ -122,6 +134,11 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     {
         OnMusicButtonClicked.SafeInvoke();
     }
+
+    private void LanguageCollection_OnItemClicked(string language)
+    {
+        OnLanguageButtonClicked.SafeInvoke(language);
+    }
 }
 
 public sealed class SettingsHudMediator : Mediator<SettingsHudView>
@@ -136,6 +153,12 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
     [Inject]
     private SettingsManager _settingsManager;
 
+    [Inject]
+    private SpriteStorage _spriteStorage;
+
+    [Inject]
+    private LocalizationManager _localizationManager;
+
     private SettingsHudModel _viewModel;
 
     protected override void Show()
@@ -146,6 +169,7 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _view.OnMusicVolumeSliderChanged += View_OnMusicVolumeSliderChanged;
         _view.OnSfxButtonClicked += View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
+        _view.OnLanguageButtonClicked += View_OnLanguageButtonClicked;
 
         _viewModel = new SettingsHudModel()
         {
@@ -154,7 +178,13 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
             MusicVolume01 = _settingsManager.IsMusicEnabled ? _settingsManager.MusicVolume01 : 0,
             IsSfxEnabled = _settingsManager.IsSfxEnabled,
             IsMusicEnabled = _settingsManager.IsMusicEnabled,
+            LanguageCollectionModel = new LanguageCollectionModel()
+            {
+                ItemModels = new List<LanguageCollectionItemModel>(),
+            },
         };
+
+        PopulateLanguageCollectionModel();
 
         _view.Model = _viewModel;
     }
@@ -167,6 +197,24 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _view.OnMusicVolumeSliderChanged -= View_OnMusicVolumeSliderChanged;
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
+        _view.OnLanguageButtonClicked -= View_OnLanguageButtonClicked;
+    }
+
+    private void PopulateLanguageCollectionModel()
+    {
+        var supportedLanguages = _localizationManager.SupportedLanguages;
+
+        for (int i = 0; i < supportedLanguages.Count; i++)
+        {
+            var model = new LanguageCollectionItemModel()
+            {
+                IsSelected = _localizationManager.CurrentLanguage == supportedLanguages[i],
+                Language = supportedLanguages[i],
+                FlagSprite = _spriteStorage.Get($"flag_{supportedLanguages[i]}"),
+            };
+
+            _viewModel.LanguageCollectionModel.ItemModels.Add(model);
+        }
     }
 
     private void View_OnCloseButtonClicked()
@@ -223,5 +271,20 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _viewModel.IsMusicEnabled = _settingsManager.IsMusicEnabled;
         _viewModel.MusicVolume01 = _viewModel.IsMusicEnabled ? _settingsManager.MusicVolume01 : 0;
         _viewModel.SetChanged();
+    }
+
+    private void View_OnLanguageButtonClicked(string language)
+    {
+        if (!_localizationManager.TrySetLanguage(language))
+        {
+            return;
+        }
+
+        for (int i = 0; i < _viewModel.LanguageCollectionModel.ItemModels.Count; i++)
+        {
+            var itemModel = _viewModel.LanguageCollectionModel.ItemModels[i];
+            itemModel.IsSelected = itemModel.Language == _localizationManager.CurrentLanguage;
+            itemModel.SetChanged();
+        }
     }
 }
