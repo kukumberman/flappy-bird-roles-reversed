@@ -15,8 +15,6 @@ public sealed class LocalizationManager
 
     private Dictionary<string, Dictionary<string, string>> _languagesMap = new();
 
-    private string _systemLanguage;
-
     public string CurrentLanguage => _gameModel.PreferredLanguage;
 
     public List<string> SupportedLanguages => _languagesMap.Keys.ToList();
@@ -65,14 +63,20 @@ public sealed class LocalizationManager
 
     private void SetInitialLanguage()
     {
-        _systemLanguage = Application.systemLanguage.ToString();
+        var systemLanguage = Application.systemLanguage.ToString();
 
         if (_gameModel.PreferredLanguage == null)
         {
-            _gameModel.PreferredLanguage = _systemLanguage;
+            _gameModel.PreferredLanguage = systemLanguage;
         }
 
-        if (!TrySetLanguage(_gameModel.PreferredLanguage) && !TrySetLanguage(_systemLanguage))
+        if (SupportedLanguages.Contains(_gameModel.PreferredLanguage))
+        {
+            OnLanguageChanged.SafeInvoke();
+            return;
+        }
+
+        if (!TrySetLanguage(_gameModel.PreferredLanguage) && !TrySetLanguage(systemLanguage))
         {
             if (!TrySetLanguage(SupportedLanguages[0]))
             {

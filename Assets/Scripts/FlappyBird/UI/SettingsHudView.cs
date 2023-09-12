@@ -7,15 +7,26 @@ using Injection;
 using Project;
 using UnityEngine;
 using UnityEngine.UI;
+using Text = TMPro.TextMeshProUGUI;
 
 public sealed class SettingsHudModel : Observable
 {
+    public sealed class Localization
+    {
+        public string Title;
+        public string Sensitivity;
+        public string Sfx;
+        public string Music;
+        public string Languages;
+    }
+
     public float Sensitivity01;
     public float SfxVolume01;
     public float MusicVolume01;
     public bool IsSfxEnabled;
     public bool IsMusicEnabled;
     public LanguageCollectionModel LanguageCollectionModel;
+    public Localization I18N;
 }
 
 public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
@@ -48,6 +59,22 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
 
     [SerializeField]
     private PopupHudViewAnimated _popupAnimated;
+
+    [Header("Localization")]
+    [SerializeField]
+    private Text _txtTitle;
+
+    [SerializeField]
+    private Text _txtSensitivity;
+
+    [SerializeField]
+    private Text _txtSfx;
+
+    [SerializeField]
+    private Text _txtMusic;
+
+    [SerializeField]
+    private Text _txtLanguages;
 
     protected override void OnEnable()
     {
@@ -103,6 +130,8 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
         _sliderSfxVolume.SetValueWithoutNotify(model.SfxVolume01);
         _sliderMusicVolume.SetValueWithoutNotify(model.MusicVolume01);
         _soundsButtons.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
+
+        UpdateLocalizedText();
     }
 
     private void ButtonCloseClickHandler()
@@ -139,6 +168,15 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
     {
         OnLanguageButtonClicked.SafeInvoke(language);
     }
+
+    private void UpdateLocalizedText()
+    {
+        _txtTitle.text = Model.I18N.Title;
+        _txtSensitivity.text = Model.I18N.Sensitivity;
+        _txtSfx.text = Model.I18N.Sfx;
+        _txtMusic.text = Model.I18N.Music;
+        _txtLanguages.text = Model.I18N.Languages;
+    }
 }
 
 public sealed class SettingsHudMediator : Mediator<SettingsHudView>
@@ -171,6 +209,8 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
         _view.OnLanguageButtonClicked += View_OnLanguageButtonClicked;
 
+        _localizationManager.OnLanguageChanged += LocalizationManager_OnLanguageChanged;
+
         _viewModel = new SettingsHudModel()
         {
             Sensitivity01 = Mathf.Clamp01(_gameModel.Sensitivity01),
@@ -182,9 +222,12 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
             {
                 ItemModels = new List<LanguageCollectionItemModel>(),
             },
+            I18N = new SettingsHudModel.Localization(),
         };
 
         PopulateLanguageCollectionModel();
+
+        PopulateLocalizedText();
 
         _view.Model = _viewModel;
     }
@@ -198,6 +241,8 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
         _view.OnLanguageButtonClicked -= View_OnLanguageButtonClicked;
+
+        _localizationManager.OnLanguageChanged -= LocalizationManager_OnLanguageChanged;
     }
 
     private void PopulateLanguageCollectionModel()
@@ -215,6 +260,22 @@ public sealed class SettingsHudMediator : Mediator<SettingsHudView>
 
             _viewModel.LanguageCollectionModel.ItemModels.Add(model);
         }
+    }
+
+    private void LocalizationManager_OnLanguageChanged()
+    {
+        PopulateLocalizedText();
+    }
+
+    private void PopulateLocalizedText()
+    {
+        _viewModel.I18N.Title = _localizationManager.GetValue("settings_title");
+        _viewModel.I18N.Sensitivity = _localizationManager.GetValue("settings_sensitivity");
+        _viewModel.I18N.Sfx = _localizationManager.GetValue("settings_sfx");
+        _viewModel.I18N.Music = _localizationManager.GetValue("settings_music");
+        _viewModel.I18N.Languages = _localizationManager.GetValue("settings_languages");
+
+        _viewModel.SetChanged();
     }
 
     private void View_OnCloseButtonClicked()

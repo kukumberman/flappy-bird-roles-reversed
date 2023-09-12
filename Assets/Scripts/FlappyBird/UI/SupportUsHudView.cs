@@ -11,7 +11,14 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class SupportUsModel : Observable
 {
+    public sealed class Localization
+    {
+        public string Title;
+        public string[] Descriptions;
+    }
+
     public string PriceText;
+    public Localization I18N;
 }
 
 public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
@@ -30,6 +37,13 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
 
     [SerializeField]
     private PopupHudViewAnimated _popupAnimated;
+
+    [Header("Localization")]
+    [SerializeField]
+    private Text _txtTitle;
+
+    [SerializeField]
+    private Text[] _txtDescriptions;
 
     protected override void OnEnable()
     {
@@ -51,6 +65,8 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
     protected override void OnModelChanged(SupportUsModel model)
     {
         _txtPrice.text = model.PriceText;
+
+        UpdateLocalizedText();
     }
 
     private void ButtonCloseClickHandler()
@@ -61,6 +77,16 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
     private void ButtonPurchaseClickHandler()
     {
         OnPurchaseButtonClicked.SafeInvoke();
+    }
+
+    private void UpdateLocalizedText()
+    {
+        _txtTitle.text = Model.I18N.Title;
+
+        for (int i = 0; i < _txtDescriptions.Length; i++)
+        {
+            _txtDescriptions[i].text = Model.I18N.Descriptions[i];
+        }
     }
 }
 
@@ -78,6 +104,9 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
     [Inject]
     private ProjectGameConfig _gameConfig;
 
+    [Inject]
+    private LocalizationManager _localizationManager;
+
     private SupportUsModel _viewModel;
 
     protected override void Show()
@@ -86,8 +115,14 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
         _view.OnPurchaseButtonClicked += View_OnPurchaseButtonClicked;
         _inAppPurchasingManager.OnPurchaseSucceeded += InAppPurchasingManager_OnPurchaseSucceeded;
 
-        _viewModel = new SupportUsModel { PriceText = "300 bux", };
+        _viewModel = new SupportUsModel
+        {
+            PriceText = "300 bux",
+            I18N = new SupportUsModel.Localization(),
+        };
         _viewModel.PriceText = GetPriceText();
+
+        PopulateLocalizedText();
 
         _view.Model = _viewModel;
     }
@@ -97,6 +132,17 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
         _view.OnPurchaseButtonClicked -= View_OnPurchaseButtonClicked;
         _inAppPurchasingManager.OnPurchaseSucceeded -= InAppPurchasingManager_OnPurchaseSucceeded;
+    }
+
+    private void PopulateLocalizedText()
+    {
+        _viewModel.I18N.Title = _localizationManager.GetValue("supporter_title");
+        _viewModel.I18N.Descriptions = new string[]
+        {
+            _localizationManager.GetValue("supporter_text_0"),
+            _localizationManager.GetValue("supporter_text_1"),
+            _localizationManager.GetValue("supporter_text_2"),
+        };
     }
 
     private string GetPriceText()

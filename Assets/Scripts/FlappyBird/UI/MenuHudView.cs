@@ -14,7 +14,7 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class MenuHudModel : Observable
 {
-    public class Localization
+    public sealed class Localization
     {
         public string Play;
         public string Skins;

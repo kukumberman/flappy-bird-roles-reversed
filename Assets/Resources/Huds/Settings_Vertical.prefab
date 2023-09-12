@@ -1351,7 +1351,7 @@ GameObject:
   - component: {fileID: 2123919137563128573}
   - component: {fileID: 4127372105491396588}
   m_Layer: 5
-  m_Name: '[Text (TMP)] Sensitivity'
+  m_Name: '[Text (TMP)] Languages'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2013,6 +2013,11 @@ MonoBehaviour:
   _soundsButtons: {fileID: 5199854366549998506}
   _languageCollection: {fileID: 1267082229259687316}
   _popupAnimated: {fileID: -4143243774829771329}
+  _txtTitle: {fileID: 5480249997065357321}
+  _txtSensitivity: {fileID: 3661786178088097382}
+  _txtSfx: {fileID: 7263746509639477047}
+  _txtMusic: {fileID: 1611758000249391280}
+  _txtLanguages: {fileID: 4127372105491396588}
 --- !u!114 &-4143243774829771329
 MonoBehaviour:
   m_ObjectHideFlags: 0

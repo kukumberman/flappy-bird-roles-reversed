@@ -13,12 +13,25 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class GameFailureHudModel : Observable
 {
+    public sealed class Localization
+    {
+        public string Score;
+        public string Best;
+        public string Total;
+
+        // todo: watch adv to continue
+        public string ContinuePremium;
+        public string Retry;
+        public string Menu;
+    }
+
     public bool ShowContinueButton;
     public bool HasAdblocker;
     public int Score;
     public int PreviousMaxScore;
     public int Total;
     public int Coins;
+    public Localization I18N;
 }
 
 public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
@@ -59,6 +72,25 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     [SerializeField]
     private GameFailureMobileView _mobileView;
+
+    [Header("Localization")]
+    [SerializeField]
+    private Text _textScore;
+
+    [SerializeField]
+    private Text _textBest;
+
+    [SerializeField]
+    private Text _textTotal;
+
+    [SerializeField]
+    private Text _textContinuePremium;
+
+    [SerializeField]
+    private Text _textRetry;
+
+    [SerializeField]
+    private Text _textMenu;
 
     protected override void OnEnable()
     {
@@ -102,6 +134,8 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
             _mobileView.Show(model.ShowContinueButton);
         }
+
+        UpdateLocalizedText();
     }
 
     protected override void OnModelChanged(GameFailureHudModel model)
@@ -137,6 +171,16 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     {
         OnAdvButtonClicked.SafeInvoke();
     }
+
+    private void UpdateLocalizedText()
+    {
+        _textScore.text = Model.I18N.Score;
+        _textBest.text = Model.I18N.Best;
+        _textTotal.text = Model.I18N.Total;
+        _textContinuePremium.text = Model.I18N.ContinuePremium;
+        _textRetry.text = Model.I18N.Retry;
+        _textMenu.text = Model.I18N.Menu;
+    }
 }
 
 public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
@@ -155,6 +199,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
     [Inject]
     private CurrencyManager _currencyManager;
+
+    [Inject]
+    private LocalizationManager _localizationManager;
 
     private GameFailureHudModel _viewModel;
 
@@ -188,7 +235,10 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
                 && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
             Coins = _currencyManager.CollectedCoins,
+            I18N = new GameFailureHudModel.Localization(),
         };
+
+        PopulateLocalizedText();
 
         _view.Model = _viewModel;
     }
@@ -199,6 +249,16 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         _view.OnAdvButtonClicked -= View_OnAdvButtonClicked;
         _advertisementManager.OnRewardedShown -= AdvertisementManager_OnRewardedShown;
+    }
+
+    private void PopulateLocalizedText()
+    {
+        _viewModel.I18N.Score = _localizationManager.GetValue("failure_score");
+        _viewModel.I18N.Best = _localizationManager.GetValue("failure_best");
+        _viewModel.I18N.Total = _localizationManager.GetValue("failure_total");
+        _viewModel.I18N.ContinuePremium = _localizationManager.GetValue("failure_continue_premium");
+        _viewModel.I18N.Retry = _localizationManager.GetValue("failure_retry");
+        _viewModel.I18N.Menu = _localizationManager.GetValue("failure_menu");
     }
 
     private void View_OnRetryButtonClicked()

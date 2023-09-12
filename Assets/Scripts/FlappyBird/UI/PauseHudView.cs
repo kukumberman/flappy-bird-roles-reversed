@@ -1,20 +1,27 @@
 using System;
 using Core;
 using Game.Core.UI;
-using Game.Managers;
-using Game.States;
 using Game.UI.Hud;
 using Injection;
 using Project;
-using Project.States;
 using UnityEngine;
 using UnityEngine.UI;
+using Text = TMPro.TextMeshProUGUI;
 
 public sealed class PauseHudModel : Observable
 {
+    public sealed class Localization
+    {
+        public string Title;
+        public string Continue;
+        public string Menu;
+        public string Sensitivity;
+    }
+
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
     public float Sensitivity01;
+    public Localization I18N;
 }
 
 public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
@@ -36,6 +43,19 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
 
     [SerializeField]
     private Slider _sliderSensitivity;
+
+    [Header("Localization")]
+    [SerializeField]
+    private Text _txtTitle;
+
+    [SerializeField]
+    private Text _txtContinue;
+
+    [SerializeField]
+    private Text _txtMenu;
+
+    [SerializeField]
+    private Text _txtSensitivity;
 
     protected override void OnEnable()
     {
@@ -60,6 +80,8 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
         _sliderSensitivity.minValue = 0;
         _sliderSensitivity.maxValue = 1;
         _sliderSensitivity.SetValueWithoutNotify(model.Sensitivity01);
+
+        UpdateLocalizedText();
     }
 
     protected override void OnModelChanged(PauseHudModel model)
@@ -92,6 +114,14 @@ public sealed class PauseHudView : BaseHudWithModel<PauseHudModel>
     {
         OnSensitivitySliderChanged.SafeInvoke(value);
     }
+
+    private void UpdateLocalizedText()
+    {
+        _txtTitle.text = Model.I18N.Title;
+        _txtContinue.text = Model.I18N.Continue;
+        _txtMenu.text = Model.I18N.Menu;
+        _txtSensitivity.text = Model.I18N.Sensitivity;
+    }
 }
 
 public sealed class PauseHudMediator : Mediator<PauseHudView>
@@ -108,6 +138,9 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
     [Inject]
     private InputManager _inputManager;
 
+    [Inject]
+    private LocalizationManager _localizationManager;
+
     private PauseHudModel _viewModel;
 
     protected override void Show()
@@ -123,7 +156,10 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
             IsMusicEnabled = _gameModel.IsMusicEnabled,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
             Sensitivity01 = _gameModel.Sensitivity01,
+            I18N = new PauseHudModel.Localization(),
         };
+
+        PopulateLocalizedText();
 
         _view.Model = _viewModel;
     }
@@ -135,6 +171,14 @@ public sealed class PauseHudMediator : Mediator<PauseHudView>
         _view.OnSfxButtonClicked -= View_OnSfxButtonClicked;
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
         _view.OnSensitivitySliderChanged -= View_OnSensitivitySliderChanged;
+    }
+
+    private void PopulateLocalizedText()
+    {
+        _viewModel.I18N.Title = _localizationManager.GetValue("pause_title");
+        _viewModel.I18N.Continue = _localizationManager.GetValue("pause_continue");
+        _viewModel.I18N.Menu = _localizationManager.GetValue("pause_menu");
+        _viewModel.I18N.Sensitivity = _localizationManager.GetValue("pause_sensitivity");
     }
 
     private void View_OnContinue()

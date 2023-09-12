@@ -1,12 +1,25 @@
 using System;
+using Core;
 using Game.Core.UI;
 using Game.UI.Hud;
+using Injection;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using Text = TMPro.TextMeshProUGUI;
 
-public sealed class TutorialHudView : BaseHud
+public sealed class TutorialHudModel : Observable
+{
+    public sealed class Localization
+    {
+        public string Ok;
+        public string Text;
+    }
+
+    public Localization I18N;
+}
+
+public sealed class TutorialHudView : BaseHudWithModel<TutorialHudModel>
 {
     public event Action OnContinueClicked;
 
@@ -38,7 +51,10 @@ public sealed class TutorialHudView : BaseHud
     private int _popupVerticalSpacing;
 
     [SerializeField]
-    private GameObject[] _texts;
+    private Text _txtOk;
+
+    [SerializeField]
+    private GameObject _text;
 
     [SerializeField]
     private GameObject _popupContainer;
@@ -89,28 +105,20 @@ public sealed class TutorialHudView : BaseHud
         _popupContainer.SetActive(active);
     }
 
-    public void SetPopupText(string id)
+    private void SetPopupText(string str)
     {
         if (_viewAnimated != null)
         {
             _viewAnimated.DoAnimation();
         }
 
-        for (int i = 0; i < _texts.Length; i++)
-        {
-            var active = _texts[i].name.EndsWith(id);
-            _texts[i].SetActive(active);
-
-            if (active)
-            {
-                var text = _texts[i].GetComponent<Text>();
-                text.ExpandHeight();
-                var height = text.rectTransform.sizeDelta.y;
-                var sizeDelta = _popup.sizeDelta;
-                sizeDelta.y = height + _popupVerticalSpacing;
-                _popup.sizeDelta = sizeDelta;
-            }
-        }
+        var text = _text.GetComponent<Text>();
+        text.text = str;
+        text.ExpandHeight();
+        var height = text.rectTransform.sizeDelta.y;
+        var sizeDelta = _popup.sizeDelta;
+        sizeDelta.y = height + _popupVerticalSpacing;
+        _popup.sizeDelta = sizeDelta;
     }
 
     public void SetMaskActive(bool active)
@@ -192,13 +200,53 @@ public sealed class TutorialHudView : BaseHud
     {
         OnContinueClicked.SafeInvoke();
     }
+
+    protected override void OnApplyModel(TutorialHudModel model)
+    {
+        _txtOk.text = model.I18N.Ok;
+    }
+
+    protected override void OnModelChanged(TutorialHudModel model)
+    {
+        SetPopupText(model.I18N.Text);
+    }
 }
 
 public sealed class TutorialHudMediator : Mediator<TutorialHudView>
 {
+    [Inject]
+    private LocalizationManager _localizationManager;
+
+    private TutorialHudModel _viewModel;
+
     public TutorialHudView Hud => _view;
 
-    protected override void Show() { }
+    protected override void Show()
+    {
+        _viewModel = new TutorialHudModel
+        {
+            I18N = new TutorialHudModel.Localization()
+            {
+                Ok = _localizationManager.GetValue("tutorial_ok"),
+                Text = "",
+            }
+        };
+
+        _view.Model = _viewModel;
+    }
 
     protected override void Hide() { }
+
+    public void SetPopupText(string id)
+    {
+        _viewModel.I18N.Text = GetPopupText(id);
+        _viewModel.SetChanged();
+    }
+
+    private string GetPopupText(string id)
+    {
+        var key = string.Format("tutorial_text_{0}", id);
+        var value = _localizationManager.GetValue(key);
+        return value;
+    }
 }

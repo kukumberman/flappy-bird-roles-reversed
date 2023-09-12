@@ -1,12 +1,23 @@
 using System;
 using System.Collections;
+using Core;
 using Game.Core.UI;
 using Game.UI.Hud;
 using Injection;
 using UnityEngine;
 using Text = TMPro.TextMeshProUGUI;
 
-public sealed class CountdownHudView : BaseHud
+public sealed class CountdownHudModel : Observable
+{
+    public sealed class Localization
+    {
+        public string Title;
+    }
+
+    public Localization I18N;
+}
+
+public sealed class CountdownHudView : BaseHudWithModel<CountdownHudModel>
 {
     public event Action OnEnd;
     public event Action OnTick;
@@ -22,6 +33,10 @@ public sealed class CountdownHudView : BaseHud
 
     [SerializeField]
     private CountdownTimerAnimated _countdownAnimated;
+
+    [Header("Localization")]
+    [SerializeField]
+    private Text _txtTitle;
 
     private Coroutine _countdownCoroutine;
 
@@ -65,6 +80,11 @@ public sealed class CountdownHudView : BaseHud
             _countdownCoroutine = null;
         }
     }
+
+    protected override void OnModelChanged(CountdownHudModel model)
+    {
+        _txtTitle.text = model.I18N.Title;
+    }
 }
 
 public sealed class CountdownHudMediator : Mediator<CountdownHudView>
@@ -74,11 +94,22 @@ public sealed class CountdownHudMediator : Mediator<CountdownHudView>
     [Inject]
     private AudioManager _audioManager;
 
+    [Inject]
+    private LocalizationManager _localizationManager;
+
     protected override void Show()
     {
         _view.OnTick += View_OnTick;
         _view.OnEnd += View_OnEnd;
         _view.RunCoroutine();
+
+        _view.Model = new CountdownHudModel
+        {
+            I18N = new CountdownHudModel.Localization()
+            {
+                Title = _localizationManager.GetValue("countdown_timer"),
+            },
+        };
     }
 
     protected override void Hide()

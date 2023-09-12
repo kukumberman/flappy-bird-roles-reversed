@@ -488,7 +488,7 @@ GameObject:
   - component: {fileID: 341392431306652065}
   - component: {fileID: 84204583177119390}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Menu'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1122,7 +1122,7 @@ GameObject:
   - component: {fileID: 8982684924751064690}
   - component: {fileID: 919065261482025366}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: '[Text (TMP)] Continue'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1338,6 +1338,10 @@ MonoBehaviour:
   _btnMenu: {fileID: 4749472324842266448}
   _soundButtonsView: {fileID: 7997582403164505538}
   _sliderSensitivity: {fileID: 3292716090439743899}
+  _txtTitle: {fileID: 7328696902909958853}
+  _txtContinue: {fileID: 919065261482025366}
+  _txtMenu: {fileID: 84204583177119390}
+  _txtSensitivity: {fileID: 5770799126905524191}
 --- !u!1 &7883770825971724642
 GameObject:
   m_ObjectHideFlags: 0

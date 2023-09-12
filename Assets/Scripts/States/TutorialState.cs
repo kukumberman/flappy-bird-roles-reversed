@@ -313,7 +313,7 @@ namespace Project.States
         {
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_GREETING);
+            _tutorialHud.SetPopupText(HINT_GREETING);
 
             yield return WaitUntil_UserPressContinue();
 
@@ -325,7 +325,7 @@ namespace Project.States
         {
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_BIRD);
+            _tutorialHud.SetPopupText(HINT_BIRD);
             _tutorialHud.Hud.SetMaskActive(true);
             _tutorialHud.Hud.SetMaskSize(300);
             _tutorialHud.Hud.SetMaskPosition(
@@ -344,7 +344,7 @@ namespace Project.States
 
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_INDICATOR_BOTTOM);
+            _tutorialHud.SetPopupText(HINT_INDICATOR_BOTTOM);
             _tutorialHud.Hud.SetMaskActive(true);
             _tutorialHud.Hud.SetMaskSize(400);
             _tutorialHud.Hud.SetMaskPosition(
@@ -371,7 +371,7 @@ namespace Project.States
             _pauseManager.IsPaused = true;
 
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_PIPE);
+            _tutorialHud.SetPopupText(HINT_PIPE);
             yield return WaitUntil_UserPressContinue();
             _tutorialHud.Hud.SetPopupActive(false);
 
@@ -385,7 +385,7 @@ namespace Project.States
         {
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_TRY_MORE);
+            _tutorialHud.SetPopupText(HINT_TRY_MORE);
             yield return WaitUntil_UserPressContinue();
             _tutorialHud.Hud.SetPopupActive(false);
             _pauseManager.IsPaused = false;
@@ -397,7 +397,7 @@ namespace Project.States
 
             _pauseManager.IsPaused = true;
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_INDICATOR_TOP);
+            _tutorialHud.SetPopupText(HINT_INDICATOR_TOP);
             _tutorialHud.Hud.SetMaskActive(true);
             _tutorialHud.Hud.SetMaskSize(400);
             _tutorialHud.Hud.SetMaskPosition(
@@ -434,7 +434,7 @@ namespace Project.States
             _pauseManager.IsPaused = true;
 
             _tutorialHud.Hud.SetPopupActive(true);
-            _tutorialHud.Hud.SetPopupText(HINT_COMPLETED);
+            _tutorialHud.SetPopupText(HINT_COMPLETED);
 
             yield return WaitUntil_UserPressContinue();
             _tutorialHud.Hud.SetPopupActive(false);

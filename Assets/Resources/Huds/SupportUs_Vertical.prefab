@@ -1320,6 +1320,11 @@ MonoBehaviour:
   _btnPurchase: {fileID: 1373584073072591081}
   _txtPrice: {fileID: 4100945882558241043}
   _popupAnimated: {fileID: 8559561468515649882}
+  _txtTitle: {fileID: 43849983293666488}
+  _txtDescriptions:
+  - {fileID: 3670514019252639115}
+  - {fileID: 879620214023187173}
+  - {fileID: 2144291034819978439}
 --- !u!114 &8559561468515649882
 MonoBehaviour:
   m_ObjectHideFlags: 0
