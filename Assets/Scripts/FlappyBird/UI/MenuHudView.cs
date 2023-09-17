@@ -42,6 +42,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnSfxButtonClicked;
     public event Action OnMusicButtonClicked;
     public event Action OnSupportButtonClicked;
+    public event Action OnCreditsButtonClicked;
     public event Action<bool> OnToggleValueChanged;
 
     [SerializeField]
@@ -66,10 +67,16 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private Button _btnSupport;
 
     [SerializeField]
+    private Button _btnCredits;
+
+    [SerializeField]
     private Toggle _tutorialToggle;
 
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
+
+    [SerializeField]
+    private GameObject[] _allVisible;
 
     [Header("Localization")]
     [SerializeField]
@@ -92,6 +99,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
         _btnSkinShop.onClick.AddListener(ButtonSkinShopClickHandler);
         _btnSettings.onClick.AddListener(ButtonSettingsClickHandler);
+        _btnCredits.onClick.AddListener(ButtonCreditsClickHandler);
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
@@ -107,6 +115,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
         _btnSkinShop.onClick.RemoveListener(ButtonSkinShopClickHandler);
         _btnSettings.onClick.RemoveListener(ButtonSettingsClickHandler);
+        _btnCredits.onClick.RemoveListener(ButtonCreditsClickHandler);
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
@@ -133,6 +142,14 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _imgLogo.sprite = model.LogoSprite;
 
         UpdateLocalizedText();
+    }
+
+    public void SetVisible(bool active)
+    {
+        foreach (var item in _allVisible)
+        {
+            item.SetActive(active);
+        }
     }
 
     private void ButtonPlayClickHandler()
@@ -163,6 +180,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private void ButtonSupportClickHandler()
     {
         OnSupportButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonCreditsClickHandler()
+    {
+        OnCreditsButtonClicked.SafeInvoke();
     }
 
     private void ToggleTutorialValueChanged(bool isOn)
@@ -223,6 +245,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnMusicButtonClicked += View_OnMusicButtonClicked;
         _view.OnToggleValueChanged += View_OnToggleValueChanged;
         _view.OnSupportButtonClicked += View_OnSupportButtonClicked;
+        _view.OnCreditsButtonClicked += View_OnCreditsButtonClicked;
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
@@ -260,6 +283,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnMusicButtonClicked -= View_OnMusicButtonClicked;
         _view.OnToggleValueChanged -= View_OnToggleValueChanged;
         _view.OnSupportButtonClicked -= View_OnSupportButtonClicked;
+        _view.OnCreditsButtonClicked -= View_OnCreditsButtonClicked;
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
@@ -398,5 +422,16 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     private void View_OnSupportButtonClicked()
     {
         _hudManager.ShowAdditional<SupportUsHudMediator>();
+    }
+
+    private void View_OnCreditsButtonClicked()
+    {
+        _view.SetVisible(false);
+        var hud = _hudManager.ShowAdditional<CreditsHudMediator>();
+        hud.OnClose += () =>
+        {
+            _view.SetVisible(true);
+            _hudManager.HideAdditional<CreditsHudMediator>();
+        };
     }
 }
