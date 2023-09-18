@@ -43,6 +43,9 @@ namespace Project.States
         private PauseManager _pauseManager;
 
         [Inject]
+        private AudioManager _audioManager;
+
+        [Inject]
         private InputManager _inputManager;
 
         [Inject]
@@ -117,10 +120,14 @@ namespace Project.States
             {
                 _advertisementManager.LoadRewardedAd();
             }
+
+            _audioManager.SetPauseEffect(false);
         }
 
         public override void Dispose()
         {
+            _audioManager.SetPauseEffect(false);
+
             _gameplayHud.OnPauseClicked -= GameplayHud_OnPauseClicked;
             _gameplayHud = null;
 
@@ -333,6 +340,7 @@ namespace Project.States
 
         private void ShowPauseHud()
         {
+            _audioManager.SetPauseEffect(true);
             _pauseManager.IsPaused = true;
             _pauseHud = _hudManager.ShowAdditional<PauseHudMediator>();
             _pauseHud.OnContinueClicked += PauseHud_OnContinueClicked;
@@ -357,6 +365,8 @@ namespace Project.States
 
             _countdownHud = _hudManager.ShowAdditional<CountdownHudMediator>();
             _countdownHud.OnEnd += Pause_CountdownHud_OnEnd;
+
+            _audioManager.SetPauseEffect(false);
         }
 
         private void Pause_CountdownHud_OnEnd()

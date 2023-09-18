@@ -16,6 +16,12 @@ public sealed class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioSource _sfxSource;
 
+    [SerializeField]
+    private AudioSource _musicSource;
+
+    [SerializeField]
+    private float _pitchValueWhenPaused;
+
     public void SetSfxVolume(bool active, float value01)
     {
         var value = active ? ConvertToAudioMixer(value01) : kAudioMixerMutedValue;
@@ -31,6 +37,11 @@ public sealed class AudioManager : MonoBehaviour
     public void PlayOneShot(AudioClip clip)
     {
         _sfxSource.PlayOneShot(clip);
+    }
+
+    public void SetPauseEffect(bool active)
+    {
+        _musicSource.pitch = active ? _pitchValueWhenPaused : 1;
     }
 
     private static float ConvertToAudioMixer(float value01)

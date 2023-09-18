@@ -24201,6 +24201,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _audioMixer: {fileID: 24100000, guid: ad527e87244be6244b8185524a594b6d, type: 2}
   _sfxSource: {fileID: 388340545}
+  _musicSource: {fileID: 706043288}
+  _pitchValueWhenPaused: 0.5
 --- !u!114 &1914212486
 MonoBehaviour:
   m_ObjectHideFlags: 0
