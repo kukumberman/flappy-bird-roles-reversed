@@ -278,7 +278,7 @@ MonoBehaviour:
   _countdownInSeconds: 3
   _txtCountdown: {fileID: 5228478789075435116}
   _countdownAnimated: {fileID: 8933256319421225505}
-  _txtTitle: {fileID: 5228478789075435116}
+  _txtTitle: {fileID: 4364003915359718452}
 --- !u!114 &8933256319421225505
 MonoBehaviour:
   m_ObjectHideFlags: 0
