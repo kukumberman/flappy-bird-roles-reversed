@@ -31,6 +31,7 @@ public sealed class MenuHudModel : Observable
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
     public int Coins;
+    public bool IsDailyBonusAvailable;
     public Localization I18N;
 }
 
@@ -43,6 +44,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnMusicButtonClicked;
     public event Action OnSupportButtonClicked;
     public event Action OnCreditsButtonClicked;
+    public event Action OnDailyBonusButtonClicked;
     public event Action<bool> OnToggleValueChanged;
 
     [SerializeField]
@@ -68,6 +70,12 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private Button _btnCredits;
+
+    [SerializeField]
+    private Button _btnDailyBonus;
+
+    [SerializeField]
+    private GameObject _contentDailyBonusNotification;
 
     [SerializeField]
     private Toggle _tutorialToggle;
@@ -100,6 +108,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnSkinShop.onClick.AddListener(ButtonSkinShopClickHandler);
         _btnSettings.onClick.AddListener(ButtonSettingsClickHandler);
         _btnCredits.onClick.AddListener(ButtonCreditsClickHandler);
+        _btnDailyBonus.onClick.AddListener(ButtonDailyBonusClickHandler);
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
@@ -116,6 +125,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnSkinShop.onClick.RemoveListener(ButtonSkinShopClickHandler);
         _btnSettings.onClick.RemoveListener(ButtonSettingsClickHandler);
         _btnCredits.onClick.RemoveListener(ButtonCreditsClickHandler);
+        _btnDailyBonus.onClick.RemoveListener(ButtonDailyBonusClickHandler);
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
@@ -140,6 +150,8 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
 
         _imgLogo.sprite = model.LogoSprite;
+
+        _contentDailyBonusNotification.SetActive(model.IsDailyBonusAvailable);
 
         UpdateLocalizedText();
     }
@@ -185,6 +197,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private void ButtonCreditsClickHandler()
     {
         OnCreditsButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonDailyBonusClickHandler()
+    {
+        OnDailyBonusButtonClicked.SafeInvoke();
     }
 
     private void ToggleTutorialValueChanged(bool isOn)
@@ -234,6 +251,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private CurrencyManager _currencyManager;
 
+    [Inject]
+    private DailyBonusManager _dailyBonusManager;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -246,6 +266,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnToggleValueChanged += View_OnToggleValueChanged;
         _view.OnSupportButtonClicked += View_OnSupportButtonClicked;
         _view.OnCreditsButtonClicked += View_OnCreditsButtonClicked;
+        _view.OnDailyBonusButtonClicked += View_OnDailyBonusButtonClicked;
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
@@ -255,6 +276,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _settingsManager.OnMusicStateChanged += SettingsManager_OnMusicStateChanged;
 
         _localizationManager.OnLanguageChanged += LocalizationManager_OnLanguageChanged;
+
+        _dailyBonusManager.OnRewardClaimed += DailyBonusManager_OnRewardClaimed;
+        _dailyBonusManager.OnIntervalTick += DailyBonusManager_OnIntervalTick;
 
         _viewModel = new MenuHudModel
         {
@@ -266,6 +290,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
             Coins = _currencyManager.TotalCoins,
+            IsDailyBonusAvailable = !_dailyBonusManager.IsTodayRewardClaimed(),
             I18N = new MenuHudModel.Localization(),
         };
 
@@ -284,6 +309,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnToggleValueChanged -= View_OnToggleValueChanged;
         _view.OnSupportButtonClicked -= View_OnSupportButtonClicked;
         _view.OnCreditsButtonClicked -= View_OnCreditsButtonClicked;
+        _view.OnDailyBonusButtonClicked -= View_OnDailyBonusButtonClicked;
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
@@ -293,6 +319,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _settingsManager.OnMusicStateChanged -= SettingsManager_OnMusicStateChanged;
 
         _localizationManager.OnLanguageChanged -= LocalizationManager_OnLanguageChanged;
+
+        _dailyBonusManager.OnRewardClaimed -= DailyBonusManager_OnRewardClaimed;
+        _dailyBonusManager.OnIntervalTick -= DailyBonusManager_OnIntervalTick;
     }
 
     private void PopulateLocalizedText()
@@ -327,6 +356,22 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         PopulateLocalizedText();
 
         _viewModel.SetChanged();
+    }
+
+    private void DailyBonusManager_OnRewardClaimed()
+    {
+        _viewModel.IsDailyBonusAvailable = false;
+        _viewModel.SetChanged();
+    }
+
+    private void DailyBonusManager_OnIntervalTick()
+    {
+        var available = !_dailyBonusManager.IsTodayRewardClaimed();
+        if (available != _viewModel.IsDailyBonusAvailable)
+        {
+            _viewModel.IsDailyBonusAvailable = available;
+            _viewModel.SetChanged();
+        }
     }
 
     private bool IsTutorialToggleVisible()
@@ -432,6 +477,15 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         {
             _view.SetVisible(true);
             _hudManager.HideAdditional<CreditsHudMediator>();
+        };
+    }
+
+    private void View_OnDailyBonusButtonClicked()
+    {
+        var hud = _hudManager.ShowAdditional<DailyBonusHudMediator>();
+        hud.OnClose += () =>
+        {
+            _hudManager.HideAdditional<DailyBonusHudMediator>();
         };
     }
 }

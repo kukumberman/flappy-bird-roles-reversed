@@ -14,6 +14,7 @@ public sealed class FlappyBirdSettings
     public List<SerializedSkin> Skins;
     public List<string> UnlockedSkinsByDefault;
     public CreditsProperties Credits;
+    public int DailyBonusIntervalSeconds;
 
     public float DogSpawnChance01;
 }

@@ -19,6 +19,9 @@ namespace Project.States
         [Inject]
         private ParallaxManager _parallaxManager;
 
+        [Inject]
+        private DailyBonusManager _dailyBonusManager;
+
         public override void Initialize()
         {
             _hudManager.ShowAdditional<MenuHudMediator>();
@@ -38,6 +41,8 @@ namespace Project.States
             _birdController.HandleAutoJump();
 
             _parallaxManager.DoUpdate();
+
+            _dailyBonusManager.ProcessTick();
         }
     }
 }

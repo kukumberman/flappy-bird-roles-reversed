@@ -21,6 +21,8 @@ namespace Project
         public float Sensitivity01;
         public List<string> UnlockedSkins = new();
         public string PreferredLanguage;
+        public long DailyBonusLastClaimedTimestamp;
+        public int DailyBonusRewardIndex;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {

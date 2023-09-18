@@ -80,6 +80,7 @@ namespace Project.States
             var adblockManager = new AdblockManager();
             _spriteStorage.Initialize();
 
+            _context.Install(_game.ConfigAsScriptableObject);
             _context.Install(config);
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
@@ -91,6 +92,7 @@ namespace Project.States
             _context.Install(new CurrencyManager());
             _context.Install(new SkinManager());
             _context.Install(new LocalizationManager());
+            _context.Install(new DailyBonusManager());
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
