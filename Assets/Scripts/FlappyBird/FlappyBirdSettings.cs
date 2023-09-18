@@ -13,6 +13,7 @@ public sealed class FlappyBirdSettings
     public PreferencesProperties Preferences;
     public List<SerializedSkin> Skins;
     public List<string> UnlockedSkinsByDefault;
+    public CreditsProperties Credits;
 
     public float DogSpawnChance01;
 }
@@ -79,4 +80,17 @@ public enum SkinSlotType
     Body,
     Head,
     Eyes,
+}
+
+[Serializable]
+public sealed class CreditsProperties
+{
+    public List<CreditsEntry> Entries;
+}
+
+[Serializable]
+public sealed class CreditsEntry
+{
+    public string Title;
+    public string[] Names;
 }

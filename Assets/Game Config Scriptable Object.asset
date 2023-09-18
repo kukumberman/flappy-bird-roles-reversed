@@ -70,4 +70,31 @@ MonoBehaviour:
     - body_0
     - head_0
     - eyes_0
+    Credits:
+      Entries:
+      - Title: Game Designer
+        Names:
+        - Andrii
+      - Title: Gameplay Programmer
+        Names:
+        - Dima Pepino
+      - Title: UI Programmer
+        Names:
+        - Dima Pepino
+      - Title: Character Artist
+        Names:
+        - Andrii
+      - Title: Environment Artist
+        Names:
+        - Andrii
+      - Title: VFX Artist
+        Names:
+        - Andrii
+      - Title: Testers
+        Names:
+        - TitleChanQWERTY
+        - Parado10
+      - Title: Help with translation
+        Names:
+        - Arficord
     DogSpawnChance01: 0.15
