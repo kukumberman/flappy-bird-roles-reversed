@@ -14,9 +14,11 @@ public sealed class DailyBonusHudModel : Observable
     public sealed class Localization
     {
         public string Title;
+        public string Description;
+        public string Note;
     }
 
-    public string CountdownTimer;
+    public string CountdownTimeText;
 
     public Localization I18N;
     public List<DailyBonusItemModel> ItemModels;
@@ -29,6 +31,12 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
 
     [SerializeField]
     private Text _txtTitle;
+
+    [SerializeField]
+    private Text _txtDescription;
+
+    [SerializeField]
+    private Text _txtNote;
 
     [SerializeField]
     private Text _txtCountdownTimer;
@@ -51,8 +59,6 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
 
     protected override void OnApplyModel(DailyBonusHudModel model)
     {
-        _txtTitle.text = model.I18N.Title;
-
         if (_items.Length != model.ItemModels.Count)
         {
             Debug.LogWarning("DailyBonusHudView collection size mismatch");
@@ -75,7 +81,16 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
 
     protected override void OnModelChanged(DailyBonusHudModel model)
     {
-        _txtCountdownTimer.text = model.CountdownTimer;
+        UpdateLocalizedText();
+
+        _txtCountdownTimer.text = model.CountdownTimeText;
+    }
+
+    private void UpdateLocalizedText()
+    {
+        _txtTitle.text = Model.I18N.Title;
+        _txtDescription.text = Model.I18N.Description;
+        _txtNote.text = Model.I18N.Note;
     }
 
     private void ButtonCloseClickHandler()
@@ -110,6 +125,7 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
     protected override void Show()
     {
         _dailyBonusManager.OnIntervalTick += DailyBonusManager_OnIntervalTick;
+        _dailyBonusManager.OnRewardClaimed += DailyBonusManager_OnRewardClaimed;
         _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
 
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
@@ -119,9 +135,11 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
         {
             I18N = new DailyBonusHudModel.Localization
             {
-                Title = _localizationManager.GetValue("todo_Daily Bonus"),
+                Title = _localizationManager.GetValue("daily_bonus_title"),
+                Description = GetDescriptionText(),
+                Note = _localizationManager.GetValue("daily_bonus_note"),
             },
-            CountdownTimer = PrettyTime(),
+            CountdownTimeText = PrettyTime(),
             ItemModels = new List<DailyBonusItemModel>(),
         };
 
@@ -133,6 +151,7 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
     protected override void Hide()
     {
         _dailyBonusManager.OnIntervalTick -= DailyBonusManager_OnIntervalTick;
+        _dailyBonusManager.OnRewardClaimed -= DailyBonusManager_OnRewardClaimed;
         _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
 
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
@@ -144,15 +163,20 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
         var seconds = _dailyBonusManager.GetSecondsToNextReward();
         var ts = TimeSpan.FromSeconds(seconds);
         var prettyTime = ts.ToString("c");
+        return prettyTime;
+    }
 
-        return _dailyBonusManager.IsTodayRewardClaimed()
-            ? $"new in {prettyTime}"
-            : $"available {prettyTime}";
+    private string GetDescriptionText()
+    {
+        var key = _dailyBonusManager.IsTodayRewardClaimed()
+            ? "daily_bonus_wait"
+            : "daily_bonus_available";
+        return _localizationManager.GetValue(key);
     }
 
     private void PopulateRewardModels()
     {
-        var topTextTemplate = "todo_Day {0}";
+        var topTextTemplate = _localizationManager.GetValue("daily_bonus_day_template");
 
         for (int i = 0; i < _config.DailyBonusRewards.Length; i++)
         {
@@ -192,8 +216,8 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
 
     private void UpdateItemModelPopupText(DailyBonusItemModel model)
     {
-        var keyToday = "todo_today";
-        var keyTomorrow = "todo_tomorrow";
+        var keyToday = "daily_bonus_today";
+        var keyTomorrow = "daily_bonus_tomorrow";
         var key = _dailyBonusManager.IsTodayRewardClaimed() ? keyTomorrow : keyToday;
         model.I18N.Popup = _localizationManager.GetValue(key);
     }
@@ -226,11 +250,19 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
     private void DailyBonusManager_OnIntervalTick()
     {
         UpdateAllItemModels();
+        _viewModel.I18N.Description = GetDescriptionText();
+        _viewModel.SetChanged();
+    }
+
+    private void DailyBonusManager_OnRewardClaimed()
+    {
+        _viewModel.I18N.Description = GetDescriptionText();
+        _viewModel.SetChanged();
     }
 
     private void Timer_ONE_SECOND_TICK()
     {
-        _viewModel.CountdownTimer = PrettyTime();
+        _viewModel.CountdownTimeText = PrettyTime();
         _viewModel.SetChanged();
     }
 }

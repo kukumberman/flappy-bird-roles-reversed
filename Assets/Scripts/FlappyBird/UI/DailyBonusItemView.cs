@@ -37,6 +37,9 @@ public sealed class DailyBonusItemView : BehaviourWithModel<DailyBonusItemModel>
     private GameObject _contentPopup;
 
     [SerializeField]
+    private GameObject _contentAvailable;
+
+    [SerializeField]
     private GameObject _contentCollected;
 
     [SerializeField]
@@ -63,6 +66,7 @@ public sealed class DailyBonusItemView : BehaviourWithModel<DailyBonusItemModel>
         _txtBottom.text = model.I18N.Bottom;
         _contentCollected.SetActive(model.IsCollected);
         _contentPopup.SetActive(model.IsPopupActive);
+        _contentAvailable.SetActive(model.IsPopupActive);
     }
 
     private void ButtonClickHandler()
