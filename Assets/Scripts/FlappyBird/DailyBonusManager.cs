@@ -19,7 +19,14 @@ public sealed class DailyBonusManager
     private long _nowTimestamp;
     private long _lastFlooredTimestamp;
 
+    private readonly int _secondsInterval;
+
     public int NextRewardIndex => _gameModel.DailyBonusRewardIndex;
+
+    public DailyBonusManager(int secondsInterval)
+    {
+        _secondsInterval = secondsInterval;
+    }
 
     public static long FloorTimestampSeconds(long timestamp, long seconds)
     {
@@ -31,17 +38,22 @@ public sealed class DailyBonusManager
         return DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     }
 
+    public static long LocalTimestampSecondsNow()
+    {
+        var ts = DateTimeOffset.UtcNow.Offset - DateTimeOffset.Now.Offset;
+        return DateTimeOffset.UtcNow.ToUnixTimeSeconds() - (long)ts.TotalSeconds;
+    }
+
     public long GetSecondsToNextReward()
     {
-        var next = _lastFlooredTimestamp + _config.GameSettings.DailyBonusIntervalSeconds;
+        var next = _lastFlooredTimestamp + _secondsInterval;
         return next - _nowTimestamp;
     }
 
     public bool IsTodayRewardClaimed()
     {
-        var interval = _config.GameSettings.DailyBonusIntervalSeconds;
-        return FloorTimestampSeconds(_nowTimestamp, interval)
-            == FloorTimestampSeconds(_gameModel.DailyBonusLastClaimedTimestamp, interval);
+        return FloorTimestampSeconds(_nowTimestamp, _secondsInterval)
+            == FloorTimestampSeconds(_gameModel.DailyBonusLastClaimedTimestamp, _secondsInterval);
     }
 
     public bool TryClaimReward(int index)
@@ -64,7 +76,7 @@ public sealed class DailyBonusManager
         var reward = _config.DailyBonusRewards[index];
         reward.Claim(_context);
 
-        _gameModel.DailyBonusLastClaimedTimestamp = TimestampSecondsNow();
+        _gameModel.DailyBonusLastClaimedTimestamp = LocalTimestampSecondsNow();
         _gameModel.DailyBonusRewardIndex =
             (_gameModel.DailyBonusRewardIndex + 1) % _config.DailyBonusRewards.Length;
         _gameModel.Save();
@@ -76,12 +88,9 @@ public sealed class DailyBonusManager
 
     public void ProcessTick()
     {
-        _nowTimestamp = TimestampSecondsNow();
+        _nowTimestamp = LocalTimestampSecondsNow();
 
-        var flooredTimestamp = FloorTimestampSeconds(
-            _nowTimestamp,
-            _config.GameSettings.DailyBonusIntervalSeconds
-        );
+        var flooredTimestamp = FloorTimestampSeconds(_nowTimestamp, _secondsInterval);
 
         if (_lastFlooredTimestamp != flooredTimestamp)
         {

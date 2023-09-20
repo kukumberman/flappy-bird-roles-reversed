@@ -97,7 +97,9 @@ MonoBehaviour:
       - Title: Help with translation
         Names:
         - Arficord
-    DailyBonusIntervalSeconds: 10
+    DailyBonus:
+      IntervalSecondsEditor: 10
+      IntervalSecondsProduction: 86400
     DogSpawnChance01: 0.15
   DailyBonusRewards:
   - {fileID: 11400000, guid: 64e8560f5c06c9f4180fe3c517d143ae, type: 2}

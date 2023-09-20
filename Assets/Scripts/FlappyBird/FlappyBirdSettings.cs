@@ -14,7 +14,7 @@ public sealed class FlappyBirdSettings
     public List<SerializedSkin> Skins;
     public List<string> UnlockedSkinsByDefault;
     public CreditsProperties Credits;
-    public int DailyBonusIntervalSeconds;
+    public DailyBonusProperties DailyBonus;
 
     public float DogSpawnChance01;
 }
@@ -81,6 +81,13 @@ public enum SkinSlotType
     Body,
     Head,
     Eyes,
+}
+
+[Serializable]
+public sealed class DailyBonusProperties
+{
+    public int IntervalSecondsEditor;
+    public int IntervalSecondsProduction;
 }
 
 [Serializable]

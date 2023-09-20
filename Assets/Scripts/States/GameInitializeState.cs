@@ -92,7 +92,7 @@ namespace Project.States
             _context.Install(new CurrencyManager());
             _context.Install(new SkinManager());
             _context.Install(new LocalizationManager());
-            _context.Install(new DailyBonusManager());
+            _context.Install(new DailyBonusManager(GetDailyBonusInterval()));
 
             _hudManager.Orientation = ConfigureHudOrientation();
 
@@ -236,6 +236,14 @@ namespace Project.States
             _gameView.Camera.fieldOfView = platformSettings.CameraFov;
 
             _airplaneManager.gameObject.SetActive(isVertical);
+        }
+
+        private int GetDailyBonusInterval()
+        {
+            var props = _config.GameSettings.DailyBonus;
+            return Application.isEditor
+                ? props.IntervalSecondsEditor
+                : props.IntervalSecondsProduction;
         }
     }
 }
