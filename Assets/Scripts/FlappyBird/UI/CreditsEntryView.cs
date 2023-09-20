@@ -18,12 +18,26 @@ public sealed class CreditsEntryView : BehaviourWithModel<CreditsEntryModel>
     [SerializeField]
     private Text _txtNamePrefab;
 
+    [SerializeField]
+    private CanvasGroup _canvasGroup;
+
+    private string _originalName;
+
+    public RectTransform rectTransform => transform as RectTransform;
+
+    private void Awake()
+    {
+        _originalName = gameObject.name;
+    }
+
     protected override void OnApplyModel(CreditsEntryModel model)
     {
         if (model == null)
         {
             return;
         }
+
+        gameObject.name = _originalName + model.Entry.Title;
 
         _txtTitle.text = model.Entry.Title;
 
@@ -36,4 +50,9 @@ public sealed class CreditsEntryView : BehaviourWithModel<CreditsEntryModel>
     }
 
     protected override void OnModelChanged(CreditsEntryModel model) { }
+
+    public void SetAlpha(float alpha)
+    {
+        _canvasGroup.alpha = alpha;
+    }
 }

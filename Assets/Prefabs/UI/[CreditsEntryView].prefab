@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: Gameplay Programmer
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4c0cf4ca127c3314080d7629344df885, type: 2}
-  m_sharedMaterial: {fileID: 2603630881378030338, guid: 4c0cf4ca127c3314080d7629344df885, type: 2}
+  m_sharedMaterial: {fileID: -8369592601924596946, guid: 4c0cf4ca127c3314080d7629344df885, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -279,6 +279,7 @@ GameObject:
   - component: {fileID: 1842441152962537928}
   - component: {fileID: 3719990269132804084}
   - component: {fileID: 7691468052476514964}
+  - component: {fileID: 3084337138250099505}
   m_Layer: 5
   m_Name: '[CreditsEntryView]'
   m_TagString: Untagged
@@ -305,8 +306,8 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_SizeDelta: {x: 493, y: 57}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &3719990269132804084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,3 +349,16 @@ MonoBehaviour:
   _txtTitle: {fileID: 2734925344936832586}
   _contentParent: {fileID: 1842441152962537928}
   _txtNamePrefab: {fileID: 224628532994846423}
+  _canvasGroup: {fileID: 3084337138250099505}
+--- !u!225 &3084337138250099505
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5594156370344187905}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
