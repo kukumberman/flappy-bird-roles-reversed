@@ -19,13 +19,13 @@ public sealed class GameFailureHudModel : Observable
         public string Best;
         public string Total;
 
-        // todo: watch adv to continue
-        public string ContinuePremium;
+        public string AdvPopup;
+        public string Continue;
         public string Retry;
         public string Menu;
     }
 
-    public bool ShowContinueButton;
+    public bool ExtraLifeAvailable;
     public bool HasAdblocker;
     public int Score;
     public int PreviousMaxScore;
@@ -84,7 +84,10 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     private Text _textTotal;
 
     [SerializeField]
-    private Text _textContinuePremium;
+    private Text _textAdvPopup;
+
+    [SerializeField]
+    private Text[] _textContinue;
 
     [SerializeField]
     private Text _textRetry;
@@ -132,7 +135,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
                 _mobileView.ShowAsAdvertisement();
             }
 
-            _mobileView.Show(model.ShowContinueButton);
+            _mobileView.Show(model.ExtraLifeAvailable, !model.HasAdblocker);
         }
 
         UpdateLocalizedText();
@@ -177,7 +180,12 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
         _textScore.text = Model.I18N.Score;
         _textBest.text = Model.I18N.Best;
         _textTotal.text = Model.I18N.Total;
-        _textContinuePremium.text = Model.I18N.ContinuePremium;
+
+        _textAdvPopup.text = Model.I18N.AdvPopup;
+        foreach (var item in _textContinue)
+        {
+            item.text = Model.I18N.Continue;
+        }
         _textRetry.text = Model.I18N.Retry;
         _textMenu.text = Model.I18N.Menu;
     }
@@ -230,7 +238,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
             Total = _total,
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
-            ShowContinueButton =
+            ExtraLifeAvailable =
                 _allowContinue
                 && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
@@ -256,7 +264,9 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
         _viewModel.I18N.Score = _localizationManager.GetValue("failure_score");
         _viewModel.I18N.Best = _localizationManager.GetValue("failure_best");
         _viewModel.I18N.Total = _localizationManager.GetValue("failure_total");
-        _viewModel.I18N.ContinuePremium = _localizationManager.GetValue("failure_continue_premium");
+
+        _viewModel.I18N.AdvPopup = _localizationManager.GetValue("failure_adv_popup");
+        _viewModel.I18N.Continue = _localizationManager.GetValue("failure_continue");
         _viewModel.I18N.Retry = _localizationManager.GetValue("failure_retry");
         _viewModel.I18N.Menu = _localizationManager.GetValue("failure_menu");
     }

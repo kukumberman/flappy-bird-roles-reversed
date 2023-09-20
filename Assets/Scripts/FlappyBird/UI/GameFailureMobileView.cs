@@ -10,10 +10,13 @@ public sealed class GameFailureMobileView : MonoBehaviour
     private RectTransform _panelContent;
 
     [SerializeField]
-    private int _heightWithAdv;
+    private int _heightWithExtraLifeAdvPopup;
 
     [SerializeField]
-    private int _heightWithoutAdv;
+    private int _heightWithExtraLife;
+
+    [SerializeField]
+    private int _heightWithoutExtraLife;
 
     [SerializeField]
     private Button _btnAdv;
@@ -42,10 +45,12 @@ public sealed class GameFailureMobileView : MonoBehaviour
 #if UNITY_EDITOR
     [EasyButtons.Button]
 #endif
-    public void Show(bool active)
+    public void Show(bool active, bool popup = false)
     {
         var sizeDelta = _panelContent.sizeDelta;
-        sizeDelta.y = active ? _heightWithAdv : _heightWithoutAdv;
+        sizeDelta.y = active
+            ? (popup ? _heightWithExtraLifeAdvPopup : _heightWithExtraLife)
+            : _heightWithoutExtraLife;
         _panelContent.sizeDelta = sizeDelta;
 
         if (!active)
