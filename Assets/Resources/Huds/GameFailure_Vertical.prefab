@@ -520,9 +520,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3349256788863894623}
   - {fileID: 3538450816026390934}
   - {fileID: 3538450817467601074}
+  - {fileID: 3349256788863894623}
   m_Father: {fileID: 3538450817109477486}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1532,7 +1532,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -30}
-  m_SizeDelta: {x: 800, y: 1380}
+  m_SizeDelta: {x: 800, y: 1400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3538450816674846580
 CanvasRenderer:
@@ -2348,6 +2348,10 @@ MonoBehaviour:
   _txtScore: {fileID: 3538450816886563195}
   _txtMaxScore: {fileID: 3538450817467601069}
   _newScore: {fileID: 6428781394179165177}
+  _anchoredTextForScoreContainer: {fileID: 3538450817467601069}
+  _letterIndex: -1
+  _letterPivot: {x: 1, y: 0.5}
+  _offsetScoreContainer: {x: 0, y: 0}
 --- !u!114 &6969750309483380993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2361,7 +2365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _panelContent: {fileID: 3538450816674846586}
-  _heightWithExtraLifeAdvPopup: 1380
+  _heightWithExtraLifeAdvPopup: 1400
   _heightWithExtraLife: 1300
   _heightWithoutExtraLife: 1100
   _btnAdv: {fileID: 2967785926931700030}
@@ -2533,8 +2537,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2801,7 +2805,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6428781394179165177}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2811,8 +2815,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -280, y: 0}
-  m_SizeDelta: {x: 150, y: 100}
+  m_AnchoredPosition: {x: 363, y: -1}
+  m_SizeDelta: {x: 150, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &930816364991168938
 CanvasRenderer:
@@ -3518,7 +3522,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 40}
+  m_AnchoredPosition: {x: 0, y: 60}
   m_SizeDelta: {x: 450, y: 150}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &4744206606078658731

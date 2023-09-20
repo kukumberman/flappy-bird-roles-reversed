@@ -100,7 +100,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
         _btnRetry.onClick.AddListener(ButtonRetryClickHandler);
         _btnMenu.onClick.AddListener(ButtonMenuClickHandler);
 
-        if (_viewAnimated != null)
+        if (_viewAnimated != null && _viewAnimated.enabled)
         {
             _viewAnimated.DoAnimation();
         }

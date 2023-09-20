@@ -20,8 +20,21 @@ public sealed class ScoreViewAnimated : MonoBehaviour
     [SerializeField]
     private Text _txtMaxScore;
 
+    [Header("New Score")]
     [SerializeField]
     private GameObject _newScore;
+
+    [SerializeField]
+    private TMPro.TextMeshProUGUI _anchoredTextForScoreContainer;
+
+    [SerializeField]
+    private int _letterIndex;
+
+    [SerializeField]
+    private Vector2 _letterPivot;
+
+    [SerializeField]
+    private Vector2 _offsetScoreContainer;
 
     private List<Tween> _tweens = new();
 
@@ -62,9 +75,8 @@ public sealed class ScoreViewAnimated : MonoBehaviour
         {
             var tween = DOTween
                 .To(() => previousMaxScore, UpdateMaxScoreText, maxScore, _duration)
-                .SetDelay(_preDelay);
-
-            ShowNewScoreContainer();
+                .SetDelay(_preDelay)
+                .OnComplete(ShowNewScoreContainer);
 
             _tweens.Add(tween);
         }
@@ -96,6 +108,8 @@ public sealed class ScoreViewAnimated : MonoBehaviour
 
     private void ShowNewScoreContainer()
     {
+        UpdateScoreContainerPosition();
+
         if (_newScoreCanvasGroup != null)
         {
             var tween = _newScoreCanvasGroup.DOFade(1, _fadeDuration).SetDelay(_preDelay);
@@ -105,5 +119,47 @@ public sealed class ScoreViewAnimated : MonoBehaviour
         {
             _newScore.SetActive(true);
         }
+    }
+
+#if UNITY_EDITOR
+    [EasyButtons.Button(nameof(UpdateScoreContainerPosition))]
+#endif
+    private void UpdateScoreContainerPosition()
+    {
+        _anchoredTextForScoreContainer.ForceMeshUpdate();
+        var textInfo = _anchoredTextForScoreContainer.textInfo;
+        var letterIndex = _letterIndex < 0 ? textInfo.characterCount + _letterIndex : _letterIndex;
+        var characterInfo = textInfo.characterInfo[letterIndex];
+
+        var letterPivot = new Vector2(Mathf.Clamp01(_letterPivot.x), Mathf.Clamp01(_letterPivot.y));
+
+        var letterPosition = Vector3.zero;
+        letterPosition.x = Mathf.Lerp(
+            characterInfo.topLeft.x,
+            characterInfo.topRight.x,
+            letterPivot.x
+        );
+        letterPosition.y = Mathf.Lerp(
+            characterInfo.bottomRight.y,
+            characterInfo.topRight.y,
+            letterPivot.y
+        );
+
+        var r = (_newScore.transform as RectTransform);
+        var sizeDelta = r.sizeDelta;
+
+        var basePosition = _anchoredTextForScoreContainer.rectTransform.position;
+        var pivotOffset = new Vector2(
+            Mathf.Lerp(-sizeDelta.x * 0.5f, sizeDelta.x * 0.5f, letterPivot.x),
+            0
+        );
+        var position =
+            basePosition
+            + (Vector3)letterPosition
+            + (Vector3)_offsetScoreContainer
+            + (Vector3)pivotOffset;
+        position.x = Mathf.FloorToInt(position.x);
+        position.y = Mathf.FloorToInt(position.y);
+        r.position = position;
     }
 }
