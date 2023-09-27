@@ -40,8 +40,6 @@ MonoBehaviour:
     UI:
       FailureHudDelayInSeconds: 0.4
       FailureHudDelayInSecondsWithDog: 2
-      OverrideSupporterPackPriceText: 1
-      SupporterPackPriceText: $0.99
     Preferences:
       MinSensitivity: 1
       MaxSensitivity: 3

@@ -55,8 +55,6 @@ public sealed class UserInterfaceProperties
 {
     public float FailureHudDelayInSeconds;
     public float FailureHudDelayInSecondsWithDog;
-    public bool OverrideSupporterPackPriceText;
-    public string SupporterPackPriceText;
 }
 
 [Serializable]

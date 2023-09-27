@@ -102,9 +102,6 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
     private IInAppPurchasingManager _inAppPurchasingManager;
 
     [Inject]
-    private ProjectGameConfig _gameConfig;
-
-    [Inject]
     private LocalizationManager _localizationManager;
 
     private SupportUsModel _viewModel;
@@ -120,7 +117,7 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
             PriceText = "300 bux",
             I18N = new SupportUsModel.Localization(),
         };
-        _viewModel.PriceText = GetPriceText();
+        _viewModel.PriceText = _localizationManager.GetValue("supporter_price_text");
 
         PopulateLocalizedText();
 
@@ -143,26 +140,6 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
             _localizationManager.GetValue("supporter_text_1"),
             _localizationManager.GetValue("supporter_text_2"),
         };
-    }
-
-    private string GetPriceText()
-    {
-        if (_gameConfig.GameSettings.UI.OverrideSupporterPackPriceText)
-        {
-            return _gameConfig.GameSettings.UI.SupporterPackPriceText;
-        }
-
-        if (
-            _inAppPurchasingManager.TryGetProductPrice(
-                AdblockManager.ADBLOCK_PRODUCT_ID,
-                out string price
-            )
-        )
-        {
-            return price;
-        }
-
-        return "unknown price";
     }
 
     private void View_OnCloseButtonClicked()
