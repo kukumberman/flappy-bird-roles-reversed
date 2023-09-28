@@ -2245,7 +2245,7 @@ MonoBehaviour:
   _txtMaxScore: {fileID: 3538450817467601069}
   _txtTotal: {fileID: 469447622657109815}
   _txtCoins: {fileID: 7079464293940565101}
-  _newScore: {fileID: 6428781394179165177}
+  _scoreNotification: {fileID: 6428781394179165177}
   _btnRetry: {fileID: 3538450817278432137}
   _btnMenu: {fileID: 3256722424889540489}
   _viewAnimated: {fileID: 8386399164365913126}
@@ -2347,10 +2347,10 @@ MonoBehaviour:
   _fadeDuration: 0.5
   _txtScore: {fileID: 3538450816886563195}
   _txtMaxScore: {fileID: 3538450817467601069}
-  _newScore: {fileID: 6428781394179165177}
-  _anchoredTextForScoreContainer: {fileID: 3538450817467601069}
-  _letterIndex: -1
-  _letterPivot: {x: 1, y: 0.5}
+  _scoreNotification: {fileID: 6428781394179165177}
+  _anchoredTextForScoreContainer: {fileID: 3538450816026390929}
+  _letterIndex: 0
+  _letterPivot: {x: 0, y: 0.5}
   _offsetScoreContainer: {x: 0, y: 0}
 --- !u!114 &6969750309483380993
 MonoBehaviour:
@@ -2792,7 +2792,7 @@ GameObject:
   - component: {fileID: 5140760266985252209}
   - component: {fileID: 2473936795386198660}
   m_Layer: 5
-  m_Name: '[Image] New'
+  m_Name: '[Image] Score notification'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

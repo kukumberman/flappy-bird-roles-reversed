@@ -53,7 +53,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     private Text _txtCoins;
 
     [SerializeField]
-    private GameObject _newScore;
+    private GameObject _scoreNotification;
 
     [SerializeField]
     private Button _btnRetry;
@@ -153,7 +153,7 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
             var maxScore = newMaxScore ? model.Score : model.PreviousMaxScore;
             _txtScore.text = $"{model.Score}";
             _txtMaxScore.text = $"{maxScore}";
-            _newScore.SetActive(newMaxScore);
+            _scoreNotification.SetActive(newMaxScore);
         }
 
         _txtCoins.text = $"{model.Coins}";

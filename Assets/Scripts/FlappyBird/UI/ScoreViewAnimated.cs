@@ -20,9 +20,9 @@ public sealed class ScoreViewAnimated : MonoBehaviour
     [SerializeField]
     private Text _txtMaxScore;
 
-    [Header("New Score")]
+    [Header("Score Notification")]
     [SerializeField]
-    private GameObject _newScore;
+    private GameObject _scoreNotification;
 
     [SerializeField]
     private TMPro.TextMeshProUGUI _anchoredTextForScoreContainer;
@@ -38,11 +38,11 @@ public sealed class ScoreViewAnimated : MonoBehaviour
 
     private List<Tween> _tweens = new();
 
-    private CanvasGroup _newScoreCanvasGroup;
+    private CanvasGroup _scoreNotificationCanvasGroup;
 
     private void OnEnable()
     {
-        _newScoreCanvasGroup = _newScore.GetComponent<CanvasGroup>();
+        _scoreNotificationCanvasGroup = _scoreNotification.GetComponent<CanvasGroup>();
     }
 
     private void OnDisable()
@@ -57,13 +57,13 @@ public sealed class ScoreViewAnimated : MonoBehaviour
         var newMaxScore = score > previousMaxScore;
         var maxScore = newMaxScore ? score : previousMaxScore;
 
-        if (_newScoreCanvasGroup != null)
+        if (_scoreNotificationCanvasGroup != null)
         {
-            _newScoreCanvasGroup.alpha = 0;
+            _scoreNotificationCanvasGroup.alpha = 0;
         }
         else
         {
-            _newScore.SetActive(false);
+            _scoreNotification.SetActive(false);
         }
 
         UpdateScoreText(0);
@@ -75,10 +75,12 @@ public sealed class ScoreViewAnimated : MonoBehaviour
         {
             var tween = DOTween
                 .To(() => previousMaxScore, UpdateMaxScoreText, maxScore, _duration)
-                .SetDelay(_preDelay)
-                .OnComplete(ShowNewScoreContainer);
+                .SetDelay(_preDelay);
 
             _tweens.Add(tween);
+
+            // Dima: dumb way but it works
+            Invoke(nameof(ShowScoreNotificationContainer), 0.1f);
         }
         else
         {
@@ -106,18 +108,18 @@ public sealed class ScoreViewAnimated : MonoBehaviour
         _txtMaxScore.text = $"{maxScore}";
     }
 
-    private void ShowNewScoreContainer()
+    private void ShowScoreNotificationContainer()
     {
         UpdateScoreContainerPosition();
 
-        if (_newScoreCanvasGroup != null)
+        if (_scoreNotificationCanvasGroup != null)
         {
-            var tween = _newScoreCanvasGroup.DOFade(1, _fadeDuration).SetDelay(_preDelay);
+            var tween = _scoreNotificationCanvasGroup.DOFade(1, _fadeDuration).SetDelay(_preDelay);
             _tweens.Add(tween);
         }
         else
         {
-            _newScore.SetActive(true);
+            _scoreNotification.SetActive(true);
         }
     }
 
@@ -145,10 +147,10 @@ public sealed class ScoreViewAnimated : MonoBehaviour
             letterPivot.y
         );
 
-        var r = (_newScore.transform as RectTransform);
+        var r = (_scoreNotification.transform as RectTransform);
         var sizeDelta = r.sizeDelta;
 
-        var basePosition = _anchoredTextForScoreContainer.rectTransform.position;
+        Vector3 basePosition = _anchoredTextForScoreContainer.rectTransform.anchoredPosition;
         var pivotOffset = new Vector2(
             Mathf.Lerp(-sizeDelta.x * 0.5f, sizeDelta.x * 0.5f, letterPivot.x),
             0
@@ -160,6 +162,9 @@ public sealed class ScoreViewAnimated : MonoBehaviour
             + (Vector3)pivotOffset;
         position.x = Mathf.FloorToInt(position.x);
         position.y = Mathf.FloorToInt(position.y);
-        r.position = position;
+
+        r.anchorMin = _anchoredTextForScoreContainer.rectTransform.anchorMin;
+        r.anchorMax = _anchoredTextForScoreContainer.rectTransform.anchorMax;
+        r.anchoredPosition = position;
     }
 }
