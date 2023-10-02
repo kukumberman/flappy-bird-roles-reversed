@@ -14,7 +14,7 @@
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.1.0"
       },
-      "hash": "49220f11664c46b69394e477f254a8219b0e5e6a"
+      "hash": "92a54d904c2b0f3ae3a600bcc4cbc78f0475534d"
     },
     "com.madsbangh.easybuttons": {
       "version": "https://github.com/madsbangh/EasyButtons.git#upm",
