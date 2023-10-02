@@ -6,8 +6,6 @@ namespace Project
 {
     public sealed class ProjectStartBehaviour : MonoBehaviour
     {
-        public TextAsset Config;
-
         public GameConfigScriptableObject ConfigAsScriptableObject;
 
         public TextAsset LocalizationJsonTextAsset;

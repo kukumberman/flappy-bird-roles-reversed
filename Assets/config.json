@@ -1,9 +1,0 @@
-{
-	"GameSettings": {
-		"BirdJumpHeight": 5,
-		"BirdRotationAmount": 10,
-		"BirdGravity": 1,
-		"PipeHorizontalGap": 10,
-		"PipeHorizontalSpeed": 2
-	}
-}

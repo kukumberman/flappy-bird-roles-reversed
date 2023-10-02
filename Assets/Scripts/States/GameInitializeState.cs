@@ -7,7 +7,6 @@ using Injection;
 using Project.Config;
 using Project.Enums;
 using UnityEngine;
-using Newtonsoft.Json;
 
 namespace Project.States
 {
@@ -50,23 +49,14 @@ namespace Project.States
 
         public override void Initialize()
         {
-            var config = new ProjectGameConfig();
-            if (_game.ConfigAsScriptableObject != null)
-            {
-                config.GameSettings = _game.ConfigAsScriptableObject.GameSettings;
-            }
-            else
-            {
-                config = JsonConvert.DeserializeObject<ProjectGameConfig>(_game.Config.text);
-            }
+            _config = new ProjectGameConfig();
+            _config.GameSettings = _game.ConfigAsScriptableObject.GameSettings;
 
-            _config = config;
-
-            if (config.GameSettings.Preferences.UseSecuredSave)
+            if (_config.GameSettings.Preferences.UseSecuredSave)
             {
                 GameModel.CurrentSaveEncoderDecoder = new Base64SaveEncoderDecoder();
             }
-            var gameModel = GameModel.Load<ProjectGameModel>(config);
+            var gameModel = GameModel.Load<ProjectGameModel>(_config);
 
             var inputManager = new InputManager(
                 _config.GameSettings.Preferences.MinSensitivity,
@@ -81,7 +71,7 @@ namespace Project.States
             _spriteStorage.Initialize();
 
             _context.Install(_game.ConfigAsScriptableObject);
-            _context.Install(config);
+            _context.Install(_config);
             _context.Install(gameModel);
             _context.Install(new ScoreManager());
             _context.Install(new PauseManager());
@@ -99,7 +89,7 @@ namespace Project.States
             SetupScene();
 
             _parallaxManager.Create(_gameView.Camera);
-            _parallaxManager.Layers[0].SetSpeed(config.GameSettings.Pipe.HorizontalSpeed * -1);
+            _parallaxManager.Layers[0].SetSpeed(_config.GameSettings.Pipe.HorizontalSpeed * -1);
 
             _dogManager.Hide();
 

@@ -23893,7 +23893,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e2c16b7af717d548a5fd17ef5eb8a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Config: {fileID: 4900000, guid: 8d3a4b9c50b5c6843a732977c2d4fd10, type: 3}
   ConfigAsScriptableObject: {fileID: 11400000, guid: c9ca709236095e34b999c56fb3394e00, type: 2}
   LocalizationJsonTextAsset: {fileID: 4900000, guid: 2147ca52b29f3de47b22b1f3ac55086f, type: 3}
   _overrideInitialState: 0
