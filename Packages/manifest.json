@@ -2,6 +2,7 @@
   "dependencies": {
     "com.frecre.easy-shortcut-lock-inspector": "https://github.com/SolidAlloy/EasyShortcutLockInspector.git",
     "com.kukumberman.unity-core-template": "https://github.com/kukumberman/Unity-Core-Template.git",
+    "com.kukumberman.unity-webgl-utils": "https://github.com/kukumberman/Unity-Webgl-Utils.git",
     "com.madsbangh.easybuttons": "https://github.com/madsbangh/EasyButtons.git#upm",
     "com.tayx.graphy": "https://github.com/Tayx94/graphy.git",
     "com.unity.2d.sprite": "1.0.0",
