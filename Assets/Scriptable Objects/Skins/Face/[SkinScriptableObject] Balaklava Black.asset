@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f57e23c7ed9d6104e9a6c2ab4e16a1f7, type: 3}
+  m_Name: '[SkinScriptableObject] Balaklava Black'
+  m_EditorClassIdentifier: 
+  Id: Balaklava Black
+  Sprite: {fileID: 21300000, guid: ff76b0ecae0c42647bb12307941f3e28, type: 3}
+  Prefab: {fileID: 919132149155446097, guid: 582e116322006ec45ad4dfcd0ba8f66a, type: 3}
+  Price: 100
