@@ -11,8 +11,6 @@ public sealed class FlappyBirdSettings
     public PipeProperties Pipe;
     public UserInterfaceProperties UI;
     public PreferencesProperties Preferences;
-    public List<SerializedSkin> Skins;
-    public List<string> UnlockedSkinsByDefault;
     public CreditsProperties Credits;
     public DailyBonusProperties DailyBonus;
 
@@ -66,17 +64,9 @@ public sealed class PreferencesProperties
     public bool UseSecuredSave;
 }
 
-[Serializable]
-public sealed class SerializedSkin
-{
-    public string Id;
-    public int Price;
-    public SkinSlotType Slot;
-}
-
 public enum SkinSlotType
 {
-    Body,
+    Face,
     Head,
     Eyes,
 }

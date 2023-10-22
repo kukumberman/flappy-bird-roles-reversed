@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Injection;
 using Project;
-using Project.Config;
 
 public sealed class SkinManager
 {
@@ -12,7 +11,12 @@ public sealed class SkinManager
     private ProjectGameModel _gameModel;
 
     [Inject]
-    private ProjectGameConfig _gameConfig;
+    private GameConfigScriptableObject _config;
+
+    private List<SkinScriptableObject> _allSkins = null;
+    private List<SkinScriptableObject> _eyesSkins = null;
+    private List<SkinScriptableObject> _faceSkins = null;
+    private List<SkinScriptableObject> _headSkins = null;
 
     public void UnlockDefaultIfNeeded()
     {
@@ -21,12 +25,18 @@ public sealed class SkinManager
             _gameModel.UnlockedSkins = new List<string>();
         }
 
-        for (int i = 0; i < _gameConfig.GameSettings.UnlockedSkinsByDefault.Count; i++)
+        EnsureAllSkinsPopulated();
+
+        for (int i = 0, length = _allSkins.Count; i < length; i++)
         {
-            var id = _gameConfig.GameSettings.UnlockedSkinsByDefault[i];
-            if (!_gameModel.UnlockedSkins.Contains(id))
+            if (_allSkins[i].Price <= 0)
             {
-                _gameModel.UnlockedSkins.Add(id);
+                var id = _allSkins[i].Id;
+
+                if (!_gameModel.UnlockedSkins.Contains(id))
+                {
+                    _gameModel.UnlockedSkins.Add(id);
+                }
             }
         }
     }
@@ -54,6 +64,10 @@ public sealed class SkinManager
         {
             _gameModel.UnlockedSkins.Add(skin.Id);
             _currencyManager.TotalCoins -= skin.Price;
+
+            var slot = GetSkinSlot(skin);
+            SetSelectedSkin(skin.Id, slot);
+
             return true;
         }
 
@@ -65,24 +79,105 @@ public sealed class SkinManager
         return _gameModel.UnlockedSkins.Contains(id);
     }
 
-    public List<SerializedSkin> GetSkinsBySlot(SkinSlotType slotType)
+    public SkinSlotType GetSkinSlot(SkinScriptableObject skin)
     {
-        var list = new List<SerializedSkin>();
-
-        for (int i = 0, length = _gameConfig.GameSettings.Skins.Count; i < length; i++)
+        if (_eyesSkins.Contains(skin))
         {
-            var skin = _gameConfig.GameSettings.Skins[i];
-            if (skin.Slot == slotType)
-            {
-                list.Add(skin);
-            }
+            return SkinSlotType.Eyes;
+        }
+
+        if (_faceSkins.Contains(skin))
+        {
+            return SkinSlotType.Face;
+        }
+
+        if (_headSkins.Contains(skin))
+        {
+            return SkinSlotType.Head;
+        }
+
+        return SkinSlotType.Head;
+    }
+
+    public List<SkinScriptableObject> GetSkinsBySlot(SkinSlotType slotType)
+    {
+        var list = new List<SkinScriptableObject>();
+
+        if (slotType == SkinSlotType.Eyes)
+        {
+            list.AddRange(_config.EyesSkins);
+        }
+        else if (slotType == SkinSlotType.Face)
+        {
+            list.AddRange(_config.FaceSkins);
+        }
+        else if (slotType == SkinSlotType.Head)
+        {
+            list.AddRange(_config.HeadSkins);
         }
 
         return list;
     }
 
-    public SerializedSkin GetSkinById(string id)
+    public SkinScriptableObject GetSkinById(string id)
     {
-        return _gameConfig.GameSettings.Skins.Find(skin => skin.Id == id);
+        EnsureAllSkinsPopulated();
+
+        return _allSkins.Find(skin => skin.Id == id);
+    }
+
+    public void ApplySkin(BirdSkinPreview preview)
+    {
+        var face = GetSkinById(_gameModel.FaceSkin);
+        preview.ApplySkin(face, SkinSlotType.Face);
+
+        var head = GetSkinById(_gameModel.HeadSkin);
+        preview.ApplySkin(head, SkinSlotType.Head);
+
+        var eyes = GetSkinById(_gameModel.EyesSkin);
+        preview.ApplySkin(eyes, SkinSlotType.Eyes);
+    }
+
+    public void SetSelectedSkin(string id, SkinSlotType slot)
+    {
+        if (slot == SkinSlotType.Face)
+        {
+            _gameModel.FaceSkin = id;
+        }
+        else if (slot == SkinSlotType.Head)
+        {
+            _gameModel.HeadSkin = id;
+        }
+        else if (slot == SkinSlotType.Eyes)
+        {
+            _gameModel.EyesSkin = id;
+        }
+    }
+
+    private void EnsureAllSkinsPopulated()
+    {
+        if (_allSkins == null)
+        {
+            _allSkins = new List<SkinScriptableObject>(777);
+
+            _allSkins.AddRange(_config.EyesSkins);
+            _allSkins.AddRange(_config.FaceSkins);
+            _allSkins.AddRange(_config.HeadSkins);
+        }
+
+        if (_eyesSkins == null)
+        {
+            _eyesSkins = new List<SkinScriptableObject>(_config.EyesSkins);
+        }
+
+        if (_faceSkins == null)
+        {
+            _faceSkins = new List<SkinScriptableObject>(_config.FaceSkins);
+        }
+
+        if (_headSkins == null)
+        {
+            _headSkins = new List<SkinScriptableObject>(_config.HeadSkins);
+        }
     }
 }

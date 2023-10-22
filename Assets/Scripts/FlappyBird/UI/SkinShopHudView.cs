@@ -4,6 +4,7 @@ using Core;
 using Game.Core.UI;
 using Game.UI.Hud;
 using Injection;
+using Project;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
@@ -110,6 +111,9 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     [Inject]
     private SkinManager _skinManager;
 
+    [Inject]
+    private LevelView _levelView;
+
     private SkinShopHudModel _viewModel;
 
     private SkinSlotType _selectedSlotType;
@@ -134,6 +138,8 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
         PopulateCollectionModel();
 
+        ResetSkinPreview();
+
         _view.Model = _viewModel;
     }
 
@@ -145,11 +151,16 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.OnSkinPurchaseButtonClicked -= View_OnSkinPurchaseButtonClicked;
 
         _currencyManager.OnTotalCoinsChanged -= CurrencyManager_OnTotalCoinsChanged;
+
+        // Dima: ok to apply here?
+        _skinManager.ApplySkin(_levelView.GameplayPreview);
     }
 
     private void PopulateCollectionModel()
     {
         _viewModel.CollectionModel.Items.Clear();
+
+        _viewModel.CollectionModel.Items.Add(new SkinShopCollectionItemModel() { Id = null, });
 
         var skins = _skinManager.GetSkinsBySlot(_selectedSlotType);
 
@@ -161,7 +172,7 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
                 Price = skins[i].Price,
                 IsUnlocked = _skinManager.IsSkinUnlocked(skins[i].Id),
                 IsEnoughMoney = _currencyManager.TotalCoins >= skins[i].Price,
-                Sprite = null, // todo
+                Sprite = skins[i].Sprite,
             };
 
             _viewModel.CollectionModel.Items.Add(skinModel);
@@ -180,11 +191,19 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         PopulateCollectionModel();
 
         _viewModel.CollectionModel.SetChanged();
+
+        ResetSkinPreview();
     }
 
     private void View_OnSkinMainButtonClicked(string id)
     {
-        throw new NotImplementedException();
+        if (_skinManager.IsSkinUnlocked(id) || id == null)
+        {
+            _skinManager.SetSelectedSkin(id, _selectedSlotType);
+            _skinManager.Save();
+        }
+        var skin = _skinManager.GetSkinById(id);
+        _levelView.ShopPreview.ApplySkin(skin, _selectedSlotType);
     }
 
     private void View_OnSkinPurchaseButtonClicked(string id)
@@ -200,6 +219,8 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
                 skinModel.IsUnlocked = true;
                 skinModel.SetChanged();
             }
+
+            View_OnSkinMainButtonClicked(id);
         }
     }
 
@@ -207,5 +228,10 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     {
         _viewModel.Coins = _currencyManager.TotalCoins;
         _viewModel.SetChanged();
+    }
+
+    private void ResetSkinPreview()
+    {
+        _skinManager.ApplySkin(_levelView.ShopPreview);
     }
 }

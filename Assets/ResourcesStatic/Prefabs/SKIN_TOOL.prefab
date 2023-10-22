@@ -1,0 +1,233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5834011808016285643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3430350622530175810}
+  - component: {fileID: 413432868136957419}
+  - component: {fileID: 2936259229589857831}
+  - component: {fileID: 2123395902542549348}
+  - component: {fileID: 8786080434704962333}
+  m_Layer: 0
+  m_Name: SKIN_TOOL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3430350622530175810
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5834011808016285643}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &413432868136957419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5834011808016285643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f8e83ac634fda14cb90181e63a537c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _meshes:
+  - {fileID: 919132149155446097, guid: 08491eea6110b1144919ab96cd4eae69, type: 3}
+  - {fileID: 919132149155446097, guid: 7c631441b8ab84441be9f80c99fc30ed, type: 3}
+  - {fileID: 919132149155446097, guid: eae009f817ca33746a8e1ff89cf3c9f4, type: 3}
+  - {fileID: 919132149155446097, guid: 06c06d6bb899f3c41a5548981894783c, type: 3}
+  - {fileID: 919132149155446097, guid: c4743ebe2ee41e64194a3e264d609c58, type: 3}
+  - {fileID: 919132149155446097, guid: 16f471b3c6abf0048b5c88c91bd2f062, type: 3}
+  - {fileID: 919132149155446097, guid: e06fe7e4c33179c4e815a2600a511031, type: 3}
+  - {fileID: 919132149155446097, guid: 49a556e0f3544a647995e3aff2f5b795, type: 3}
+  - {fileID: 919132149155446097, guid: eefdfa315526a3a4a98b97c99b7389ef, type: 3}
+  - {fileID: 919132149155446097, guid: 70aed3701cd765b4da5aa65fe18b4826, type: 3}
+  - {fileID: 919132149155446097, guid: 6bacf2ed7fe5f034a8644bf4696bacbf, type: 3}
+  - {fileID: 919132149155446097, guid: 1c99e37dd82bc3e49a5dd978e695ba8b, type: 3}
+  - {fileID: 919132149155446097, guid: f53972bdf0bd05145a37b0d913330a6a, type: 3}
+  - {fileID: 919132149155446097, guid: 16525dc0cf60dd34d852b9c2a559ce30, type: 3}
+  - {fileID: 919132149155446097, guid: 614727b35f2b67d4a9c9d4944572eafc, type: 3}
+  - {fileID: 919132149155446097, guid: 5035b5777e8184a43aeaea585d7c910b, type: 3}
+  - {fileID: 919132149155446097, guid: 1d977809112bf8441b03a4b24c6cf766, type: 3}
+  - {fileID: 919132149155446097, guid: 2098d2dc9f052ea44a4ccb3348827a55, type: 3}
+  - {fileID: 919132149155446097, guid: e2361438db87c5b44a6bb6e3797dae55, type: 3}
+  - {fileID: 919132149155446097, guid: 2ae28750071039b4399e95563fc677be, type: 3}
+  - {fileID: 919132149155446097, guid: d0e7cabc3e5695f40b529e07e53ca624, type: 3}
+  - {fileID: 919132149155446097, guid: 5d879ded14f42dc43a9bc6cde02f0730, type: 3}
+  - {fileID: 919132149155446097, guid: 1dc206f3bbda5b3499d3a788aca28d54, type: 3}
+  - {fileID: 919132149155446097, guid: 05bf5b203fc015041a7f5e1947632bc5, type: 3}
+  - {fileID: 919132149155446097, guid: 1743576145e6ea444bf5b002734928bc, type: 3}
+  - {fileID: 919132149155446097, guid: 6be087f36e2a26f47970c573e9ef39c6, type: 3}
+  - {fileID: 919132149155446097, guid: 688ecac010f9f8f42af6b03eacae42e4, type: 3}
+  - {fileID: 919132149155446097, guid: abfd77426bf2a6d42871b81176e0b6be, type: 3}
+  - {fileID: 919132149155446097, guid: 52a80553586977342b1e22e848541f3f, type: 3}
+  _relativeDirectorySavePath: ./Preview Sprites/Hats
+--- !u!114 &2936259229589857831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5834011808016285643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0231c74b1310e54481f8c95d868f61a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprites:
+  - {fileID: 21300000, guid: 2edac230dcc08294793bc0ff556ec89c, type: 3}
+  - {fileID: 21300000, guid: f1bfd33d373177e4397f228020d3c010, type: 3}
+  - {fileID: 21300000, guid: 42448af6cde7db14f8d5df6722508dc8, type: 3}
+  - {fileID: 21300000, guid: 6ecf261d84617a84c9a8a0dd494ce3b9, type: 3}
+  - {fileID: 21300000, guid: 4d71b32c7a4dcde4dbb330685207f3b4, type: 3}
+  - {fileID: 21300000, guid: 4a3ba35456b113644a329781edd6f629, type: 3}
+  - {fileID: 21300000, guid: 81804c682753dbe45a1f7a087af5dc6d, type: 3}
+  - {fileID: 21300000, guid: aab6d27062b278a4ea5dc14dbfc315e4, type: 3}
+  - {fileID: 21300000, guid: 00026375a3f1ebf4682d58ecb3e98977, type: 3}
+  - {fileID: 21300000, guid: 74e0fb043da5553439e12671c5e372c4, type: 3}
+  - {fileID: 21300000, guid: 65ba71ffff3100a42a102588a50934c7, type: 3}
+  - {fileID: 21300000, guid: 1b31b283e42c5e54da359a70cd6a9c66, type: 3}
+  _prefabs:
+  - {fileID: 919132149155446097, guid: fef5640453f2fdb4a8446117a30fb4db, type: 3}
+  - {fileID: 919132149155446097, guid: 73d9d2738be2fde45987c989654be6fb, type: 3}
+  - {fileID: 919132149155446097, guid: 20e8c8ef31498f24784fb059f24c8f9e, type: 3}
+  - {fileID: 919132149155446097, guid: a75fe9b275f21bd4d9aaee133284463e, type: 3}
+  - {fileID: 919132149155446097, guid: 1c2df53eff939f64fb53118dd646a9dc, type: 3}
+  - {fileID: 919132149155446097, guid: 1f0c17dd44b9099438d0f3ef872247b8, type: 3}
+  - {fileID: 919132149155446097, guid: ca242d6ae9df45a4f971a195864fd733, type: 3}
+  - {fileID: 919132149155446097, guid: 090dee24a86b42942ad6e033cf640644, type: 3}
+  - {fileID: 919132149155446097, guid: 162ed11a265021b4591223db8b63160f, type: 3}
+  - {fileID: 919132149155446097, guid: 03209cde59a36b24cb16d6b1f3440fe1, type: 3}
+  - {fileID: 919132149155446097, guid: 28d9b6e5310133f458b83af3823b66c2, type: 3}
+  - {fileID: 919132149155446097, guid: b8d8031e331b64747ae4cb03429eba28, type: 3}
+  _relativePathFormat: Assets/Scriptable Objects/Skins/Eyes/{0}.asset
+--- !u!114 &2123395902542549348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5834011808016285643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0231c74b1310e54481f8c95d868f61a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprites:
+  - {fileID: 21300000, guid: ff76b0ecae0c42647bb12307941f3e28, type: 3}
+  - {fileID: 21300000, guid: 27cde34d92c729e4d89e5b88f41edccc, type: 3}
+  - {fileID: 21300000, guid: 679ff526bd60a184dace6bc76787351a, type: 3}
+  - {fileID: 21300000, guid: 4218693a882ceca409dceb47d81ac046, type: 3}
+  - {fileID: 21300000, guid: f6d3db6d764c37a4a8f02575796f46c8, type: 3}
+  - {fileID: 21300000, guid: e9d5fbc08bd6bc2499a0d693cae46fdc, type: 3}
+  - {fileID: 21300000, guid: 5b9a19ba029c6d6459bdb43b6033056b, type: 3}
+  - {fileID: 21300000, guid: 881b2c6781c860a4395284f1f4537821, type: 3}
+  - {fileID: 21300000, guid: 3be9f9c36ca0a5246b3393587272b7f8, type: 3}
+  - {fileID: 21300000, guid: 419ff58a026e48040940921ebdee8abe, type: 3}
+  - {fileID: 21300000, guid: ae7f7af61471f434a86b3ce0b42d147a, type: 3}
+  - {fileID: 21300000, guid: 72ac2cb77cebc0d4cb09dec1151dd89e, type: 3}
+  - {fileID: 21300000, guid: 32d2356fccccd2042be070e287e02600, type: 3}
+  _prefabs:
+  - {fileID: 919132149155446097, guid: 582e116322006ec45ad4dfcd0ba8f66a, type: 3}
+  - {fileID: 919132149155446097, guid: ab3a65be0af04eb489ea00d692e2518b, type: 3}
+  - {fileID: 919132149155446097, guid: 95a024d45bbf84547bc3d9f2134f2f1d, type: 3}
+  - {fileID: 919132149155446097, guid: 42f162c0d84115945845321eb38d4761, type: 3}
+  - {fileID: 919132149155446097, guid: 08a7aed00841c7541979edd30924ee18, type: 3}
+  - {fileID: 919132149155446097, guid: 3ab06f2540d3371489c855c64f88403d, type: 3}
+  - {fileID: 919132149155446097, guid: 0a9dda06f1ad8f44a87ed7a33b264401, type: 3}
+  - {fileID: 919132149155446097, guid: fcf37283b3fe5bb49be7e8954bff311a, type: 3}
+  - {fileID: 919132149155446097, guid: 2f00da47c3c5a214f839dc5a41fee6ea, type: 3}
+  - {fileID: 919132149155446097, guid: afe5c0799206dae45b6b35da3afad9e0, type: 3}
+  - {fileID: 919132149155446097, guid: 50ed29e4a60d296479b2a25aa1cef7ff, type: 3}
+  - {fileID: 919132149155446097, guid: 54b515a26a3f3a444aa90410f0db794b, type: 3}
+  - {fileID: 919132149155446097, guid: 01b86b7c5c77903478a50a7269616156, type: 3}
+  _relativePathFormat: Assets/Scriptable Objects/Skins/Face/{0}.asset
+--- !u!114 &8786080434704962333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5834011808016285643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0231c74b1310e54481f8c95d868f61a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sprites:
+  - {fileID: 21300000, guid: 645b942030ba0e0478ed20b0ddaf5eb6, type: 3}
+  - {fileID: 21300000, guid: 2f9f1686848649546b24a64447a05cff, type: 3}
+  - {fileID: 21300000, guid: b03c53fe8bf65254e91c1dfa66bf9a53, type: 3}
+  - {fileID: 21300000, guid: cbc0a0c5bb684f74199a4a652a7a1db7, type: 3}
+  - {fileID: 21300000, guid: a4aac4069cac6524aaa1ad4a8ef4b37f, type: 3}
+  - {fileID: 21300000, guid: 8651dfdc98ef36f479732ce0ef48d7aa, type: 3}
+  - {fileID: 21300000, guid: b71631de0885a6f48addfa8b031ff717, type: 3}
+  - {fileID: 21300000, guid: 93a2e30de62f67041a505a69575856cf, type: 3}
+  - {fileID: 21300000, guid: 5c6dddd5d4162ac43a53aff0c5987c54, type: 3}
+  - {fileID: 21300000, guid: 6447829f1a7894148b3bd42db7029a57, type: 3}
+  - {fileID: 21300000, guid: 835cdb91071bd444db7eb82f0dd8661c, type: 3}
+  - {fileID: 21300000, guid: d528ca14d81d8a04bb93fc4b4dbc5d52, type: 3}
+  - {fileID: 21300000, guid: fd0d12aef9f273b43a24957531b491ea, type: 3}
+  - {fileID: 21300000, guid: 2b24d6b19c28c4740bca3119a85a3910, type: 3}
+  - {fileID: 21300000, guid: 7f6c335dc7a0a0e428a7661c6f4b3061, type: 3}
+  - {fileID: 21300000, guid: bfe2779a1903ded4c8af565a45f1225e, type: 3}
+  - {fileID: 21300000, guid: ccfc26b9840a9a840b85c0b5d6c94798, type: 3}
+  - {fileID: 21300000, guid: 333095f800f77444ab0d7866c4cc15a8, type: 3}
+  - {fileID: 21300000, guid: 5b3489d8b146bb440bc28bb80e8cb5dc, type: 3}
+  - {fileID: 21300000, guid: 534cab7ac5e3a8c489466d7f5430352d, type: 3}
+  - {fileID: 21300000, guid: 8bb009f2ff882994e921d8edf0b67abb, type: 3}
+  - {fileID: 21300000, guid: 5be8427692da58a43b0a337f658bb7e1, type: 3}
+  - {fileID: 21300000, guid: ae4c25365ee90dd488b80d284e055a77, type: 3}
+  - {fileID: 21300000, guid: f01f53ac6f0a2434ba24dc24bd800e79, type: 3}
+  - {fileID: 21300000, guid: 843a141abccd4434ebdd270910c4c6f7, type: 3}
+  - {fileID: 21300000, guid: c6e4a27aa3a876245a54e4c28bdad3a0, type: 3}
+  - {fileID: 21300000, guid: 5f3e6323b6c31744080ee5a7ac3a62f7, type: 3}
+  - {fileID: 21300000, guid: 1a18edc105c27134391bdae8f66735a5, type: 3}
+  - {fileID: 21300000, guid: 8155435c623b79049897973bffa5f6f7, type: 3}
+  _prefabs:
+  - {fileID: 919132149155446097, guid: 08491eea6110b1144919ab96cd4eae69, type: 3}
+  - {fileID: 919132149155446097, guid: 7c631441b8ab84441be9f80c99fc30ed, type: 3}
+  - {fileID: 919132149155446097, guid: eae009f817ca33746a8e1ff89cf3c9f4, type: 3}
+  - {fileID: 919132149155446097, guid: 06c06d6bb899f3c41a5548981894783c, type: 3}
+  - {fileID: 919132149155446097, guid: c4743ebe2ee41e64194a3e264d609c58, type: 3}
+  - {fileID: 919132149155446097, guid: 16f471b3c6abf0048b5c88c91bd2f062, type: 3}
+  - {fileID: 919132149155446097, guid: e06fe7e4c33179c4e815a2600a511031, type: 3}
+  - {fileID: 919132149155446097, guid: 49a556e0f3544a647995e3aff2f5b795, type: 3}
+  - {fileID: 919132149155446097, guid: eefdfa315526a3a4a98b97c99b7389ef, type: 3}
+  - {fileID: 919132149155446097, guid: 70aed3701cd765b4da5aa65fe18b4826, type: 3}
+  - {fileID: 919132149155446097, guid: 6bacf2ed7fe5f034a8644bf4696bacbf, type: 3}
+  - {fileID: 919132149155446097, guid: 1c99e37dd82bc3e49a5dd978e695ba8b, type: 3}
+  - {fileID: 919132149155446097, guid: f53972bdf0bd05145a37b0d913330a6a, type: 3}
+  - {fileID: 919132149155446097, guid: 16525dc0cf60dd34d852b9c2a559ce30, type: 3}
+  - {fileID: 919132149155446097, guid: 614727b35f2b67d4a9c9d4944572eafc, type: 3}
+  - {fileID: 919132149155446097, guid: 5035b5777e8184a43aeaea585d7c910b, type: 3}
+  - {fileID: 919132149155446097, guid: 1d977809112bf8441b03a4b24c6cf766, type: 3}
+  - {fileID: 919132149155446097, guid: 2098d2dc9f052ea44a4ccb3348827a55, type: 3}
+  - {fileID: 919132149155446097, guid: e2361438db87c5b44a6bb6e3797dae55, type: 3}
+  - {fileID: 919132149155446097, guid: 2ae28750071039b4399e95563fc677be, type: 3}
+  - {fileID: 919132149155446097, guid: d0e7cabc3e5695f40b529e07e53ca624, type: 3}
+  - {fileID: 919132149155446097, guid: 5d879ded14f42dc43a9bc6cde02f0730, type: 3}
+  - {fileID: 919132149155446097, guid: 1dc206f3bbda5b3499d3a788aca28d54, type: 3}
+  - {fileID: 919132149155446097, guid: 05bf5b203fc015041a7f5e1947632bc5, type: 3}
+  - {fileID: 919132149155446097, guid: 1743576145e6ea444bf5b002734928bc, type: 3}
+  - {fileID: 919132149155446097, guid: 6be087f36e2a26f47970c573e9ef39c6, type: 3}
+  - {fileID: 919132149155446097, guid: 688ecac010f9f8f42af6b03eacae42e4, type: 3}
+  - {fileID: 919132149155446097, guid: abfd77426bf2a6d42871b81176e0b6be, type: 3}
+  - {fileID: 919132149155446097, guid: 52a80553586977342b1e22e848541f3f, type: 3}
+  _relativePathFormat: Assets/Scriptable Objects/Skins/Hats/{0}.asset

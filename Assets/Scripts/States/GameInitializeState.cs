@@ -113,6 +113,8 @@ namespace Project.States
                 .Get<LocalizationManager>()
                 .CreateFromJson(_game.LocalizationJsonTextAsset.text);
 
+            _context.Get<SkinManager>().ApplySkin(_levelView.GameplayPreview);
+
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);
 

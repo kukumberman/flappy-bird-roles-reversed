@@ -19,6 +19,9 @@ namespace Project
         public bool HasAdblocker;
         public int Coins;
         public float Sensitivity01;
+        public string FaceSkin;
+        public string HeadSkin;
+        public string EyesSkin;
         public List<string> UnlockedSkins = new();
         public string PreferredLanguage;
         public long DailyBonusLastClaimedTimestamp;
@@ -46,7 +49,7 @@ namespace Project
             HasAdblocker = false;
             Coins = 0;
             Sensitivity01 = 0.5f;
-            UnlockedSkins = new List<string>(config.GameSettings.UnlockedSkinsByDefault);
+            UnlockedSkins = new List<string>();
         }
     }
 }

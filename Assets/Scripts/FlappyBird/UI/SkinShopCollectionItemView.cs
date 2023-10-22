@@ -47,10 +47,20 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
 
     protected override void OnModelChanged(SkinShopCollectionItemModel model)
     {
-        _txtId.text = model.Id;
+        if (model.Id == null)
+        {
+            DisplayAsEmpty();
+            return;
+        }
+
+        if (_txtId != null)
+        {
+            _txtId.text = model.Id;
+        }
         _txtPrice.text = $"{model.Price}";
         _txtPrice.color = model.IsEnoughMoney ? Color.black : Color.red;
         _btnPurchase.gameObject.SetActive(!model.IsUnlocked);
+        _img.sprite = model.Sprite;
     }
 
     private void ButtonMainClickHandler()
@@ -61,5 +71,17 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
     private void ButtonPurchaseClickHandler()
     {
         OnSkinPurchaseButtonClicked.SafeInvoke(Model.Id);
+    }
+
+    private void DisplayAsEmpty()
+    {
+        // Dima: dont forget to restore active state in case when using pooled object
+        if (_txtId != null)
+        {
+            _txtId.gameObject.SetActive(false);
+        }
+        _txtPrice.gameObject.SetActive(false);
+        _btnPurchase.gameObject.SetActive(false);
+        _img.gameObject.SetActive(false);
     }
 }
