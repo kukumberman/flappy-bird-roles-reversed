@@ -55,6 +55,11 @@ public sealed class LocalizationManager
             && map.TryGetValue(key, out var value)
         )
         {
+            if (value.Length == 0)
+            {
+                return key;
+            }
+
             return value;
         }
 
