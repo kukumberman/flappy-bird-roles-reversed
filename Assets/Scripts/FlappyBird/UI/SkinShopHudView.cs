@@ -141,10 +141,14 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         ResetSkinPreview();
 
         _view.Model = _viewModel;
+
+        _levelView.AudioBirdSwing.IsActive = false;
     }
 
     protected override void Hide()
     {
+        _levelView.AudioBirdSwing.IsActive = true;
+
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
         _view.OnSkinCategoryButtonClicked -= View_OnSkinCategoryButtonClicked;
         _view.OnSkinMainButtonClicked -= View_OnSkinMainButtonClicked;
