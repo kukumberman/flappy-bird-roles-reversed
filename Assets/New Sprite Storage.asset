@@ -23,3 +23,9 @@ MonoBehaviour:
     Value: {fileID: 21300000, guid: 211982a0646a3174b8f53c7c666fa44b, type: 3}
   - Key: flag_Polish
     Value: {fileID: 21300000, guid: 81db38e923c2a694b8721a29752c0551, type: 3}
+  - Key: flag_German
+    Value: {fileID: 21300000, guid: 81b7f94431aece44a87d190d3df223a9, type: 3}
+  - Key: flag_Spanish
+    Value: {fileID: 21300000, guid: 40091629108ee184dbad0a30fa5ce251, type: 3}
+  - Key: flag_French
+    Value: {fileID: 21300000, guid: d21f752e7cf9f0f4bb14f0d960489ccf, type: 3}
