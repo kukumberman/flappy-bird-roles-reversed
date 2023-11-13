@@ -1772,6 +1772,7 @@ GameObject:
   - component: {fileID: 2226953404949043097}
   - component: {fileID: 373847465536630688}
   - component: {fileID: 7714890260215846306}
+  - component: {fileID: 8694642730599164010}
   m_Layer: 5
   m_Name: '[Button] Close'
   m_TagString: Untagged
@@ -1880,4 +1881,33 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 373847465536630688}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8694642730599164010}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8694642730599164010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8587871715147247233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0

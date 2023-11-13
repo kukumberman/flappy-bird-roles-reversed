@@ -1120,6 +1120,7 @@ GameObject:
   - component: {fileID: 936719765355819081}
   - component: {fileID: 936719765355819080}
   - component: {fileID: 936719765355819127}
+  - component: {fileID: 7549385610383674297}
   m_Layer: 5
   m_Name: '[Button] Play'
   m_TagString: Untagged
@@ -1229,7 +1230,36 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 936719765355819080}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7549385610383674297}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7549385610383674297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 936719765355819125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &1616789142441722897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1376,6 +1406,7 @@ GameObject:
   - component: {fileID: 9117280316088788537}
   - component: {fileID: 6388246243652735959}
   - component: {fileID: 8995100854571362012}
+  - component: {fileID: 3112364488719009590}
   m_Layer: 5
   m_Name: '[Button] Credits'
   m_TagString: Untagged
@@ -1400,9 +1431,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -50, y: 50}
+  m_AnchoredPosition: {x: -100, y: 110}
   m_SizeDelta: {x: 100, y: 120}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9117280316088788537
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1484,7 +1515,36 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6388246243652735959}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3112364488719009590}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3112364488719009590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968452160644842103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &2523500880971252565
 GameObject:
   m_ObjectHideFlags: 0
@@ -1647,6 +1707,7 @@ GameObject:
   - component: {fileID: 803117785629755431}
   - component: {fileID: 868510778179215985}
   - component: {fileID: 2487503219826611512}
+  - component: {fileID: 6198938027010702554}
   m_Layer: 5
   m_Name: '[Button] Daily Bonus'
   m_TagString: Untagged
@@ -1672,9 +1733,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -50, y: 185}
+  m_AnchoredPosition: {x: -100, y: 245}
   m_SizeDelta: {x: 100, y: 120}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &803117785629755431
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1756,7 +1817,36 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 868510778179215985}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6198938027010702554}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &6198938027010702554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4036968453148815266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &4699198914535520004
 GameObject:
   m_ObjectHideFlags: 0
@@ -1926,6 +2016,7 @@ GameObject:
   - component: {fileID: 4389149827860752517}
   - component: {fileID: 5200814168116699146}
   - component: {fileID: 4490256885841596631}
+  - component: {fileID: 3710626009811820605}
   m_Layer: 5
   m_Name: '[Button] Settings'
   m_TagString: Untagged
@@ -2035,7 +2126,36 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5200814168116699146}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3710626009811820605}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3710626009811820605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5081599034103905997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &5106332745604224050
 GameObject:
   m_ObjectHideFlags: 0
@@ -2257,6 +2377,8 @@ GameObject:
   - component: {fileID: 1562304387485068140}
   - component: {fileID: 4890059557663191843}
   - component: {fileID: 3487618516832113653}
+  - component: {fileID: 1100779830742681818}
+  - component: {fileID: 6499939686393999806}
   m_Layer: 5
   m_Name: '[Image] Logo'
   m_TagString: Untagged
@@ -2305,7 +2427,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2336,6 +2458,52 @@ MonoBehaviour:
   _rotateSpeed: 1.5
   _baseAngle: 0
   _maxAngle: 5
+--- !u!114 &1100779830742681818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112636392597617387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6499939686393999806}
+          m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+          m_MethodName: PlayAnimation
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &6499939686393999806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112636392597617387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &6281056714964029780
 GameObject:
   m_ObjectHideFlags: 0
@@ -2498,6 +2666,7 @@ GameObject:
   - component: {fileID: 1548048139506706785}
   - component: {fileID: 8198508148780317018}
   - component: {fileID: 229123576221706440}
+  - component: {fileID: 6122664316119625632}
   m_Layer: 5
   m_Name: '[Button] Skins'
   m_TagString: Untagged
@@ -2607,7 +2776,36 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8198508148780317018}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6122664316119625632}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &6122664316119625632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6948491575735740976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &7452743533294442072
 GameObject:
   m_ObjectHideFlags: 0
@@ -2768,6 +2966,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4117806973612089486}
   - component: {fileID: 1202046672653281073}
+  - component: {fileID: 1573212427804472557}
   m_Layer: 5
   m_Name: '[Toggle] Tutorial'
   m_TagString: Untagged
@@ -2842,8 +3041,37 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1573212427804472557}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
+--- !u!114 &1573212427804472557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682067729010119282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &7843637966234774569
 GameObject:
   m_ObjectHideFlags: 0
@@ -2932,6 +3160,7 @@ GameObject:
   - component: {fileID: 323008716310033616}
   - component: {fileID: 5273747364536697906}
   - component: {fileID: 183231382814815821}
+  - component: {fileID: 4737068053552709289}
   m_Layer: 5
   m_Name: '[Button] Support Us'
   m_TagString: Untagged
@@ -3041,7 +3270,36 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5273747364536697906}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4737068053552709289}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &4737068053552709289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7989111184525688317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &8989711529379152170
 GameObject:
   m_ObjectHideFlags: 0
@@ -3185,6 +3443,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 936719763892497803}
     m_Modifications:
     - target: {fileID: 1078938423045559062, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1078938423045559062, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1078938423045559062, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -3201,6 +3467,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1958791759012024789, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1958791759012024789, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1958791759012024789, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -3209,8 +3483,40 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1958791759012024789, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1958791759012024789, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1395507169917707763}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAnimation
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SquashBehaviour, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3362095817605181634, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4534650447806575516, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_Name
@@ -3256,6 +3562,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -50
       objectReference: {fileID: 0}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1455066812801390477}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAnimation
+      objectReference: {fileID: 0}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SquashBehaviour, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7543378994912250104, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 9062298785318050521, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3279,13 +3613,63 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3429071288133622442, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1455066812801390477}
+    - targetCorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1395507169917707763}
   m_SourcePrefab: {fileID: 100100000, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+--- !u!1 &282063398733030433 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3429071288133622442, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+  m_PrefabInstance: {fileID: 3205600868643454603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1455066812801390477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282063398733030433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &1338349257408548119 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4534650447806575516, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
   m_PrefabInstance: {fileID: 3205600868643454603}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2682109932621589169 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+  m_PrefabInstance: {fileID: 3205600868643454603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1395507169917707763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2682109932621589169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!114 &3191875354875818515 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 15556684501961880, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}

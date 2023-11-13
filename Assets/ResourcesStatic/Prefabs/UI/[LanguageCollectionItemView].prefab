@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 7917509668698472783}
   - component: {fileID: 2874662059956515962}
   - component: {fileID: 9214619357255468169}
+  - component: {fileID: 5596074926821814428}
   m_Layer: 5
   m_Name: '[LanguageCollectionItemView]'
   m_TagString: Untagged
@@ -226,7 +227,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7917509668698472783}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5596074926821814428}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &9214619357255468169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,3 +255,20 @@ MonoBehaviour:
   _imgFlag: {fileID: 7917509668698472783}
   _btn: {fileID: 2874662059956515962}
   _selection: {fileID: 7522094748932701099}
+--- !u!114 &5596074926821814428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728640965515418617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0

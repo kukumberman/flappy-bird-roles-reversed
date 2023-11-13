@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3284571748559117285}
   - component: {fileID: 7808900348058213406}
   - component: {fileID: 4256808119866217340}
+  - component: {fileID: 5666281027164925122}
   m_Layer: 5
   m_Name: '[DailyBonusItemView]'
   m_TagString: Untagged
@@ -124,7 +125,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3284571748559117285}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5666281027164925122}
+        m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
+        m_MethodName: PlayAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4256808119866217340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,6 +158,23 @@ MonoBehaviour:
   _contentCollected: {fileID: 1768084861013480017}
   _txtTop: {fileID: 8175076730524681255}
   _txtBottom: {fileID: 1182190703781319398}
+--- !u!114 &5666281027164925122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663464527065992428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a016881447292ad40a77953727ac6bc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _target: {fileID: 0}
+  _ignoreChildren: 0
+  _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
+  _isDebug: 0
+  _debugTime01: 0
 --- !u!1 &1143868816467624359
 GameObject:
   m_ObjectHideFlags: 0
