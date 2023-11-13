@@ -11,13 +11,21 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class SkinShopHudModel : Observable
 {
+    public sealed class Localization
+    {
+        public string SkinPreviewAutoRotate;
+    }
+
     public int Coins;
+    public bool AutoRotate;
     public SkinShopCollectionModel CollectionModel;
+    public Localization I18N;
 }
 
 public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 {
     public event Action OnCloseButtonClicked;
+    public event Action<bool> OnToggleAutoRotateChanged;
     public event Action<SkinSlotType> OnSkinCategoryButtonClicked;
     public event Action<string> OnSkinMainButtonClicked;
     public event Action<string> OnSkinPurchaseButtonClicked;
@@ -27,6 +35,12 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 
     [SerializeField]
     private Text _txtCoins;
+
+    [SerializeField]
+    private Toggle _toggleAutoRotate;
+
+    [SerializeField]
+    private Text _txtAutoRotate;
 
     [SerializeField]
     private SkinShopCategoryButtonView[] _slotsButtons;
@@ -49,6 +63,7 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
+        _toggleAutoRotate.onValueChanged.AddListener(ToggleAutoRotateValueChanged);
         _collectionView.OnSkinMainButtonClicked += CollectionView_OnSkinMainButtonClicked;
         _collectionView.OnSkinPurchaseButtonClicked += CollectionView_OnSkinPurchaseButtonClicked;
 
@@ -61,6 +76,7 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     protected override void OnDisable()
     {
         _btnClose.onClick.RemoveListener(ButtonCloseClickHandler);
+        _toggleAutoRotate.onValueChanged.RemoveListener(ToggleAutoRotateValueChanged);
         _collectionView.OnSkinMainButtonClicked -= CollectionView_OnSkinMainButtonClicked;
         _collectionView.OnSkinPurchaseButtonClicked -= CollectionView_OnSkinPurchaseButtonClicked;
 
@@ -73,16 +89,26 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     protected override void OnApplyModel(SkinShopHudModel model)
     {
         _collectionView.Model = model.CollectionModel;
+
+        UpdateLocalizedText();
     }
 
     protected override void OnModelChanged(SkinShopHudModel model)
     {
         _txtCoins.text = $"{model.Coins}";
+        _toggleAutoRotate.SetIsOnWithoutNotify(model.AutoRotate);
+
+        _draggablePreview.AutoRotate = model.AutoRotate;
     }
 
     private void ButtonCloseClickHandler()
     {
         OnCloseButtonClicked.SafeInvoke();
+    }
+
+    private void ToggleAutoRotateValueChanged(bool isOn)
+    {
+        OnToggleAutoRotateChanged.SafeInvoke(isOn);
     }
 
     private void SkinShopHudView_OnButtonClicked(SkinSlotType slotType)
@@ -99,6 +125,11 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     {
         OnSkinPurchaseButtonClicked.SafeInvoke(id);
     }
+
+    private void UpdateLocalizedText()
+    {
+        _txtAutoRotate.text = Model.I18N.SkinPreviewAutoRotate;
+    }
 }
 
 public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
@@ -114,6 +145,12 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     [Inject]
     private LevelView _levelView;
 
+    [Inject]
+    private ProjectGameModel _gameModel;
+
+    [Inject]
+    private LocalizationManager _localizationManager;
+
     private SkinShopHudModel _viewModel;
 
     private SkinSlotType _selectedSlotType;
@@ -121,6 +158,7 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     protected override void Show()
     {
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
+        _view.OnToggleAutoRotateChanged += View_OnToggleAutoRotateChanged;
         _view.OnSkinCategoryButtonClicked += View_OnSkinCategoryButtonClicked;
         _view.OnSkinMainButtonClicked += View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked += View_OnSkinPurchaseButtonClicked;
@@ -129,12 +167,16 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
         _viewModel = new SkinShopHudModel()
         {
+            AutoRotate = _gameModel.SkinPreviewAutoRotate,
             Coins = _currencyManager.TotalCoins,
             CollectionModel = new SkinShopCollectionModel()
             {
                 Items = new List<SkinShopCollectionItemModel>(),
             },
+            I18N = new SkinShopHudModel.Localization(),
         };
+
+        PopulateLocalizedText();
 
         PopulateCollectionModel();
 
@@ -150,6 +192,7 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _levelView.AudioBirdSwing.IsActive = true;
 
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
+        _view.OnToggleAutoRotateChanged -= View_OnToggleAutoRotateChanged;
         _view.OnSkinCategoryButtonClicked -= View_OnSkinCategoryButtonClicked;
         _view.OnSkinMainButtonClicked -= View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked -= View_OnSkinPurchaseButtonClicked;
@@ -158,6 +201,13 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
         // Dima: ok to apply here?
         _skinManager.ApplySkin(_levelView.GameplayPreview);
+    }
+
+    private void PopulateLocalizedText()
+    {
+        _viewModel.I18N.SkinPreviewAutoRotate = _localizationManager.GetValue(
+            "skinshop_autorotate"
+        );
     }
 
     private void PopulateCollectionModel()
@@ -186,6 +236,15 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     private void View_OnCloseButtonClicked()
     {
         OnClose.SafeInvoke();
+    }
+
+    private void View_OnToggleAutoRotateChanged(bool isOn)
+    {
+        _viewModel.AutoRotate = isOn;
+        _viewModel.SetChanged();
+
+        _gameModel.SkinPreviewAutoRotate = isOn;
+        _gameModel.Save();
     }
 
     private void View_OnSkinCategoryButtonClicked(SkinSlotType slotType)

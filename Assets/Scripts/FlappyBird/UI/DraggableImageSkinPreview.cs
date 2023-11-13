@@ -35,6 +35,12 @@ public sealed class DraggableImageSkinPreview
     private float _angle;
     private float _timerAutoRotation;
 
+    public bool AutoRotate
+    {
+        get => _autoRotationEnabled;
+        set => _autoRotationEnabled = value;
+    }
+
     private void Update()
     {
         if (_target == null)

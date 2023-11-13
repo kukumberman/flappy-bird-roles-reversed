@@ -19,6 +19,7 @@ namespace Project
         public bool HasAdblocker;
         public int Coins;
         public float Sensitivity01;
+        public bool SkinPreviewAutoRotate;
         public string FaceSkin;
         public string HeadSkin;
         public string EyesSkin;
