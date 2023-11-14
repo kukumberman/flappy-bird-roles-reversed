@@ -1040,6 +1040,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _prefab: {fileID: 6848618663078241217, guid: 15419a23945f66449a001972013698b3, type: 3}
+  _overrideSeed: 0
+  _overridenSeed: 0
+  _debugPrintCount: 100
 --- !u!4 &212006235
 Transform:
   m_ObjectHideFlags: 0
