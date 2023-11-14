@@ -119,6 +119,7 @@ GameObject:
   - component: {fileID: 2874662059956515962}
   - component: {fileID: 9214619357255468169}
   - component: {fileID: 5596074926821814428}
+  - component: {fileID: 9050600331177892658}
   m_Layer: 5
   m_Name: '[LanguageCollectionItemView]'
   m_TagString: Untagged
@@ -272,3 +273,16 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &9050600331177892658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728640965515418617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}

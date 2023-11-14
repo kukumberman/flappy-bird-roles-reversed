@@ -14,6 +14,7 @@ public sealed class LevelView : MonoBehaviour
     public RandomizedAudioSource AudioScore;
     public RandomizedAudioSource AudioPipeConstruction;
     public RandomizedAudioSource AudioCoin;
+    public RandomizedAudioSource AudioPopOnClick;
 
     [Header("Skin")]
     public BirdSkinPreview GameplayPreview;

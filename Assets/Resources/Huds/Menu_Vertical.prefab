@@ -1121,6 +1121,7 @@ GameObject:
   - component: {fileID: 936719765355819080}
   - component: {fileID: 936719765355819127}
   - component: {fileID: 7549385610383674297}
+  - component: {fileID: 2812085614256997566}
   m_Layer: 5
   m_Name: '[Button] Play'
   m_TagString: Untagged
@@ -1260,6 +1261,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &2812085614256997566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 936719765355819125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &1616789142441722897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1407,6 +1421,7 @@ GameObject:
   - component: {fileID: 6388246243652735959}
   - component: {fileID: 8995100854571362012}
   - component: {fileID: 3112364488719009590}
+  - component: {fileID: 3504700602293769872}
   m_Layer: 5
   m_Name: '[Button] Credits'
   m_TagString: Untagged
@@ -1545,6 +1560,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &3504700602293769872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968452160644842103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &2523500880971252565
 GameObject:
   m_ObjectHideFlags: 0
@@ -1708,6 +1736,7 @@ GameObject:
   - component: {fileID: 868510778179215985}
   - component: {fileID: 2487503219826611512}
   - component: {fileID: 6198938027010702554}
+  - component: {fileID: 2118420529279100337}
   m_Layer: 5
   m_Name: '[Button] Daily Bonus'
   m_TagString: Untagged
@@ -1847,6 +1876,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &2118420529279100337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4036968453148815266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &4699198914535520004
 GameObject:
   m_ObjectHideFlags: 0
@@ -2017,6 +2059,7 @@ GameObject:
   - component: {fileID: 5200814168116699146}
   - component: {fileID: 4490256885841596631}
   - component: {fileID: 3710626009811820605}
+  - component: {fileID: 6862014013366634894}
   m_Layer: 5
   m_Name: '[Button] Settings'
   m_TagString: Untagged
@@ -2156,6 +2199,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &6862014013366634894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5081599034103905997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &5106332745604224050
 GameObject:
   m_ObjectHideFlags: 0
@@ -2379,6 +2435,7 @@ GameObject:
   - component: {fileID: 3487618516832113653}
   - component: {fileID: 1100779830742681818}
   - component: {fileID: 6499939686393999806}
+  - component: {fileID: 7195758994191353089}
   m_Layer: 5
   m_Name: '[Image] Logo'
   m_TagString: Untagged
@@ -2487,6 +2544,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 7195758994191353089}
+          m_TargetAssemblyTypeName: ButtonWithPopOnClick, Assembly-CSharp
+          m_MethodName: ClickHandler
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &6499939686393999806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2504,6 +2573,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &7195758994191353089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112636392597617387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &6281056714964029780
 GameObject:
   m_ObjectHideFlags: 0
@@ -2667,6 +2749,7 @@ GameObject:
   - component: {fileID: 8198508148780317018}
   - component: {fileID: 229123576221706440}
   - component: {fileID: 6122664316119625632}
+  - component: {fileID: 8979504712045341993}
   m_Layer: 5
   m_Name: '[Button] Skins'
   m_TagString: Untagged
@@ -2806,6 +2889,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &8979504712045341993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6948491575735740976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &7452743533294442072
 GameObject:
   m_ObjectHideFlags: 0
@@ -2967,6 +3063,7 @@ GameObject:
   - component: {fileID: 4117806973612089486}
   - component: {fileID: 1202046672653281073}
   - component: {fileID: 1573212427804472557}
+  - component: {fileID: 6226167635737761185}
   m_Layer: 5
   m_Name: '[Toggle] Tutorial'
   m_TagString: Untagged
@@ -3054,6 +3151,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6226167635737761185}
+        m_TargetAssemblyTypeName: ButtonWithPopOnClick, Assembly-CSharp
+        m_MethodName: ClickHandler
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_IsOn: 1
 --- !u!114 &1573212427804472557
 MonoBehaviour:
@@ -3072,6 +3181,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &6226167635737761185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682067729010119282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &7843637966234774569
 GameObject:
   m_ObjectHideFlags: 0
@@ -3161,6 +3283,7 @@ GameObject:
   - component: {fileID: 5273747364536697906}
   - component: {fileID: 183231382814815821}
   - component: {fileID: 4737068053552709289}
+  - component: {fileID: 7974458251135815326}
   m_Layer: 5
   m_Name: '[Button] Support Us'
   m_TagString: Untagged
@@ -3300,6 +3423,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &7974458251135815326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7989111184525688317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &8989711529379152170
 GameObject:
   m_ObjectHideFlags: 0
@@ -3617,9 +3753,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3429071288133622442, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1455066812801390477}
+    - targetCorrespondingSourceObject: {fileID: 3429071288133622442, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4080718344509885167}
     - targetCorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1395507169917707763}
+    - targetCorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2049656056317033586}
   m_SourcePrefab: {fileID: 100100000, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
 --- !u!1 &282063398733030433 stripped
 GameObject:
@@ -3643,6 +3785,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &4080718344509885167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282063398733030433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &1338349257408548119 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4534650447806575516, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
@@ -3670,6 +3825,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &2049656056317033586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2682109932621589169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!114 &3191875354875818515 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 15556684501961880, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}

@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 5879037680446918807}
   - component: {fileID: 5225520074720733211}
   - component: {fileID: 1948763184158969742}
+  - component: {fileID: 633841568166014940}
   m_Layer: 5
   m_Name: '[Button] Close'
   m_TagString: Untagged
@@ -360,6 +361,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &633841568166014940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330392861301250932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &741455250730326705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2182,6 +2196,7 @@ GameObject:
   - component: {fileID: 2700335916006417157}
   - component: {fileID: 7815836011202880663}
   - component: {fileID: 2620481812958634954}
+  - component: {fileID: 1058920974898161328}
   m_Layer: 5
   m_Name: '[Button] Sfx'
   m_TagString: Untagged
@@ -2320,6 +2335,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &1058920974898161328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6456077087161169395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &6961782487782670067
 GameObject:
   m_ObjectHideFlags: 0
@@ -2408,6 +2436,7 @@ GameObject:
   - component: {fileID: 7305494698456672961}
   - component: {fileID: 342560750997133244}
   - component: {fileID: 3334759854454234332}
+  - component: {fileID: 6482166982667506970}
   m_Layer: 5
   m_Name: '[Button] Music'
   m_TagString: Untagged
@@ -2546,6 +2575,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &6482166982667506970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7143084200020558008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &7274334768788408967
 GameObject:
   m_ObjectHideFlags: 0

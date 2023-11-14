@@ -826,6 +826,7 @@ GameObject:
   - component: {fileID: 6517981325167579473}
   - component: {fileID: 9142198015414417748}
   - component: {fileID: 2967785926931700030}
+  - component: {fileID: 5422567538895246771}
   m_Layer: 5
   m_Name: '[Button] Rewarded Adv'
   m_TagString: Untagged
@@ -937,6 +938,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5422567538895246771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3072667626111032440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &3114075078345049136
 GameObject:
   m_ObjectHideFlags: 0
@@ -1944,6 +1958,7 @@ GameObject:
   - component: {fileID: 3538450817278432139}
   - component: {fileID: 3538450817278432136}
   - component: {fileID: 3538450817278432137}
+  - component: {fileID: 2186192653234074390}
   m_Layer: 5
   m_Name: '[Button] Retry'
   m_TagString: Untagged
@@ -2054,6 +2069,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2186192653234074390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3538450817278432143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &3538450817467601075
 GameObject:
   m_ObjectHideFlags: 0
@@ -2201,6 +2229,7 @@ GameObject:
   - component: {fileID: 8386399164365913126}
   - component: {fileID: 5275364514179169670}
   - component: {fileID: 6969750309483380993}
+  - component: {fileID: 5621968292401889235}
   m_Layer: 5
   m_Name: GameFailure_Vertical
   m_TagString: Untagged
@@ -2370,6 +2399,19 @@ MonoBehaviour:
   _heightWithoutExtraLife: 1100
   _btnAdv: {fileID: 2967785926931700030}
   _btnContinue: {fileID: 4617136721530039185}
+--- !u!114 &5621968292401889235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3538450817746907397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &3912399911247449668
 GameObject:
   m_ObjectHideFlags: 0
@@ -2591,6 +2633,7 @@ GameObject:
   - component: {fileID: 3866069088889652815}
   - component: {fileID: 4932939387961045087}
   - component: {fileID: 4617136721530039185}
+  - component: {fileID: 3565609695089018875}
   m_Layer: 5
   m_Name: '[Button] Continue'
   m_TagString: Untagged
@@ -2701,6 +2744,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3565609695089018875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5924685058691537400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &6359048952475631476
 GameObject:
   m_ObjectHideFlags: 0
@@ -3168,6 +3224,7 @@ GameObject:
   - component: {fileID: 7140248281827771222}
   - component: {fileID: 7933768162841177126}
   - component: {fileID: 3256722424889540489}
+  - component: {fileID: 8591379296171094896}
   m_Layer: 5
   m_Name: '[Button] Menu'
   m_TagString: Untagged
@@ -3278,6 +3335,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8591379296171094896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6724303422291987547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &6805248346392529956
 GameObject:
   m_ObjectHideFlags: 0

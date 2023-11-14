@@ -367,6 +367,7 @@ GameObject:
   - component: {fileID: 5274178185004719671}
   - component: {fileID: 5681289690953204509}
   - component: {fileID: 3874950581102642233}
+  - component: {fileID: 420948098292395784}
   m_Layer: 5
   m_Name: '[Button] Continue'
   m_TagString: Untagged
@@ -476,6 +477,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &420948098292395784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3015929345961847170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &3182094661743087230
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,6 +881,7 @@ GameObject:
   - component: {fileID: 1574442165412229443}
   - component: {fileID: 9118836432954754756}
   - component: {fileID: 4749472324842266448}
+  - component: {fileID: 3016207301877692190}
   m_Layer: 5
   m_Name: '[Button] Menu'
   m_TagString: Untagged
@@ -976,6 +991,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3016207301877692190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6394824363432445318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &6964865964315250649
 GameObject:
   m_ObjectHideFlags: 0
@@ -1624,9 +1652,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3429071288133622442, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       insertIndex: -1
       addedObject: {fileID: 214479714037804197}
+    - targetCorrespondingSourceObject: {fileID: 3429071288133622442, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6467163107626257581}
     - targetCorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3981970779589265896}
+    - targetCorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4957037159917253634}
   m_SourcePrefab: {fileID: 100100000, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
 --- !u!224 &1371797785766024067 stripped
 RectTransform:
@@ -1655,6 +1689,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &6467163107626257581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4709877085645329392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!1 &7461914475530001760 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 667748549116154938, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
@@ -1677,6 +1724,19 @@ MonoBehaviour:
   _config: {fileID: 11400000, guid: c3067e12b5441b94faccb43405ee2a36, type: 2}
   _isDebug: 0
   _debugTime01: 0
+--- !u!114 &4957037159917253634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7461914475530001760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 0}
 --- !u!114 &7997582403164505538 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 15556684501961880, guid: 1aaa92ba53c77734aaba881e60c80b32, type: 3}
