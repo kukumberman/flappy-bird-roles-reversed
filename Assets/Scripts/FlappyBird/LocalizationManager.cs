@@ -25,6 +25,8 @@ public sealed class LocalizationManager
             Dictionary<string, Dictionary<string, string>>
         >(json);
 
+        PreValidateMap();
+
         SetInitialLanguage();
     }
 
@@ -87,6 +89,33 @@ public sealed class LocalizationManager
             {
                 Debug.LogError("Failed to set intiial language");
             }
+        }
+    }
+
+    private void PreValidateMap()
+    {
+        var tempKeys = new List<string>();
+
+        foreach (var langAsKey in _languagesMap.Keys)
+        {
+            var languageMap = _languagesMap[langAsKey];
+
+            tempKeys.AddRange(languageMap.Keys);
+
+            foreach (var key in tempKeys)
+            {
+                var value = languageMap[key];
+                if (
+                    string.IsNullOrEmpty(value)
+                    || string.IsNullOrWhiteSpace(value)
+                    || value.Trim().Length == 0
+                )
+                {
+                    languageMap[key] = string.Empty;
+                }
+            }
+
+            tempKeys.Clear();
         }
     }
 }
