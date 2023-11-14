@@ -23319,6 +23319,7 @@ MonoBehaviour:
   - {fileID: 212006234}
   _injectableScriptableObjects:
   - {fileID: 11400000, guid: 0399f32a36b49a44c81d5795a4313657, type: 2}
+  - {fileID: 11400000, guid: 97f2441889b14a1489d7453d287d36fe, type: 2}
 --- !u!114 &1914212482
 MonoBehaviour:
   m_ObjectHideFlags: 0

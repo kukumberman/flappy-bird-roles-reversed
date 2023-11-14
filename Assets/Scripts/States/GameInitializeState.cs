@@ -45,6 +45,9 @@ namespace Project.States
         [Inject]
         private SpriteStorage _spriteStorage;
 
+        [Inject]
+        private AudioClipStorage _audioStorage;
+
         private ProjectGameConfig _config;
 
         public override void Initialize()
@@ -69,6 +72,7 @@ namespace Project.States
 
             var adblockManager = new AdblockManager();
             _spriteStorage.Initialize();
+            _audioStorage.Initialize();
 
             _context.Install(_game.ConfigAsScriptableObject);
             _context.Install(_config);

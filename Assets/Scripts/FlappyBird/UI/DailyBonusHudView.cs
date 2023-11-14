@@ -120,6 +120,12 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
     [Inject]
     private Timer _timer;
 
+    [Inject]
+    private AudioClipStorage _audioStorage;
+
+    [Inject]
+    private AudioManager _audioManager;
+
     private DailyBonusHudModel _viewModel;
 
     protected override void Show()
@@ -244,6 +250,12 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
         if (_dailyBonusManager.TryClaimReward(index))
         {
             UpdateAllItemModels();
+
+            PlaySound(true);
+        }
+        else
+        {
+            PlaySound(false);
         }
     }
 
@@ -264,5 +276,12 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
     {
         _viewModel.CountdownTimeText = PrettyTime();
         _viewModel.SetChanged();
+    }
+
+    private void PlaySound(bool success)
+    {
+        var key = success ? "daily_bonus_claim_success" : "daily_bonus_claim_not-yet";
+        var clip = _audioStorage.Get(key);
+        _audioManager.PlayOneShot(clip);
     }
 }
