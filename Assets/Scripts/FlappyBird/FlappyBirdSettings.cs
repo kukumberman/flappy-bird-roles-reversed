@@ -41,6 +41,8 @@ public sealed class BirdProperties
 [Serializable]
 public sealed class PipeProperties
 {
+    public int EasySpawnCount;
+    public float EasyVerticalGap;
     public float VerticalGap;
     public float HorizontalGap;
     public float HorizontalSpeed;

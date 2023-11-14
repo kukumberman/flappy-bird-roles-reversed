@@ -35,10 +35,13 @@ public sealed class PipeManager
 
     private BoundsManager _boundsManager;
 
+    private int _count;
+
     public List<PipeView> Pipes => _pipes;
 
     public void Initialize()
     {
+        _count = 0;
         _boundsManager = new BoundsManager(_gameView.Camera, 0);
         _boundsManager.CalculateBounds();
     }
@@ -164,7 +167,17 @@ public sealed class PipeManager
             _levelView.PipeParent.transform
         );
         pipe.RandomizeAngle();
-        pipe.SetVerticalGap(_gameConfig.GameSettings.Pipe.VerticalGap);
+
+        var pipeConfig = _gameConfig.GameSettings.Pipe;
+        var gap = pipeConfig.VerticalGap;
+        if (_count < pipeConfig.EasySpawnCount)
+        {
+            var t01 = (float)_count / pipeConfig.EasySpawnCount;
+            gap = Mathf.Lerp(pipeConfig.EasyVerticalGap, pipeConfig.VerticalGap, t01);
+            _count++;
+        }
+
+        pipe.SetVerticalGap(gap);
         pipe.DisplayAsGhost();
         _pipes.Add(pipe);
         OnPipeSpawned.SafeInvoke(pipe);

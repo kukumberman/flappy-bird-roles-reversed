@@ -32,6 +32,8 @@ MonoBehaviour:
       KnockbackForce: {x: -2, y: 5}
       RotationTweenDuration: 0.2
     Pipe:
+      EasySpawnCount: 10
+      EasyVerticalGap: 9
       VerticalGap: 4.6
       HorizontalGap: 5
       HorizontalSpeed: 5
