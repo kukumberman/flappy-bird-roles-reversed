@@ -6,6 +6,8 @@ namespace EasyIconMaker
 #if UNITY_EDITOR
     public class PreviewWindowDrawer
     {
+        private const string kDirectorySaveKey = "EasyIconMaker_Directory";
+
         public static PreviewScene PreviewSceneInstance { get; set; }
         private GUIStyle createButtonStyle;
         private GUIStyle greenFont;
@@ -19,6 +21,13 @@ namespace EasyIconMaker
         private Texture iconLight;
         private Texture iconBackground;
         private Texture iconFolder;
+
+        public PreviewWindowDrawer()
+        {
+            folderPathf = EditorPrefs.GetString(kDirectorySaveKey, "");
+
+            CheckDefaultFolderPathf();
+        }
 
         public void SetStylesAndImages()
         {
@@ -116,9 +125,22 @@ namespace EasyIconMaker
                 string newFolderPathf = EditorUtility.SaveFolderPanel("Export folder", folderPathf, "");
 
                 if (newFolderPathf.Length > 0)
-                    folderPathf = newFolderPathf + "/";
+                {
+                    folderPathf = newFolderPathf;
+
+                    SaveDirectoryPrefs();
+                }
             }
             EditorGUILayout.EndHorizontal();
+
+            EditorGUI.BeginChangeCheck();
+
+            folderPathf = EditorGUILayout.TextField("Save directory", folderPathf);
+
+            if (EditorGUI.EndChangeCheck())
+            {
+                SaveDirectoryPrefs();
+            }
 
             EditorGUILayout.Space();
 
@@ -128,7 +150,14 @@ namespace EasyIconMaker
         private void CheckDefaultFolderPathf()
         {
             if (folderPathf == "")
-                folderPathf = "Assets/Easy Icon Maker/";
+            {
+                folderPathf = Application.dataPath;
+            }
+        }
+
+        private void SaveDirectoryPrefs()
+        {
+            EditorPrefs.SetString(kDirectorySaveKey, folderPathf);
         }
 
 
@@ -139,7 +168,7 @@ namespace EasyIconMaker
         private float cameraPosY = PreviewSceneInstance.PreviewCamera.transform.localPosition.y;
         private float cameraPosZ = PreviewSceneInstance.PreviewCamera.transform.localPosition.z;
         private bool collapseCameraSettings = true;
-        private bool lookInCenter = true;
+        private bool lookInCenter = false;
 
         private void DrawCameraSettings(Rect r)
         {
@@ -218,6 +247,13 @@ namespace EasyIconMaker
         {
             if (Event.current.type == EventType.MouseDown)
             {
+                if (Event.current.button == 2)
+                {
+                    cameraPosX = 0;
+                    cameraPosY = 0;
+                    GUI.changed = true;
+                }
+
                 if (r.Contains(Event.current.mousePosition))
                     isMousDown = true;
             }
@@ -229,13 +265,29 @@ namespace EasyIconMaker
             {
                 if (isMousDown)
                 {
-                    cameraRotX = Mathf.Clamp(cameraRotX - Event.current.delta.y * 0.5f, -89, 89);
-                    cameraRotY = cameraRotY + Event.current.delta.x * 0.5f;
-                    if (cameraRotY > 360)
-                        cameraRotY -= 360;
-                    else if (cameraRotY < 0)
-                        cameraRotY += 360;
-                    GUI.changed = true;
+                    if (Event.current.button == 0)
+                    {
+                        var magnitude = 0.5f;
+                        cameraRotX = Mathf.Clamp(cameraRotX - Event.current.delta.y * magnitude, -89, 89);
+                        cameraRotY += Event.current.delta.x * magnitude;
+                        if (cameraRotY > 360)
+                            cameraRotY -= 360;
+                        else if (cameraRotY < 0)
+                            cameraRotY += 360;
+                        GUI.changed = true;
+                    }
+                    else if (Event.current.button == 1)
+                    {
+                        if (!lookInCenter)
+                        {
+                            var magnitude = 0.01f;
+                            cameraPosX += Event.current.delta.x * magnitude;
+                            cameraPosY += Event.current.delta.y * magnitude;
+                            cameraPosX = Mathf.Clamp(cameraPosX, -2, 2);
+                            cameraPosY = Mathf.Clamp(cameraPosY, -2, 2);
+                            GUI.changed = true;
+                        }
+                    }
                 }
             }
 

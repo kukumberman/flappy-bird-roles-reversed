@@ -38,7 +38,15 @@ namespace EasyIconMaker
         private void OnSelectionChange()
         {
             previewScene.InitInstance(Selection.activeGameObject);
-            window.Repaint();
+            if (window != null)
+            {
+                window.Repaint();
+            }
+            else
+            {
+                window = (PreviewWindow)GetWindow(typeof(PreviewWindow));
+                window.Repaint();
+            }
         }
 
 

@@ -12,9 +12,19 @@ namespace EasyIconMaker
             Texture2D preview = GetTexture(captureCamera, size, texBG); 
             if (folderPathf != null)
             {
-                string iconPath = folderPathf + name + ".png";
-                File.WriteAllBytes(iconPath, preview.EncodeToPNG()); 
-                AssetDatabase.ImportAsset(iconPath, ImportAssetOptions.ForceUpdate);
+                string iconPath = Path.Combine(folderPathf, name + ".png");
+                iconPath = iconPath.Replace("\\", "/");
+                File.WriteAllBytes(iconPath, preview.EncodeToPNG());
+
+                if (iconPath.StartsWith(Application.dataPath))
+                {
+                    var iconRelativePath = iconPath.Replace(Application.dataPath, "Assets");
+                    AssetDatabase.ImportAsset(iconRelativePath, ImportAssetOptions.ForceUpdate);
+
+                    TextureImporter importer = AssetImporter.GetAtPath(iconRelativePath) as TextureImporter;
+                    importer.textureType = TextureImporterType.Sprite;
+                    AssetDatabase.ImportAsset(iconRelativePath, ImportAssetOptions.ForceUpdate);
+                }
             }
 
             return preview;
@@ -23,15 +33,15 @@ namespace EasyIconMaker
 
         private static Texture2D GetTexture(Camera captureCamera, int size, Texture texBG)
         {
-            Texture2D texture = new Texture2D(size, size);
+            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
 
             RenderTexture oldTexture = captureCamera.targetTexture;
-            RenderTexture targetTexture = RenderTexture.GetTemporary(size, size, 16, RenderTextureFormat.ARGB32);
+            RenderTexture targetTexture = RenderTexture.GetTemporary(size, size, 32, RenderTextureFormat.ARGB32);
 
             if (texBG != null)
                 Graphics.Blit(texBG, targetTexture);
 
-            captureCamera.rect = new Rect(new Vector2(0, 0), new Vector2(256, 256));
+            captureCamera.rect = new Rect(new Vector2(0, 0), new Vector2(1, 1));
             captureCamera.targetTexture = targetTexture;
             captureCamera.forceIntoRenderTexture = true;
             captureCamera.Render();

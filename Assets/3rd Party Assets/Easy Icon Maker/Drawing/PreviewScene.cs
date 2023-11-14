@@ -40,7 +40,7 @@ namespace EasyIconMaker
             PreviewCamera.transform.SetParent(CameraContainer.transform);
 
             PreviewCamera.cameraType = CameraType.Preview;
-            PreviewCamera.clearFlags = CameraClearFlags.SolidColor;
+            PreviewCamera.clearFlags = CameraClearFlags.Nothing;
             PreviewCamera.backgroundColor = Color.white;
             PreviewCamera.fieldOfView = 30.0f;
             PreviewCamera.transform.localPosition = new Vector3(0, 0, 4);
