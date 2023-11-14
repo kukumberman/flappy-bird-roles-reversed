@@ -149,14 +149,29 @@ public sealed class PipeManager
         return pipe;
     }
 
-    public PipeView SpawnPipeOutsideScreen()
+    public PipeView SpawnPipeOutsideScreenWithDefaultGap()
     {
         var position = GetPositionOutsideScreen();
-        var pipe = SpawnPipeAt(position);
+        var gap = _gameConfig.GameSettings.Pipe.VerticalGap;
+        var pipe = SpawnPipeAt(position, gap);
         return pipe;
     }
 
     private PipeView SpawnPipeAt(Vector3 position)
+    {
+        var pipeConfig = _gameConfig.GameSettings.Pipe;
+        var gap = pipeConfig.VerticalGap;
+        if (_count < pipeConfig.EasySpawnCount)
+        {
+            var t01 = (float)_count / pipeConfig.EasySpawnCount;
+            gap = Mathf.Lerp(pipeConfig.EasyVerticalGap, pipeConfig.VerticalGap, t01);
+            _count++;
+        }
+
+        return SpawnPipeAt(position, gap);
+    }
+
+    private PipeView SpawnPipeAt(Vector3 position, float gap)
     {
         var randomIndex = Random.Range(0, _levelView.PipePrefabs.Count);
         var pipePrefab = _levelView.PipePrefabs[randomIndex];
@@ -167,15 +182,6 @@ public sealed class PipeManager
             _levelView.PipeParent.transform
         );
         pipe.RandomizeAngle();
-
-        var pipeConfig = _gameConfig.GameSettings.Pipe;
-        var gap = pipeConfig.VerticalGap;
-        if (_count < pipeConfig.EasySpawnCount)
-        {
-            var t01 = (float)_count / pipeConfig.EasySpawnCount;
-            gap = Mathf.Lerp(pipeConfig.EasyVerticalGap, pipeConfig.VerticalGap, t01);
-            _count++;
-        }
 
         pipe.SetVerticalGap(gap);
         pipe.DisplayAsGhost();

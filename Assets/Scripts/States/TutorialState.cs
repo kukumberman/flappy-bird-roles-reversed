@@ -364,7 +364,7 @@ namespace Project.States
                 _tutorialHud.Hud.PlayInDirection(direction);
             };
 
-            _pipeManager.SpawnPipeOutsideScreen();
+            _pipeManager.SpawnPipeOutsideScreenWithDefaultGap();
             PipeSetHeight(TOP);
 
             yield return WaitUntil_BirdIsNearPipe();
@@ -417,7 +417,7 @@ namespace Project.States
                 _tutorialHud.Hud.PlayInDirection(direction);
             };
 
-            _pipeManager.SpawnPipeOutsideScreen();
+            _pipeManager.SpawnPipeOutsideScreenWithDefaultGap();
             PipeSetHeight(BOTTOM);
 
             yield return WaitUntil_BirdIsNearPipe();
