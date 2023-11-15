@@ -112,7 +112,14 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
 
     private void ButtonCloseClickHandler()
     {
-        OnCloseButtonClicked.SafeInvoke();
+        if (_popupAnimated != null)
+        {
+            _popupAnimated.DoHideAnimation(OnCloseButtonClicked);
+        }
+        else
+        {
+            OnCloseButtonClicked.SafeInvoke();
+        }
     }
 
     private void Item_OnButtonClicked(int index)

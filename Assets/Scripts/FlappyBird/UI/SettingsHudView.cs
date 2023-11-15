@@ -136,7 +136,14 @@ public sealed class SettingsHudView : BaseHudWithModel<SettingsHudModel>
 
     private void ButtonCloseClickHandler()
     {
-        OnCloseButtonClicked.SafeInvoke();
+        if (_popupAnimated != null)
+        {
+            _popupAnimated.DoHideAnimation(OnCloseButtonClicked);
+        }
+        else
+        {
+            OnCloseButtonClicked.SafeInvoke();
+        }
     }
 
     private void SliderSensitivityOnChanged(float value)

@@ -71,7 +71,14 @@ public sealed class SupportUsHudView : BaseHudWithModel<SupportUsModel>
 
     private void ButtonCloseClickHandler()
     {
-        OnCloseButtonClicked.SafeInvoke();
+        if (_popupAnimated != null)
+        {
+            _popupAnimated.DoHideAnimation(OnCloseButtonClicked);
+        }
+        else
+        {
+            OnCloseButtonClicked.SafeInvoke();
+        }
     }
 
     private void ButtonPurchaseClickHandler()
