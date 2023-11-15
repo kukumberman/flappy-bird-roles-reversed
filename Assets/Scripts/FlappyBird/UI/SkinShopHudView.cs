@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Core;
 using Game.Core.UI;
+using Game.Managers;
 using Game.UI.Hud;
 using Injection;
 using Project;
@@ -151,9 +152,14 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     [Inject]
     private LocalizationManager _localizationManager;
 
+    [Inject]
+    private HudManager _hudManager;
+
     private SkinShopHudModel _viewModel;
 
     private SkinSlotType _selectedSlotType;
+
+    private SkinShopConfirmPopupHudMediator _confirmHud;
 
     protected override void Show()
     {
@@ -270,6 +276,39 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     }
 
     private void View_OnSkinPurchaseButtonClicked(string id)
+    {
+        var skin = _skinManager.GetSkinById(id);
+
+        if (skin == null)
+        {
+            return;
+        }
+
+        _confirmHud = new SkinShopConfirmPopupHudMediator(skin);
+        _hudManager.ShowAdditional(_confirmHud);
+
+        _confirmHud.OnConfirmed += ConfirmHud_OnConfirmed;
+        _confirmHud.OnClose += ConfirmHud_OnClose;
+    }
+
+    private void ConfirmHud_OnConfirmed(bool confirmed)
+    {
+        if (confirmed)
+        {
+            ProcessPurchase(_confirmHud.SkinId);
+        }
+    }
+
+    private void ConfirmHud_OnClose()
+    {
+        _confirmHud.OnConfirmed -= ConfirmHud_OnConfirmed;
+        _confirmHud.OnClose -= ConfirmHud_OnClose;
+        _confirmHud = null;
+
+        _hudManager.HideAdditional<SkinShopConfirmPopupHudMediator>();
+    }
+
+    private void ProcessPurchase(string id)
     {
         if (_skinManager.TryPurchaseSkin(id))
         {
