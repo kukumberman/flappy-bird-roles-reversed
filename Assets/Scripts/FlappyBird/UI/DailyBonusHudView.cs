@@ -47,9 +47,20 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
     [SerializeField]
     private DailyBonusItemView[] _items;
 
+    [SerializeField]
+    private PopupHudViewAnimated _popupAnimated;
+
+    [SerializeField]
+    private DailyBonusHudViewAnimated _viewAnimated;
+
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
+
+        if (_popupAnimated != null)
+        {
+            _popupAnimated.DoAnimation();
+        }
     }
 
     protected override void OnDisable()
@@ -76,6 +87,12 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
         {
             _items[i].Model = model.ItemModels[i];
             _items[i].OnButtonClicked += Item_OnButtonClicked;
+        }
+
+        if (_viewAnimated != null && _viewAnimated.enabled)
+        {
+            _viewAnimated.InitializeElements(_items);
+            _viewAnimated.DoAnimation();
         }
     }
 

@@ -25,6 +25,9 @@ public sealed class DailyBonusItemView : BehaviourWithModel<DailyBonusItemModel>
     public event Action<int> OnButtonClicked;
 
     [SerializeField]
+    private CanvasGroup _canvasGroup;
+
+    [SerializeField]
     private Button _btn;
 
     [SerializeField]
@@ -67,6 +70,12 @@ public sealed class DailyBonusItemView : BehaviourWithModel<DailyBonusItemModel>
         _contentCollected.SetActive(model.IsCollected);
         _contentPopup.SetActive(model.IsPopupActive);
         _contentAvailable.SetActive(model.IsPopupActive);
+    }
+
+    public void SetAlpha(float value01)
+    {
+        _canvasGroup.blocksRaycasts = value01 >= 1;
+        _canvasGroup.alpha = value01;
     }
 
     private void ButtonClickHandler()
