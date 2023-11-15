@@ -39,6 +39,8 @@ public sealed class SkinManager
                 }
             }
         }
+
+        PrevalidateSlots();
     }
 
     public void Save()
@@ -178,6 +180,24 @@ public sealed class SkinManager
         if (_headSkins == null)
         {
             _headSkins = new List<SkinScriptableObject>(_config.HeadSkins);
+        }
+    }
+
+    private void PrevalidateSlots()
+    {
+        if (!IsSkinUnlocked(_gameModel.EyesSkin))
+        {
+            _gameModel.EyesSkin = null;
+        }
+
+        if (!IsSkinUnlocked(_gameModel.FaceSkin))
+        {
+            _gameModel.FaceSkin = null;
+        }
+
+        if (!IsSkinUnlocked(_gameModel.HeadSkin))
+        {
+            _gameModel.HeadSkin = null;
         }
     }
 }
