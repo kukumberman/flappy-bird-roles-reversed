@@ -30,6 +30,9 @@
         _ShnIntense ("Intensity", Range(0,1)) = 0
         _ShnRange ("Range", Range(0,1)) = 0.15
         _ShnSmooth ("Smoothness", Range(0,1)) = 0
+
+        [Header(Custom)]
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Int) = 0
     }
 
     SubShader
@@ -39,6 +42,7 @@
         {
             Name "DirectLight"
             LOD 80
+            Cull [_Cull]
 
             CGPROGRAM
             #pragma vertex vert
