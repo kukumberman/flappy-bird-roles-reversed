@@ -29,3 +29,5 @@ MonoBehaviour:
     Value: {fileID: 21300000, guid: 40091629108ee184dbad0a30fa5ce251, type: 3}
   - Key: flag_French
     Value: {fileID: 21300000, guid: d21f752e7cf9f0f4bb14f0d960489ccf, type: 3}
+  - Key: flag_Italian
+    Value: {fileID: 21300000, guid: 704e84dd3d13eac4ea086636858c872c, type: 3}
