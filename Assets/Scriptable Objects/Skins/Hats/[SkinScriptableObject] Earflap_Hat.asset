@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Earflap_Hat
   Sprite: {fileID: 21300000, guid: 93a2e30de62f67041a505a69575856cf, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 49a556e0f3544a647995e3aff2f5b795, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

@@ -6,5 +6,5 @@ public sealed class SkinScriptableObject : ScriptableObject
     public string Id;
     public Sprite Sprite;
     public GameObject Prefab;
-    public int Price;
+    public CurrencyItem Price;
 }

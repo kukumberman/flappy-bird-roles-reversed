@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Police_Cap
   Sprite: {fileID: 21300000, guid: ccfc26b9840a9a840b85c0b5d6c94798, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 1d977809112bf8441b03a4b24c6cf766, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

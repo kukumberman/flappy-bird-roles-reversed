@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Ninja_Turtle_Blue
   Sprite: {fileID: 21300000, guid: 81804c682753dbe45a1f7a087af5dc6d, type: 3}
   Prefab: {fileID: 919132149155446097, guid: ca242d6ae9df45a4f971a195864fd733, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

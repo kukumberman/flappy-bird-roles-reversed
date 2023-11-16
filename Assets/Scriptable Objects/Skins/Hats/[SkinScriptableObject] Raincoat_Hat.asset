@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Raincoat_Hat
   Sprite: {fileID: 21300000, guid: 534cab7ac5e3a8c489466d7f5430352d, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 2ae28750071039b4399e95563fc677be, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

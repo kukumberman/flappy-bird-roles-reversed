@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: DailyBonusRewardCurrencyGold_50
   m_EditorClassIdentifier: 
   _sprite: {fileID: -2899383813927175717, guid: 7469c383ab40a424fabac59c737a23e8, type: 3}
-  _amount: 50
+  _currency:
+    Type: 0
+    _amount: 50

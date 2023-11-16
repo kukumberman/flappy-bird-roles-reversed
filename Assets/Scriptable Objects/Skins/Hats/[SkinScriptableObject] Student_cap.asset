@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Student_cap
   Sprite: {fileID: 21300000, guid: 5be8427692da58a43b0a337f658bb7e1, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 5d879ded14f42dc43a9bc6cde02f0730, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

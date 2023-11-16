@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Cucumber_on_eyes
   Sprite: {fileID: 21300000, guid: 6ecf261d84617a84c9a8a0dd494ce3b9, type: 3}
   Prefab: {fileID: 919132149155446097, guid: a75fe9b275f21bd4d9aaee133284463e, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

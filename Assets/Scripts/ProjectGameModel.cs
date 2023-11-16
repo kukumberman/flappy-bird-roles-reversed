@@ -17,7 +17,7 @@ namespace Project
         public bool SkipTutorial;
         public bool TutorialCompleted;
         public bool HasAdblocker;
-        public int Coins;
+        public CurrencyWallet Wallet;
         public float Sensitivity01;
         public bool SkinPreviewAutoRotate;
         public string FaceSkin;
@@ -48,7 +48,7 @@ namespace Project
             SkipTutorial = false;
             TutorialCompleted = false;
             HasAdblocker = false;
-            Coins = 0;
+            Wallet = new CurrencyWallet();
             Sensitivity01 = 0.5f;
             UnlockedSkins = new List<string>();
         }

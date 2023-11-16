@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Dipper's Cap
   Sprite: {fileID: 21300000, guid: b71631de0885a6f48addfa8b031ff717, type: 3}
   Prefab: {fileID: 919132149155446097, guid: e06fe7e4c33179c4e815a2600a511031, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

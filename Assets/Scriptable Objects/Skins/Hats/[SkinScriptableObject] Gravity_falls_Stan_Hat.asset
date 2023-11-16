@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Gravity_falls_Stan_Hat
   Sprite: {fileID: 21300000, guid: 835cdb91071bd444db7eb82f0dd8661c, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 6bacf2ed7fe5f034a8644bf4696bacbf, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

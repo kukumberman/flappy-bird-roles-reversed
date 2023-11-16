@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Circle_glasses_01
   Sprite: {fileID: 21300000, guid: f1bfd33d373177e4397f228020d3c010, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 73d9d2738be2fde45987c989654be6fb, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 200

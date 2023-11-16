@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Canned_tuna_hat
   Sprite: {fileID: 21300000, guid: 2f9f1686848649546b24a64447a05cff, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 7c631441b8ab84441be9f80c99fc30ed, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

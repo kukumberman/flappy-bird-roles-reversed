@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Medecine_mask_02
   Sprite: {fileID: 21300000, guid: 3be9f9c36ca0a5246b3393587272b7f8, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 2f00da47c3c5a214f839dc5a41fee6ea, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

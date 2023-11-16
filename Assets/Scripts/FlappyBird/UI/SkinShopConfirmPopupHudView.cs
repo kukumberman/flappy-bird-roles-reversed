@@ -17,7 +17,8 @@ public sealed class SkinShopConfirmPopupModel : Observable
     }
 
     public Sprite Sprite;
-    public int Price;
+    public int PriceAmount;
+    public CurrencyType PriceType;
     public Localization I18N;
 }
 
@@ -72,7 +73,7 @@ public sealed class SkinShopConfirmPopupHudView : BaseHudWithModel<SkinShopConfi
         _txtQuestion.text = model.I18N.Question;
         _txtYes.text = model.I18N.Yes;
         _txtNo.text = model.I18N.No;
-        _txtPrice.text = $"{model.Price}";
+        _txtPrice.text = CurrencyManager.PrettyString(model.PriceType, model.PriceAmount);
         _imgSkin.sprite = model.Sprite;
     }
 
@@ -133,7 +134,8 @@ public sealed class SkinShopConfirmPopupHudMediator : Mediator<SkinShopConfirmPo
         _viewModel = new SkinShopConfirmPopupModel
         {
             Sprite = _skin.Sprite,
-            Price = _skin.Price,
+            PriceAmount = _skin.Price.Amount,
+            PriceType = _skin.Price.Type,
             I18N = new SkinShopConfirmPopupModel.Localization(),
         };
 

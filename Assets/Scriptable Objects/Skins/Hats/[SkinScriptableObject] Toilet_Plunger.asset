@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Toilet_Plunger
   Sprite: {fileID: 21300000, guid: f01f53ac6f0a2434ba24dc24bd800e79, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 05bf5b203fc015041a7f5e1947632bc5, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

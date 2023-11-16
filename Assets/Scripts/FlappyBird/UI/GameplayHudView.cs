@@ -122,12 +122,13 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     {
         _view.OnPauseButtonClicked += View_OnPauseButtonClicked;
         _scoreManager.OnScoreChanged += ScoreManager_OnScoreChanged;
-        _currencyManager.OnCollectedCoinsChanged += CurrencyManager_OnCollectedCoinsChanged;
+        _currencyManager.GetCollectedCurrency(CurrencyType.Coins).OnAmountChanged +=
+            CurrencyManager_OnCollectedCoinsChanged;
 
         _viewModel = new GameplayHudModel
         {
             Score = _scoreManager.Score,
-            Coins = _currencyManager.CollectedCoins,
+            Coins = _currencyManager.GetCollectedCurrency(CurrencyType.Coins).Amount,
         };
 
         _view.Model = _viewModel;
@@ -137,7 +138,8 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     {
         _view.OnPauseButtonClicked -= View_OnPauseButtonClicked;
         _scoreManager.OnScoreChanged -= ScoreManager_OnScoreChanged;
-        _currencyManager.OnCollectedCoinsChanged -= CurrencyManager_OnCollectedCoinsChanged;
+        _currencyManager.GetCollectedCurrency(CurrencyType.Coins).OnAmountChanged -=
+            CurrencyManager_OnCollectedCoinsChanged;
     }
 
     public void DoWhiteAnimation()
@@ -151,9 +153,9 @@ public sealed class GameplayHudMediator : Mediator<GameplayHudView>
         _viewModel.SetChanged();
     }
 
-    private void CurrencyManager_OnCollectedCoinsChanged()
+    private void CurrencyManager_OnCollectedCoinsChanged(CurrencyItem item)
     {
-        _viewModel.Coins = _currencyManager.CollectedCoins;
+        _viewModel.Coins = item.Amount;
         _viewModel.SetChanged();
     }
 

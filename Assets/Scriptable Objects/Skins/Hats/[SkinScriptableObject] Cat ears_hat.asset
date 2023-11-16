@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Cat ears_hat
   Sprite: {fileID: 21300000, guid: b03c53fe8bf65254e91c1dfa66bf9a53, type: 3}
   Prefab: {fileID: 919132149155446097, guid: eae009f817ca33746a8e1ff89cf3c9f4, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

@@ -242,7 +242,7 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
                 _allowContinue
                 && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
-            Coins = _currencyManager.CollectedCoins,
+            Coins = _currencyManager.GetCollectedCurrency(CurrencyType.Coins).Amount,
             I18N = new GameFailureHudModel.Localization(),
         };
 

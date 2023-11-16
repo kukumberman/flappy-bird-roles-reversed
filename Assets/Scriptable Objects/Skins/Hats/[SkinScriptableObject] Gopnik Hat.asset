@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Gopnik Hat
   Sprite: {fileID: 21300000, guid: 6447829f1a7894148b3bd42db7029a57, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 70aed3701cd765b4da5aa65fe18b4826, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

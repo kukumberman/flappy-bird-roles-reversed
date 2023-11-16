@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Balaklava_pink
   Sprite: {fileID: 21300000, guid: 679ff526bd60a184dace6bc76787351a, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 95a024d45bbf84547bc3d9f2134f2f1d, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

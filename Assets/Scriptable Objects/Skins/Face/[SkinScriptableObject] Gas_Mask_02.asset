@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Gas_Mask_02
   Sprite: {fileID: 21300000, guid: 5b9a19ba029c6d6459bdb43b6033056b, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 0a9dda06f1ad8f44a87ed7a33b264401, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Chees_hat
   Sprite: {fileID: 21300000, guid: cbc0a0c5bb684f74199a4a652a7a1db7, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 06c06d6bb899f3c41a5548981894783c, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

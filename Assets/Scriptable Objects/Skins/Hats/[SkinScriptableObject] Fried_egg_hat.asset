@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Fried_egg_hat
   Sprite: {fileID: 21300000, guid: 5c6dddd5d4162ac43a53aff0c5987c54, type: 3}
   Prefab: {fileID: 919132149155446097, guid: eefdfa315526a3a4a98b97c99b7389ef, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

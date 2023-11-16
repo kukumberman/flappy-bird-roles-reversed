@@ -1,41 +1,58 @@
 using System;
+using System.Linq;
 using Injection;
 using Project;
 
 public sealed class CurrencyManager
 {
-    public event Action OnTotalCoinsChanged;
-    public event Action OnCollectedCoinsChanged;
+    public static readonly CurrencyType[] DefinedCurrencies = Enum.GetValues(typeof(CurrencyType))
+        .Cast<CurrencyType>()
+        .ToArray();
 
     [Inject]
     private ProjectGameModel _gameModel;
 
-    private int _collectedCoins;
+    private CurrencyWallet _gameplayWallet;
 
-    public int TotalCoins
+    public CurrencyManager()
     {
-        get => _gameModel.Coins;
-        set
+        ResetCollectedCurrency();
+    }
+
+    public void ResetCollectedCurrency()
+    {
+        _gameplayWallet = new();
+    }
+
+    public CurrencyItem GetCurrency(CurrencyType type)
+    {
+        if (_gameModel.Wallet == null)
         {
-            if (_gameModel.Coins != value)
-            {
-                _gameModel.Coins = value;
-                _gameModel.Save();
-                OnTotalCoinsChanged.SafeInvoke();
-            }
+            _gameModel.Wallet = new CurrencyWallet();
+        }
+
+        return _gameModel.Wallet.GetCurrency(type);
+    }
+
+    public CurrencyItem GetCollectedCurrency(CurrencyType type)
+    {
+        return _gameplayWallet.GetCurrency(type);
+    }
+
+    public void TransferCollectedCurrencyToStash()
+    {
+        for (int i = 0; i < DefinedCurrencies.Length; i++)
+        {
+            var type = DefinedCurrencies[i];
+            var first = GetCurrency(type);
+            var second = GetCollectedCurrency(type);
+            first.Amount += second.Amount;
+            second.SetValueWithoutNotify(0);
         }
     }
 
-    public int CollectedCoins
+    public static string PrettyString(CurrencyType type, int amount)
     {
-        get => _collectedCoins;
-        set
-        {
-            if (_collectedCoins != value)
-            {
-                _collectedCoins = value;
-                OnCollectedCoinsChanged.SafeInvoke();
-            }
-        }
+        return string.Format("<sprite name=\"{0}\"> {1}", type.ToString(), amount);
     }
 }

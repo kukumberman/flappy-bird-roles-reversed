@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Clown_Nose
   Sprite: {fileID: 21300000, guid: f6d3db6d764c37a4a8f02575796f46c8, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 08a7aed00841c7541979edd30924ee18, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

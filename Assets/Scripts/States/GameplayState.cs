@@ -98,7 +98,7 @@ namespace Project.States
             _timer.TICK += Timer_TICK;
 
             _scoreManager.Score = 0;
-            _currencyManager.CollectedCoins = 0;
+            _currencyManager.ResetCollectedCurrency();
 
             _cakeManager.Initialize();
             _pipeManager.Initialize();
@@ -258,13 +258,14 @@ namespace Project.States
 
                 _gameplayHud.DoWhiteAnimation();
 
-                _currencyManager.TotalCoins += _currencyManager.CollectedCoins;
+                _currencyManager.TransferCollectedCurrencyToStash();
             }
             else if (collisionType == CollisionType.Coin)
             {
+                // todo: not only coins
                 _levelView.AudioCoin.PlayRandomSound();
                 var coinView = obstacle.GetComponent<CoinView>();
-                _currencyManager.CollectedCoins += coinView.Amount;
+                _currencyManager.GetCollectedCurrency(CurrencyType.Coins).Amount += coinView.Amount;
                 _coinManager.RemoveCoin(coinView);
             }
         }

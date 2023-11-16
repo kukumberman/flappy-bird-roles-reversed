@@ -270,7 +270,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
-        _currencyManager.OnTotalCoinsChanged += CurrencyManager_OnTotalCoinsChanged;
+        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged +=
+            CurrencyManager_OnTotalCoinsChanged;
 
         _settingsManager.OnSfxStateChanged += SettingsManager_OnSfxStateChanged;
         _settingsManager.OnMusicStateChanged += SettingsManager_OnMusicStateChanged;
@@ -289,7 +290,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
-            Coins = _currencyManager.TotalCoins,
+            Coins = _currencyManager.GetCurrency(CurrencyType.Coins).Amount,
             IsDailyBonusAvailable = !_dailyBonusManager.IsTodayRewardClaimed(),
             I18N = new MenuHudModel.Localization(),
         };
@@ -313,7 +314,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
-        _currencyManager.OnTotalCoinsChanged -= CurrencyManager_OnTotalCoinsChanged;
+        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged -=
+            CurrencyManager_OnTotalCoinsChanged;
 
         _settingsManager.OnSfxStateChanged -= SettingsManager_OnSfxStateChanged;
         _settingsManager.OnMusicStateChanged -= SettingsManager_OnMusicStateChanged;
@@ -333,9 +335,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _viewModel.I18N.SkipTutorial = _localizationManager.GetValue("menu_skip_tutorial");
     }
 
-    private void CurrencyManager_OnTotalCoinsChanged()
+    private void CurrencyManager_OnTotalCoinsChanged(CurrencyItem item)
     {
-        _viewModel.Coins = _currencyManager.TotalCoins;
+        _viewModel.Coins = item.Amount;
         _viewModel.SetChanged();
     }
 

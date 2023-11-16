@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Helloween_Pumpkin
   Sprite: {fileID: 21300000, guid: d528ca14d81d8a04bb93fc4b4dbc5d52, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 1c99e37dd82bc3e49a5dd978e695ba8b, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

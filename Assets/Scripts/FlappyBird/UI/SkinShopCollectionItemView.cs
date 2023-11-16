@@ -7,7 +7,8 @@ using Text = TMPro.TextMeshProUGUI;
 public sealed class SkinShopCollectionItemModel : Observable
 {
     public string Id;
-    public int Price;
+    public int PriceAmount;
+    public CurrencyType PriceType;
     public bool IsUnlocked;
     public bool IsEnoughMoney;
     public Sprite Sprite;
@@ -57,7 +58,7 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
         {
             _txtId.text = model.Id;
         }
-        _txtPrice.text = $"{model.Price}";
+        _txtPrice.text = CurrencyManager.PrettyString(model.PriceType, model.PriceAmount);
         _txtPrice.color = model.IsEnoughMoney ? Color.black : Color.red;
         _btnPurchase.gameObject.SetActive(!model.IsUnlocked);
         _img.sprite = model.Sprite;

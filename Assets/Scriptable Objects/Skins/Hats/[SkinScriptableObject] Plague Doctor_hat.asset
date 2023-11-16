@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Plague Doctor_hat
   Sprite: {fileID: 21300000, guid: bfe2779a1903ded4c8af565a45f1225e, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 5035b5777e8184a43aeaea585d7c910b, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

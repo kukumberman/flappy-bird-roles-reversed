@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Balaklava Black
   Sprite: {fileID: 21300000, guid: ff76b0ecae0c42647bb12307941f3e28, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 582e116322006ec45ad4dfcd0ba8f66a, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

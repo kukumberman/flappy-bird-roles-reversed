@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Clown_hair
   Sprite: {fileID: 21300000, guid: a4aac4069cac6524aaa1ad4a8ef4b37f, type: 3}
   Prefab: {fileID: 919132149155446097, guid: c4743ebe2ee41e64194a3e264d609c58, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

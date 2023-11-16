@@ -96,7 +96,7 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 
     protected override void OnModelChanged(SkinShopHudModel model)
     {
-        _txtCoins.text = $"{model.Coins}";
+        _txtCoins.text = CurrencyManager.PrettyString(CurrencyType.Coins, model.Coins);
         _toggleAutoRotate.SetIsOnWithoutNotify(model.AutoRotate);
 
         _draggablePreview.AutoRotate = model.AutoRotate;
@@ -169,12 +169,13 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.OnSkinMainButtonClicked += View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked += View_OnSkinPurchaseButtonClicked;
 
-        _currencyManager.OnTotalCoinsChanged += CurrencyManager_OnTotalCoinsChanged;
+        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged +=
+            CurrencyManager_OnTotalCoinsChanged;
 
         _viewModel = new SkinShopHudModel()
         {
             AutoRotate = _gameModel.SkinPreviewAutoRotate,
-            Coins = _currencyManager.TotalCoins,
+            Coins = _currencyManager.GetCurrency(CurrencyType.Coins).Amount,
             CollectionModel = new SkinShopCollectionModel()
             {
                 Items = new List<SkinShopCollectionItemModel>(),
@@ -203,7 +204,8 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.OnSkinMainButtonClicked -= View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked -= View_OnSkinPurchaseButtonClicked;
 
-        _currencyManager.OnTotalCoinsChanged -= CurrencyManager_OnTotalCoinsChanged;
+        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged -=
+            CurrencyManager_OnTotalCoinsChanged;
 
         // Dima: ok to apply here?
         _skinManager.ApplySkin(_levelView.GameplayPreview);
@@ -226,13 +228,16 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
         for (int i = 0, length = skins.Count; i < length; i++)
         {
+            var skin = skins[i];
+
             var skinModel = new SkinShopCollectionItemModel
             {
-                Id = skins[i].Id,
-                Price = skins[i].Price,
-                IsUnlocked = _skinManager.IsSkinUnlocked(skins[i].Id),
-                IsEnoughMoney = _currencyManager.TotalCoins >= skins[i].Price,
-                Sprite = skins[i].Sprite,
+                Id = skin.Id,
+                PriceAmount = skin.Price.Amount,
+                PriceType = skin.Price.Type,
+                IsUnlocked = _skinManager.IsSkinUnlocked(skin.Id),
+                IsEnoughMoney = EnoughMoney(skin),
+                Sprite = skin.Sprite,
             };
 
             _viewModel.CollectionModel.Items.Add(skinModel);
@@ -284,6 +289,12 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
             return;
         }
 
+        if (!EnoughMoney(skin))
+        {
+            // todo: play sound
+            return;
+        }
+
         _confirmHud = new SkinShopConfirmPopupHudMediator(skin);
         _hudManager.ShowAdditional(_confirmHud);
 
@@ -326,14 +337,19 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         }
     }
 
-    private void CurrencyManager_OnTotalCoinsChanged()
+    private void CurrencyManager_OnTotalCoinsChanged(CurrencyItem item)
     {
-        _viewModel.Coins = _currencyManager.TotalCoins;
+        _viewModel.Coins = item.Amount;
         _viewModel.SetChanged();
     }
 
     private void ResetSkinPreview()
     {
         _skinManager.ApplySkin(_levelView.ShopPreview);
+    }
+
+    private bool EnoughMoney(SkinScriptableObject skin)
+    {
+        return _currencyManager.GetCurrency(skin.Price.Type).Amount >= skin.Price.Amount;
     }
 }

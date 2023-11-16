@@ -15,4 +15,6 @@ MonoBehaviour:
   Id: Mustache_02
   Sprite: {fileID: 21300000, guid: 72ac2cb77cebc0d4cb09dec1151dd89e, type: 3}
   Prefab: {fileID: 919132149155446097, guid: 54b515a26a3f3a444aa90410f0db794b, type: 3}
-  Price: 100
+  Price:
+    Type: 0
+    _amount: 100

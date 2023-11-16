@@ -29,7 +29,7 @@ public sealed class SkinManager
 
         for (int i = 0, length = _allSkins.Count; i < length; i++)
         {
-            if (_allSkins[i].Price <= 0)
+            if (_allSkins[i].Price.Amount <= 0)
             {
                 var id = _allSkins[i].Id;
 
@@ -62,10 +62,12 @@ public sealed class SkinManager
             return false;
         }
 
-        if (_currencyManager.TotalCoins >= skin.Price)
+        var userCurrency = _currencyManager.GetCurrency(skin.Price.Type);
+
+        if (userCurrency.Amount >= skin.Price.Amount)
         {
             _gameModel.UnlockedSkins.Add(skin.Id);
-            _currencyManager.TotalCoins -= skin.Price;
+            userCurrency.Amount -= skin.Price.Amount;
 
             var slot = GetSkinSlot(skin);
             SetSelectedSkin(skin.Id, slot);
