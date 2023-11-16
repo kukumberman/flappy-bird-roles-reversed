@@ -46,7 +46,7 @@ MonoBehaviour:
       MinSensitivity: 1
       MaxSensitivity: 3
       AudioEnabledByDefault: 1
-      UseSecuredSave: 1
+      UseSecuredSave: 0
     Credits:
       Entries:
       - Title: Game Designer

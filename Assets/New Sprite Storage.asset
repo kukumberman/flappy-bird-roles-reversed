@@ -31,3 +31,5 @@ MonoBehaviour:
     Value: {fileID: 21300000, guid: d21f752e7cf9f0f4bb14f0d960489ccf, type: 3}
   - Key: flag_Italian
     Value: {fileID: 21300000, guid: 704e84dd3d13eac4ea086636858c872c, type: 3}
+  - Key: flag_Belarusian
+    Value: {fileID: 21300000, guid: ebfa8bb0b89de7f4db397689b8194d78, type: 3}

@@ -98,15 +98,15 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 128
       m_Height: 128
-      m_HorizontalBearingX: -16
-      m_HorizontalBearingY: 112
+      m_HorizontalBearingX: 7.5
+      m_HorizontalBearingY: 90
       m_HorizontalAdvance: 128
     m_GlyphRect:
       m_X: 0
       m_Y: 0
       m_Width: 128
       m_Height: 128
-    m_Scale: 1
+    m_Scale: 2
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
     sprite: {fileID: 1881732308, guid: 88ebf9302789046438bde56849eabec0, type: 3}
@@ -114,15 +114,15 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 128
       m_Height: 128
-      m_HorizontalBearingX: -16
-      m_HorizontalBearingY: 112
+      m_HorizontalBearingX: 7.5
+      m_HorizontalBearingY: 90
       m_HorizontalAdvance: 128
     m_GlyphRect:
       m_X: 128
       m_Y: 0
       m_Width: 128
       m_Height: 128
-    m_Scale: 1
+    m_Scale: 2
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
     sprite: {fileID: -1890931822, guid: 88ebf9302789046438bde56849eabec0, type: 3}
