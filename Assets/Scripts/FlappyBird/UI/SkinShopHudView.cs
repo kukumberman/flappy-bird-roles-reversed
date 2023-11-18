@@ -17,7 +17,7 @@ public sealed class SkinShopHudModel : Observable
         public string SkinPreviewAutoRotate;
     }
 
-    public int Coins;
+    public CurrencyWallet Wallet;
     public bool AutoRotate;
     public SkinShopCollectionModel CollectionModel;
     public Localization I18N;
@@ -35,7 +35,7 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     private Button _btnClose;
 
     [SerializeField]
-    private Text _txtCoins;
+    private CurrencyCollectionView _currencyCollectionView;
 
     [SerializeField]
     private Toggle _toggleAutoRotate;
@@ -89,6 +89,8 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 
     protected override void OnApplyModel(SkinShopHudModel model)
     {
+        _currencyCollectionView.Setup(model.Wallet);
+
         _collectionView.Model = model.CollectionModel;
 
         UpdateLocalizedText();
@@ -96,7 +98,6 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 
     protected override void OnModelChanged(SkinShopHudModel model)
     {
-        _txtCoins.text = CurrencyManager.PrettyString(CurrencyType.Coins, model.Coins);
         _toggleAutoRotate.SetIsOnWithoutNotify(model.AutoRotate);
 
         _draggablePreview.AutoRotate = model.AutoRotate;
@@ -178,13 +179,10 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.OnSkinMainButtonClicked += View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked += View_OnSkinPurchaseButtonClicked;
 
-        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged +=
-            CurrencyManager_OnTotalCoinsChanged;
-
         _viewModel = new SkinShopHudModel()
         {
+            Wallet = _currencyManager.MainWallet,
             AutoRotate = _gameModel.SkinPreviewAutoRotate,
-            Coins = _currencyManager.GetCurrency(CurrencyType.Coins).Amount,
             CollectionModel = new SkinShopCollectionModel()
             {
                 Items = new List<SkinShopCollectionItemModel>(),
@@ -214,9 +212,6 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.OnSkinCategoryButtonClicked -= View_OnSkinCategoryButtonClicked;
         _view.OnSkinMainButtonClicked -= View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked -= View_OnSkinPurchaseButtonClicked;
-
-        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged -=
-            CurrencyManager_OnTotalCoinsChanged;
 
         // Dima: ok to apply here?
         _skinManager.ApplySkin(_levelView.GameplayPreview);
@@ -358,12 +353,6 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
             View_OnSkinMainButtonClicked(id);
         }
-    }
-
-    private void CurrencyManager_OnTotalCoinsChanged(CurrencyItem item)
-    {
-        _viewModel.Coins = item.Amount;
-        _viewModel.SetChanged();
     }
 
     private void ResetSkinPreview()
