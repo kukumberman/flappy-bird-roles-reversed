@@ -14,6 +14,9 @@ public sealed class CurrencyManager
 
     private CurrencyWallet _gameplayWallet;
 
+    public CurrencyWallet MainWallet => _gameModel.Wallet;
+    public CurrencyWallet GameplayWallet => _gameplayWallet;
+
     public CurrencyManager()
     {
         _gameplayWallet = new();

@@ -24,6 +24,7 @@ public sealed class MenuHudModel : Observable
         public string SkipTutorial;
     }
 
+    public CurrencyWallet Wallet;
     public int MaxScore;
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
@@ -31,7 +32,6 @@ public sealed class MenuHudModel : Observable
     public bool TutorialToggleVisible;
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
-    public int Coins;
     public bool IsDailyBonusAvailable;
     public Localization I18N;
 }
@@ -53,9 +53,6 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private Text _txtMaxScore;
-
-    [SerializeField]
-    private Text _txtCoins;
 
     [SerializeField]
     private Button _btnPlay;
@@ -83,6 +80,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private SoundButtonsView _soundButtonsView;
+
+    [SerializeField]
+    private CurrencyCollectionView _currencyCollectionView;
 
     [SerializeField]
     private GameObject[] _allVisible;
@@ -140,9 +140,13 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
     }
 
+    protected override void OnApplyModel(MenuHudModel model)
+    {
+        _currencyCollectionView.Setup(model.Wallet);
+    }
+
     protected override void OnModelChanged(MenuHudModel model)
     {
-        _txtCoins.text = $"{model.Coins}";
         _txtMaxScore.text = $"{model.MaxScore}";
         _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
         _tutorialToggle.gameObject.SetActive(model.TutorialToggleVisible);
@@ -275,8 +279,6 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
-        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged +=
-            CurrencyManager_OnTotalCoinsChanged;
 
         _settingsManager.OnSfxStateChanged += SettingsManager_OnSfxStateChanged;
         _settingsManager.OnMusicStateChanged += SettingsManager_OnMusicStateChanged;
@@ -288,6 +290,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _viewModel = new MenuHudModel
         {
+            Wallet = _currencyManager.MainWallet,
             MaxScore = _scoreManager.MaxScore,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
             IsMusicEnabled = _gameModel.IsMusicEnabled,
@@ -295,7 +298,6 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
-            Coins = _currencyManager.GetCurrency(CurrencyType.Coins).Amount,
             IsDailyBonusAvailable = !_dailyBonusManager.IsTodayRewardClaimed(),
             I18N = new MenuHudModel.Localization(),
         };
@@ -319,8 +321,6 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
-        _currencyManager.GetCurrency(CurrencyType.Coins).OnAmountChanged -=
-            CurrencyManager_OnTotalCoinsChanged;
 
         _settingsManager.OnSfxStateChanged -= SettingsManager_OnSfxStateChanged;
         _settingsManager.OnMusicStateChanged -= SettingsManager_OnMusicStateChanged;
@@ -339,12 +339,6 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _viewModel.I18N.Settings = _localizationManager.GetValue("menu_settings");
         _viewModel.I18N.SupportUs = _localizationManager.GetValue("menu_support");
         _viewModel.I18N.SkipTutorial = _localizationManager.GetValue("menu_skip_tutorial");
-    }
-
-    private void CurrencyManager_OnTotalCoinsChanged(CurrencyItem item)
-    {
-        _viewModel.Coins = item.Amount;
-        _viewModel.SetChanged();
     }
 
     private void AdblockManager_OnChanged()
