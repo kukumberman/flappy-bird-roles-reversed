@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60e7a348d08c6804f89d9ddac4d09439, type: 3}
-  m_Name: DailyBonusRewardCurrencyGold_10
+  m_Name: DailyBonusRewardCurrencyDiamonds_3
   m_EditorClassIdentifier: 
-  _sprite: {fileID: -2899383813927175717, guid: 7469c383ab40a424fabac59c737a23e8, type: 3}
+  _sprite: {fileID: 21300000, guid: d7dc6a4b817127146adbc17135364fa1, type: 3}
   _currency:
-    Type: 0
-    _amount: 10
+    Type: 1
+    _amount: 30
