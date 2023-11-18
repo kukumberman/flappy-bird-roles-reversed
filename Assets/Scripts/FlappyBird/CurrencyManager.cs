@@ -20,6 +20,12 @@ public sealed class CurrencyManager
     public CurrencyManager()
     {
         _gameplayWallet = new();
+
+        for (int i = 0; i < DefinedCurrencies.Length; i++)
+        {
+            var type = DefinedCurrencies[i];
+            _gameplayWallet.GetCurrency(type);
+        }
     }
 
     public void ResetCollectedCurrency()
