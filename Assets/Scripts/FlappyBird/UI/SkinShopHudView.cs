@@ -155,6 +155,15 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     [Inject]
     private HudManager _hudManager;
 
+    [Inject]
+    private AudioClipStorage _audioStorage;
+
+    [Inject]
+    private AudioManager _audioManager;
+
+    [Inject]
+    private AirplaneManager _airplaneManager;
+
     private SkinShopHudModel _viewModel;
 
     private SkinSlotType _selectedSlotType;
@@ -192,11 +201,13 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.Model = _viewModel;
 
         _levelView.AudioBirdSwing.IsActive = false;
+        _airplaneManager.IsAudioActive = false;
     }
 
     protected override void Hide()
     {
         _levelView.AudioBirdSwing.IsActive = true;
+        _airplaneManager.IsAudioActive = true;
 
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
         _view.OnToggleAutoRotateChanged -= View_OnToggleAutoRotateChanged;
@@ -222,7 +233,9 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     {
         _viewModel.CollectionModel.Items.Clear();
 
-        _viewModel.CollectionModel.Items.Add(new SkinShopCollectionItemModel() { Id = null, });
+        _viewModel.CollectionModel.Items.Add(
+            new SkinShopCollectionItemModel() { Id = null, IsUnlocked = true }
+        );
 
         var skins = _skinManager.GetSkinsBySlot(_selectedSlotType);
 
@@ -238,10 +251,13 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
                 IsUnlocked = _skinManager.IsSkinUnlocked(skin.Id),
                 IsEnoughMoney = EnoughMoney(skin),
                 Sprite = skin.Sprite,
+                IsSelected = false,
             };
 
             _viewModel.CollectionModel.Items.Add(skinModel);
         }
+
+        UpdateSkinsSelectedState();
     }
 
     private void View_OnCloseButtonClicked()
@@ -278,6 +294,9 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         }
         var skin = _skinManager.GetSkinById(id);
         _levelView.ShopPreview.ApplySkin(skin, _selectedSlotType);
+        _levelView.AudioSkinEquip.PlayRandomSound();
+
+        UpdateSkinsSelectedState();
     }
 
     private void View_OnSkinPurchaseButtonClicked(string id)
@@ -291,7 +310,8 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
         if (!EnoughMoney(skin))
         {
-            // todo: play sound
+            var clip = _audioStorage.Get("skin_shop_not_enough_money");
+            _audioManager.PlayOneShot(clip);
             return;
         }
 
@@ -325,6 +345,9 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         {
             _skinManager.Save();
 
+            var clip = _audioStorage.Get("skin_shop_skin_purchased");
+            _audioManager.PlayOneShot(clip);
+
             var skinModel = _viewModel.CollectionModel.Items.Find(model => model.Id == id);
 
             if (skinModel != null)
@@ -351,5 +374,20 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     private bool EnoughMoney(SkinScriptableObject skin)
     {
         return _currencyManager.GetCurrency(skin.Price.Type).Amount >= skin.Price.Amount;
+    }
+
+    private void UpdateSkinsSelectedState()
+    {
+        var selectedSkinInCategory = _skinManager.GetSelectedSkin(_selectedSlotType);
+        var skinId = selectedSkinInCategory != null ? selectedSkinInCategory.Id : null;
+
+        var length = _viewModel.CollectionModel.Items.Count;
+
+        for (int i = 0; i < length; i++)
+        {
+            var item = _viewModel.CollectionModel.Items[i];
+            item.IsSelected = skinId == item.Id;
+            item.SetChanged();
+        }
     }
 }

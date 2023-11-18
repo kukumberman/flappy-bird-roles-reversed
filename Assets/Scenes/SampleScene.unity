@@ -18268,6 +18268,57 @@ MonoBehaviour:
       m_Data: []
   m_Knots:
     m_KnotsLink: []
+--- !u!1 &1791577817
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1791577818}
+  - component: {fileID: 1791577819}
+  m_Layer: 0
+  m_Name: Skin Equip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1791577818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791577817}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1918687985}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1791577819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791577817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 392744f5ccbc6cf4d9e93171c16bb725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioManager: {fileID: 1914212485}
+  _clips:
+  - {fileID: 8300000, guid: 3c39c64e5d81038459d8b1b391855c7a, type: 3}
+  - {fileID: 8300000, guid: b2cea3e8b5057454c916317524407aa8, type: 3}
+  - {fileID: 8300000, guid: 7c2554d36fdc47a449663037881874b1, type: 3}
+  - {fileID: 8300000, guid: 2c3ea004546839f48bbeef80931ef4d2, type: 3}
+  - {fileID: 8300000, guid: 4dd75b584a4e8c6408c26a496ecbfd86, type: 3}
 --- !u!1 &1850505696
 GameObject:
   m_ObjectHideFlags: 0
@@ -23426,6 +23477,7 @@ MonoBehaviour:
   AudioPipeConstruction: {fileID: 602402387}
   AudioCoin: {fileID: 2019856849}
   AudioPopOnClick: {fileID: 1315040944}
+  AudioSkinEquip: {fileID: 1791577819}
   GameplayPreview: {fileID: 919132148617523225}
   ShopPreview: {fileID: 701417899}
 --- !u!114 &1914212485
@@ -23494,6 +23546,7 @@ Transform:
   - {fileID: 2019856848}
   - {fileID: 602402386}
   - {fileID: 1315040943}
+  - {fileID: 1791577818}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1929251045

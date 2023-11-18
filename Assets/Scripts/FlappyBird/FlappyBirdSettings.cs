@@ -64,6 +64,7 @@ public sealed class PreferencesProperties
     public float MaxSensitivity;
     public bool AudioEnabledByDefault;
     public bool UseSecuredSave;
+    public bool UseSecuredSaveInEditor;
 }
 
 public enum SkinSlotType

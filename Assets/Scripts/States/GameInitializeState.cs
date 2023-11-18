@@ -55,7 +55,7 @@ namespace Project.States
             _config = new ProjectGameConfig();
             _config.GameSettings = _game.ConfigAsScriptableObject.GameSettings;
 
-            if (_config.GameSettings.Preferences.UseSecuredSave)
+            if (UseSecuredSave())
             {
                 GameModel.CurrentSaveEncoderDecoder = new Base64SaveEncoderDecoder();
             }
@@ -240,6 +240,18 @@ namespace Project.States
             return Application.isEditor
                 ? props.IntervalSecondsEditor
                 : props.IntervalSecondsProduction;
+        }
+
+        private bool UseSecuredSave()
+        {
+            var props = _config.GameSettings.Preferences;
+
+            if (Application.isEditor)
+            {
+                return props.UseSecuredSaveInEditor;
+            }
+
+            return props.UseSecuredSave;
         }
     }
 }

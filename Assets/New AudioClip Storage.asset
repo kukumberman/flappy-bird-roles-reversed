@@ -17,3 +17,7 @@ MonoBehaviour:
     Value: {fileID: 8300000, guid: 9cfab3f4fefc8234f803a7aa6d256db4, type: 3}
   - Key: daily_bonus_claim_not-yet
     Value: {fileID: 8300000, guid: fad827c0fdd77114da34835f8d555139, type: 3}
+  - Key: skin_shop_skin_purchased
+    Value: {fileID: 8300000, guid: 38a51e472079ef74cb8a9f9636b13868, type: 3}
+  - Key: skin_shop_not_enough_money
+    Value: {fileID: 8300000, guid: fad827c0fdd77114da34835f8d555139, type: 3}

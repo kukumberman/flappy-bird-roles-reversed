@@ -12,10 +12,18 @@ public sealed class SkinShopCollectionItemModel : Observable
     public bool IsUnlocked;
     public bool IsEnoughMoney;
     public Sprite Sprite;
+    public bool IsSelected;
 }
 
 public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopCollectionItemModel>
 {
+    [Serializable]
+    private sealed class CurrencyColorItem
+    {
+        public CurrencyType Type;
+        public Color Color;
+    }
+
     public event Action<string> OnSkinMainButtonClicked;
     public event Action<string> OnSkinPurchaseButtonClicked;
 
@@ -34,6 +42,16 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
     [SerializeField]
     private Button _btnPurchase;
 
+    [SerializeField]
+    private Image _imgPurchase;
+
+    [SerializeField]
+    private GameObject _contentWhenSelected;
+
+    [Header("Colors")]
+    [SerializeField]
+    private CurrencyColorItem[] _currencyColors;
+
     protected override void OnEnable()
     {
         _btnMain.onClick.AddListener(ButtonMainClickHandler);
@@ -48,6 +66,8 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
 
     protected override void OnModelChanged(SkinShopCollectionItemModel model)
     {
+        _contentWhenSelected.SetActive(model.IsUnlocked && model.IsSelected);
+
         if (model.Id == null)
         {
             DisplayAsEmpty();
@@ -59,9 +79,10 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
             _txtId.text = model.Id;
         }
         _txtPrice.text = CurrencyManager.PrettyString(model.PriceType, model.PriceAmount);
-        _txtPrice.color = model.IsEnoughMoney ? Color.black : Color.red;
+        _txtPrice.color = model.IsEnoughMoney ? Color.white : Color.red;
         _btnPurchase.gameObject.SetActive(!model.IsUnlocked);
         _img.sprite = model.Sprite;
+        _imgPurchase.color = GetCurrencyColor(model.PriceType);
     }
 
     private void ButtonMainClickHandler()
@@ -84,5 +105,17 @@ public sealed class SkinShopCollectionItemView : BehaviourWithModel<SkinShopColl
         _txtPrice.gameObject.SetActive(false);
         _btnPurchase.gameObject.SetActive(false);
         _img.gameObject.SetActive(false);
+    }
+
+    private Color GetCurrencyColor(CurrencyType type)
+    {
+        var item = Array.Find(_currencyColors, (item) => item.Type == type);
+
+        if (item == null)
+        {
+            return Color.magenta;
+        }
+
+        return item.Color;
     }
 }

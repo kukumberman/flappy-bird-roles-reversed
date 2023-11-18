@@ -158,6 +158,24 @@ public sealed class SkinManager
         }
     }
 
+    public SkinScriptableObject GetSelectedSkin(SkinSlotType slot)
+    {
+        if (slot == SkinSlotType.Face)
+        {
+            return GetSkinById(_gameModel.FaceSkin);
+        }
+        else if (slot == SkinSlotType.Head)
+        {
+            return GetSkinById(_gameModel.HeadSkin);
+        }
+        else if (slot == SkinSlotType.Eyes)
+        {
+            return GetSkinById(_gameModel.EyesSkin);
+        }
+
+        return null;
+    }
+
     private void EnsureAllSkinsPopulated()
     {
         if (_allSkins == null)

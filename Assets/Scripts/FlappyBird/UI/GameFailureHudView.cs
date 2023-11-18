@@ -1,11 +1,8 @@
 using Core;
 using Game.Core.UI;
-using Game.Managers;
-using Game.States;
 using Game.UI.Hud;
 using Injection;
 using Project;
-using Project.States;
 using System;
 using UnityEngine;
 using UnityEngine.UI;

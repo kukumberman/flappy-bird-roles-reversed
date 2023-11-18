@@ -40,6 +40,12 @@ public sealed class AirplaneManager : MonoBehaviour
     private float _time;
     private bool _isPaused;
 
+    public bool IsAudioActive
+    {
+        get => !_audioSource.mute;
+        set => _audioSource.mute = !value;
+    }
+
     private void Awake()
     {
         _time = _minMaxSpawnTimeInSeconds.x;

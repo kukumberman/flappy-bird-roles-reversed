@@ -16,12 +16,15 @@ public sealed class CurrencyManager
 
     public CurrencyManager()
     {
-        ResetCollectedCurrency();
+        _gameplayWallet = new();
     }
 
     public void ResetCollectedCurrency()
     {
-        _gameplayWallet = new();
+        for (int i = 0, length = _gameplayWallet.Items.Count; i < length; i++)
+        {
+            _gameplayWallet.Items[i].SetValueWithoutNotify(0);
+        }
     }
 
     public CurrencyItem GetCurrency(CurrencyType type)
@@ -47,7 +50,6 @@ public sealed class CurrencyManager
             var first = GetCurrency(type);
             var second = GetCollectedCurrency(type);
             first.Amount += second.Amount;
-            second.SetValueWithoutNotify(0);
         }
     }
 
