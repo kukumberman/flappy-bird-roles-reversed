@@ -498,6 +498,7 @@ MonoBehaviour:
   - {fileID: 1338349257408548119}
   - {fileID: 1968452160644842103}
   - {fileID: 4036968453148815266}
+  _txtMaxScoreTitle: {fileID: 936719765243700152}
   _txtPlay: {fileID: 936719765009645511}
   _txtSkins: {fileID: 5401075719346234486}
   _txtSettings: {fileID: 5337815837185289799}

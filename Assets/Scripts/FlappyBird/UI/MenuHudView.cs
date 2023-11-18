@@ -16,6 +16,7 @@ public sealed class MenuHudModel : Observable
 {
     public sealed class Localization
     {
+        public string MaxScore;
         public string Play;
         public string Skins;
         public string Settings;
@@ -87,6 +88,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     private GameObject[] _allVisible;
 
     [Header("Localization")]
+    [SerializeField]
+    private Text _txtMaxScoreTitle;
+
     [SerializeField]
     private Text _txtPlay;
 
@@ -211,6 +215,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     private void UpdateLocalizedText()
     {
+        _txtMaxScoreTitle.text = Model.I18N.MaxScore;
         _txtPlay.text = Model.I18N.Play;
         _txtSkins.text = Model.I18N.Skins;
         _txtSettings.text = Model.I18N.Settings;
@@ -328,6 +333,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private void PopulateLocalizedText()
     {
+        _viewModel.I18N.MaxScore = _localizationManager.GetValue("menu_max_score");
         _viewModel.I18N.Play = _localizationManager.GetValue("menu_play");
         _viewModel.I18N.Skins = _localizationManager.GetValue("menu_skins");
         _viewModel.I18N.Settings = _localizationManager.GetValue("menu_settings");
