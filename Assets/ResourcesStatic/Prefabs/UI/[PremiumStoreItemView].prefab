@@ -912,6 +912,14 @@ PrefabInstance:
       propertyPath: ShapeModule.radius.value
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5415688464740555886, guid: 4b0d8f1050d9940e69298d34e707728f, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5415688464740555886, guid: 4b0d8f1050d9940e69298d34e707728f, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5415688464740555887, guid: 4b0d8f1050d9940e69298d34e707728f, type: 3}
       propertyPath: m_SortingLayer
       value: 0
@@ -1033,6 +1041,14 @@ PrefabInstance:
     - target: {fileID: 6187844187017179023, guid: 95f9b4e35b99d4483be46036d7063076, type: 3}
       propertyPath: ShapeModule.radius.value
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6187844187017179023, guid: 95f9b4e35b99d4483be46036d7063076, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6187844187017179023, guid: 95f9b4e35b99d4483be46036d7063076, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6187844187017179024, guid: 95f9b4e35b99d4483be46036d7063076, type: 3}
       propertyPath: m_Name
