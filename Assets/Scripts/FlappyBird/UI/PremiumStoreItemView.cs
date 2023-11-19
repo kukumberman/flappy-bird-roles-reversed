@@ -34,7 +34,7 @@ public sealed class PremiumStoreItemView : BehaviourWithModel<PremiumStoreItemMo
     private Button _btnPurchase;
 
     [SerializeField]
-    private GameObject _fxContent;
+    private GameObject[] _fxContents;
 
     protected override void OnEnable()
     {
@@ -58,7 +58,10 @@ public sealed class PremiumStoreItemView : BehaviourWithModel<PremiumStoreItemMo
         _txtReward.text = model.RewardText;
         _txtPrice.text = model.PriceText;
 
-        UpdateFX();
+        for (int i = 0; i < _fxContents.Length; i++)
+        {
+            UpdateFX(_fxContents[i]);
+        }
     }
 
     protected override void OnModelChanged(PremiumStoreItemModel model) { }
@@ -68,16 +71,11 @@ public sealed class PremiumStoreItemView : BehaviourWithModel<PremiumStoreItemMo
         OnPurchaseButtonClicked.SafeInvoke(Model.Id);
     }
 
-    private void UpdateFX()
+    private void UpdateFX(GameObject fxContent)
     {
-        if (_fxContent == null)
+        for (int i = 0, length = fxContent.transform.childCount; i < length; i++)
         {
-            return;
-        }
-
-        for (int i = 0, length = _fxContent.transform.childCount; i < length; i++)
-        {
-            var child = _fxContent.transform.GetChild(i);
+            var child = fxContent.transform.GetChild(i);
             var active = child.name.Contains(Model.CurrencyType.ToString());
             child.gameObject.SetActive(active);
         }
