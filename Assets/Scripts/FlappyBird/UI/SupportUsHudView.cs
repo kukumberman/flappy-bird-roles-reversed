@@ -124,7 +124,7 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
             PriceText = "300 bux",
             I18N = new SupportUsModel.Localization(),
         };
-        _viewModel.PriceText = _localizationManager.GetValue("supporter_price_text");
+        _viewModel.PriceText = GetPriceText();
 
         PopulateLocalizedText();
 
@@ -147,6 +147,21 @@ public sealed class SupportUsHudMediator : Mediator<SupportUsHudView>
             _localizationManager.GetValue("supporter_text_1"),
             _localizationManager.GetValue("supporter_text_2"),
         };
+    }
+
+    private string GetPriceText()
+    {
+        if (
+            _inAppPurchasingManager.TryGetProductPrice(
+                AdblockManager.ADBLOCK_PRODUCT_ID,
+                out string price
+            )
+        )
+        {
+            return price;
+        }
+
+        return "unknown price";
     }
 
     private void View_OnCloseButtonClicked()
