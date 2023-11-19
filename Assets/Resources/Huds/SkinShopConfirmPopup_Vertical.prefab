@@ -1082,7 +1082,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2747788946758766642}
+      - m_Target: {fileID: 5894920942064861853}
         m_TargetAssemblyTypeName: SquashBehaviour, Assembly-CSharp
         m_MethodName: PlayAnimation
         m_Mode: 1
