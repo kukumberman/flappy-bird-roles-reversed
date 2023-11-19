@@ -26,6 +26,7 @@ public sealed class SkinShopHudModel : Observable
 public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 {
     public event Action OnCloseButtonClicked;
+    public event Action OnAddCurrencyButtonClicked;
     public event Action<bool> OnToggleAutoRotateChanged;
     public event Action<SkinSlotType> OnSkinCategoryButtonClicked;
     public event Action<string> OnSkinMainButtonClicked;
@@ -33,6 +34,9 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
 
     [SerializeField]
     private Button _btnClose;
+
+    [SerializeField]
+    private Button _btnAddCurrency;
 
     [SerializeField]
     private CurrencyCollectionView _currencyCollectionView;
@@ -64,6 +68,7 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
+        _btnAddCurrency.onClick.AddListener(ButtonAddCurrencyClickHandler);
         _toggleAutoRotate.onValueChanged.AddListener(ToggleAutoRotateValueChanged);
         _collectionView.OnSkinMainButtonClicked += CollectionView_OnSkinMainButtonClicked;
         _collectionView.OnSkinPurchaseButtonClicked += CollectionView_OnSkinPurchaseButtonClicked;
@@ -77,6 +82,7 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     protected override void OnDisable()
     {
         _btnClose.onClick.RemoveListener(ButtonCloseClickHandler);
+        _btnAddCurrency.onClick.RemoveListener(ButtonAddCurrencyClickHandler);
         _toggleAutoRotate.onValueChanged.RemoveListener(ToggleAutoRotateValueChanged);
         _collectionView.OnSkinMainButtonClicked -= CollectionView_OnSkinMainButtonClicked;
         _collectionView.OnSkinPurchaseButtonClicked -= CollectionView_OnSkinPurchaseButtonClicked;
@@ -106,6 +112,11 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     private void ButtonCloseClickHandler()
     {
         OnCloseButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonAddCurrencyClickHandler()
+    {
+        OnAddCurrencyButtonClicked.SafeInvoke();
     }
 
     private void ToggleAutoRotateValueChanged(bool isOn)
@@ -174,6 +185,7 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     protected override void Show()
     {
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
+        _view.OnAddCurrencyButtonClicked += View_OnAddCurrencyButtonClicked;
         _view.OnToggleAutoRotateChanged += View_OnToggleAutoRotateChanged;
         _view.OnSkinCategoryButtonClicked += View_OnSkinCategoryButtonClicked;
         _view.OnSkinMainButtonClicked += View_OnSkinMainButtonClicked;
@@ -208,6 +220,7 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _airplaneManager.IsAudioActive = true;
 
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
+        _view.OnAddCurrencyButtonClicked -= View_OnAddCurrencyButtonClicked;
         _view.OnToggleAutoRotateChanged -= View_OnToggleAutoRotateChanged;
         _view.OnSkinCategoryButtonClicked -= View_OnSkinCategoryButtonClicked;
         _view.OnSkinMainButtonClicked -= View_OnSkinMainButtonClicked;
@@ -260,6 +273,15 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         OnClose.SafeInvoke();
     }
 
+    private void View_OnAddCurrencyButtonClicked()
+    {
+        var hud = _hudManager.ShowAdditional<PremiumStoreHudMediator>();
+        hud.OnClose += () =>
+        {
+            _hudManager.HideAdditional<PremiumStoreHudMediator>();
+        };
+    }
+
     private void View_OnToggleAutoRotateChanged(bool isOn)
     {
         _viewModel.AutoRotate = isOn;
@@ -307,7 +329,6 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         {
             var clip = _audioStorage.Get("skin_shop_not_enough_money");
             _audioManager.PlayOneShot(clip);
-            return;
         }
 
         _confirmHud = new SkinShopConfirmPopupHudMediator(skin);
@@ -315,6 +336,12 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
 
         _confirmHud.OnConfirmed += ConfirmHud_OnConfirmed;
         _confirmHud.OnClose += ConfirmHud_OnClose;
+        _confirmHud.OnRequestPremium += ConfirmHud_OnRequestPremium;
+    }
+
+    private void ConfirmHud_OnRequestPremium()
+    {
+        View_OnAddCurrencyButtonClicked();
     }
 
     private void ConfirmHud_OnConfirmed(bool confirmed)
@@ -329,6 +356,7 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
     {
         _confirmHud.OnConfirmed -= ConfirmHud_OnConfirmed;
         _confirmHud.OnClose -= ConfirmHud_OnClose;
+        _confirmHud.OnRequestPremium -= ConfirmHud_OnRequestPremium;
         _confirmHud = null;
 
         _hudManager.HideAdditional<SkinShopConfirmPopupHudMediator>();

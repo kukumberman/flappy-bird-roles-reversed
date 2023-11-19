@@ -21,3 +21,5 @@ MonoBehaviour:
     Value: {fileID: 8300000, guid: 38a51e472079ef74cb8a9f9636b13868, type: 3}
   - Key: skin_shop_not_enough_money
     Value: {fileID: 8300000, guid: fad827c0fdd77114da34835f8d555139, type: 3}
+  - Key: premium_store_purchased
+    Value: {fileID: 8300000, guid: 38a51e472079ef74cb8a9f9636b13868, type: 3}

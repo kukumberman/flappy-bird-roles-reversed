@@ -111,6 +111,12 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     [Inject]
     private CurrencyManager _currencyManager;
 
+    [Inject]
+    private AudioClipStorage _audioStorage;
+
+    [Inject]
+    private AudioManager _audioManager;
+
     private PremiumStoreHudModel _viewModel;
 
     protected override void Show()
@@ -198,6 +204,9 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
                 var currencyItem = _currencyManager.GetCurrency(currencyType);
                 currencyItem.Amount += (int)payout.quantity;
                 _currencyManager.Save();
+
+                var clip = _audioStorage.Get("premium_store_purchased");
+                _audioManager.PlayOneShot(clip);
             }
         }
     }
