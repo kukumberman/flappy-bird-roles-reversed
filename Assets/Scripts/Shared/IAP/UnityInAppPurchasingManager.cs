@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 #if UNITY_ANDROID || UNITY_IOS
@@ -33,9 +34,34 @@ public sealed class UnityInAppPurchasingManager : IDetailedStoreListener, IInApp
         var catalog = Resources.Load<TextAsset>("IAPProductCatalog");
         var productCatalog = JsonUtility.FromJson<ProductCatalog>(catalog.text);
 
-        foreach (var item in productCatalog.allProducts)
+        // Dima: pasted from https://forum.unity.com/threads/scripted-iap-question.1254354/
+        foreach (var product in productCatalog.allProducts)
         {
-            builder.AddProduct(item.id, item.type);
+            IDs ids = null;
+
+            if (product.allStoreIDs.Count > 0)
+            {
+                ids = new IDs();
+                foreach (var storeID in product.allStoreIDs)
+                {
+                    ids.Add(storeID.id, storeID.store);
+                }
+            }
+
+            var payoutDefinitions = new List<PayoutDefinition>();
+            foreach (var payout in product.Payouts)
+            {
+                payoutDefinitions.Add(
+                    new PayoutDefinition(
+                        payout.typeString,
+                        payout.subtype,
+                        payout.quantity,
+                        payout.data
+                    )
+                );
+            }
+
+            builder.AddProduct(product.id, product.type, ids, payoutDefinitions.ToArray());
         }
 
         UnityPurchasing.Initialize(this, builder);
@@ -74,7 +100,7 @@ public sealed class UnityInAppPurchasingManager : IDetailedStoreListener, IInApp
         return product.hasReceipt;
     }
 
-    private Product GetProduct(string id)
+    public Product GetProduct(string id)
     {
         return _storeController.products.all.FirstOrDefault(p => p.definition.id == id);
     }

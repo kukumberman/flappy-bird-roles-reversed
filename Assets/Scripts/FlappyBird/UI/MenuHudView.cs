@@ -46,6 +46,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnSupportButtonClicked;
     public event Action OnCreditsButtonClicked;
     public event Action OnDailyBonusButtonClicked;
+    public event Action OnPremiumStoreButtonClicked;
     public event Action<bool> OnToggleValueChanged;
 
     [SerializeField]
@@ -71,6 +72,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private Button _btnDailyBonus;
+
+    [SerializeField]
+    private Button _btnPremiumStore;
 
     [SerializeField]
     private GameObject _contentDailyBonusNotification;
@@ -113,6 +117,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnSettings.onClick.AddListener(ButtonSettingsClickHandler);
         _btnCredits.onClick.AddListener(ButtonCreditsClickHandler);
         _btnDailyBonus.onClick.AddListener(ButtonDailyBonusClickHandler);
+        _btnPremiumStore.onClick.AddListener(ButtonPremiumStoreClickHandler);
         _tutorialToggle.onValueChanged.AddListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked += ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked += ButtonMusicClickHandler;
@@ -130,6 +135,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _btnSettings.onClick.RemoveListener(ButtonSettingsClickHandler);
         _btnCredits.onClick.RemoveListener(ButtonCreditsClickHandler);
         _btnDailyBonus.onClick.RemoveListener(ButtonDailyBonusClickHandler);
+        _btnPremiumStore.onClick.RemoveListener(ButtonPremiumStoreClickHandler);
         _tutorialToggle.onValueChanged.RemoveListener(ToggleTutorialValueChanged);
         _soundButtonsView.OnSfxButtonClicked -= ButtonSfxClickHandler;
         _soundButtonsView.OnMusicButtonClicked -= ButtonMusicClickHandler;
@@ -212,6 +218,11 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         OnDailyBonusButtonClicked.SafeInvoke();
     }
 
+    private void ButtonPremiumStoreClickHandler()
+    {
+        OnPremiumStoreButtonClicked.SafeInvoke();
+    }
+
     private void ToggleTutorialValueChanged(bool isOn)
     {
         OnToggleValueChanged.SafeInvoke(isOn);
@@ -276,6 +287,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnSupportButtonClicked += View_OnSupportButtonClicked;
         _view.OnCreditsButtonClicked += View_OnCreditsButtonClicked;
         _view.OnDailyBonusButtonClicked += View_OnDailyBonusButtonClicked;
+        _view.OnPremiumStoreButtonClicked += View_OnPremiumStoreButtonClicked;
 
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
@@ -318,6 +330,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnSupportButtonClicked -= View_OnSupportButtonClicked;
         _view.OnCreditsButtonClicked -= View_OnCreditsButtonClicked;
         _view.OnDailyBonusButtonClicked -= View_OnDailyBonusButtonClicked;
+        _view.OnPremiumStoreButtonClicked -= View_OnPremiumStoreButtonClicked;
 
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
@@ -488,6 +501,15 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         hud.OnClose += () =>
         {
             _hudManager.HideAdditional<DailyBonusHudMediator>();
+        };
+    }
+
+    private void View_OnPremiumStoreButtonClicked()
+    {
+        var hud = _hudManager.ShowAdditional<PremiumStoreHudMediator>();
+        hud.OnClose += () =>
+        {
+            _hudManager.HideAdditional<PremiumStoreHudMediator>();
         };
     }
 }

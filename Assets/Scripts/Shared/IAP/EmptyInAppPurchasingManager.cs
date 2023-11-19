@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.Purchasing;
 
 public sealed class EmptyInAppPurchasingManager : IInAppPurchasingManager
 {
@@ -27,6 +28,11 @@ public sealed class EmptyInAppPurchasingManager : IInAppPurchasingManager
         {
             OnPurchaseFailedEvent.SafeInvoke(id);
         }
+    }
+
+    public Product GetProduct(string id)
+    {
+        return null;
     }
 
     public bool TryGetProductPrice(string id, out string price)

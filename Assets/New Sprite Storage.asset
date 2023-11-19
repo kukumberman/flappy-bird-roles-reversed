@@ -37,3 +37,19 @@ MonoBehaviour:
     Value: {fileID: -2899383813927175717, guid: 7469c383ab40a424fabac59c737a23e8, type: 3}
   - Key: currency_Diamonds
     Value: {fileID: -4573976166972390589, guid: 7469c383ab40a424fabac59c737a23e8, type: 3}
+  - Key: store_currency_coins_1
+    Value: {fileID: 21300000, guid: 3442777ff4a9dd249a42be1dcd3bf028, type: 3}
+  - Key: store_currency_coins_2
+    Value: {fileID: 21300000, guid: f249b201dc974314498824329ad16694, type: 3}
+  - Key: store_currency_coins_3
+    Value: {fileID: 21300000, guid: b291f08780214ca449bd704c32070e6c, type: 3}
+  - Key: store_currency_diamonds_1
+    Value: {fileID: 21300000, guid: d7dc6a4b817127146adbc17135364fa1, type: 3}
+  - Key: store_currency_diamonds_2
+    Value: {fileID: 21300000, guid: 451d7762e10bb7a4fbdfabd6e872988c, type: 3}
+  - Key: store_currency_diamonds_3
+    Value: {fileID: 21300000, guid: cdc265a57298cec469061004a149f3f6, type: 3}
+  - Key: premium_button_Coins
+    Value: {fileID: 21300000, guid: 28554fc966eb749e587c11db562e7eeb, type: 3}
+  - Key: premium_button_Diamonds
+    Value: {fileID: 21300000, guid: 44a9a5484ba3c4cc895dc425ccaea164, type: 3}

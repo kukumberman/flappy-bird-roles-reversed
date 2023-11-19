@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine.Purchasing;
 
 public interface IInAppPurchasingManager
 {
@@ -9,6 +10,8 @@ public interface IInAppPurchasingManager
     bool IsInitialized { get; }
 
     void Initialize();
+
+    Product GetProduct(string id);
 
     bool TryGetProductPrice(string id, out string price);
 

@@ -9,6 +9,16 @@ public sealed class CurrencyManager
         .Cast<CurrencyType>()
         .ToArray();
 
+    public static string[] PremiumItemIds = new string[]
+    {
+        "store_currency_coins_1",
+        "store_currency_coins_2",
+        "store_currency_coins_3",
+        "store_currency_diamonds_1",
+        "store_currency_diamonds_2",
+        "store_currency_diamonds_3",
+    };
+
     [Inject]
     private ProjectGameModel _gameModel;
 
@@ -26,6 +36,11 @@ public sealed class CurrencyManager
             var type = DefinedCurrencies[i];
             _gameplayWallet.GetCurrency(type);
         }
+    }
+
+    public void Save()
+    {
+        _gameModel.Save();
     }
 
     public void ResetCollectedCurrency()
