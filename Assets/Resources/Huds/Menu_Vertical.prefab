@@ -607,8 +607,16 @@ MonoBehaviour:
   - {fileID: 337685390983712375}
   - {fileID: 5004750210114505010}
   - {fileID: 1338349257408548119}
-  - {fileID: 1968452160644842103}
-  - {fileID: 4036968453148815266}
+  - {fileID: 9187157422158804684}
+  _contentsFirstTimeEnter:
+  - {fileID: 936719764738302076}
+  - {fileID: 337685390983712375}
+  - {fileID: 1338349257408548119}
+  - {fileID: 9187157422158804684}
+  - {fileID: 6948491575735740976}
+  - {fileID: 5081599034103905997}
+  - {fileID: 7989111184525688317}
+  - {fileID: 7682067729010119282}
   _txtMaxScoreTitle: {fileID: 936719765243700152}
   _txtPlay: {fileID: 936719765009645511}
   _txtSkins: {fileID: 5401075719346234486}
@@ -4196,7 +4204,7 @@ GameObject:
   - component: {fileID: 8365027416727200389}
   - component: {fileID: 5500714348587341032}
   m_Layer: 5
-  m_Name: '[Vertical]'
+  m_Name: '[Vertical] Bottom Right'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

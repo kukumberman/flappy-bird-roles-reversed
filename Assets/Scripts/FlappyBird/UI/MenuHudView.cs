@@ -88,8 +88,13 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     [SerializeField]
     private CurrencyCollectionView _currencyCollectionView;
 
+    [Tooltip("Elements that should disabled when credits window is active")]
     [SerializeField]
     private GameObject[] _allVisible;
+
+    [Tooltip("Elements that should be disabled when tutorial is not completed")]
+    [SerializeField]
+    private GameObject[] _contentsFirstTimeEnter;
 
     [Header("Localization")]
     [SerializeField]
@@ -149,13 +154,17 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     protected override void OnApplyModel(MenuHudModel model)
     {
         _currencyCollectionView.Setup(model.Wallet);
+
+        for (int i = 0; i < _contentsFirstTimeEnter.Length; i++)
+        {
+            _contentsFirstTimeEnter[i].SetActive(model.TutorialToggleVisible);
+        }
     }
 
     protected override void OnModelChanged(MenuHudModel model)
     {
         _txtMaxScore.text = $"{model.MaxScore}";
         _soundButtonsView.UpdateVisual(model.IsSfxEnabled, model.IsMusicEnabled);
-        _tutorialToggle.gameObject.SetActive(model.TutorialToggleVisible);
         _tutorialToggle.SetIsOnWithoutNotify(model.TutorialToggleChecked);
 
         if (_btnSupport != null)
@@ -420,6 +429,13 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private void View_OnPlayButtonClicked()
     {
+        if (!_gameModel.TutorialCompleted)
+        {
+            _gameStateManager.SwitchToState(new TutorialState());
+
+            return;
+        }
+
         if (_gameModel.SkipTutorial || _hudManager.Orientation != HudOrientation.Vertical)
         {
             _gameStateManager.SwitchToState(new GameplayState());
