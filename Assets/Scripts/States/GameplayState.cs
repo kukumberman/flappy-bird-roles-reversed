@@ -258,13 +258,15 @@ namespace Project.States
 
                 _gameplayHud.DoWhiteAnimation();
             }
-            else if (collisionType == CollisionType.Coin)
+            else if (collisionType == CollisionType.PickableCurrency)
             {
-                // todo: not only coins
                 _levelView.AudioCoin.PlayRandomSound();
-                var coinView = obstacle.GetComponent<CoinView>();
-                _currencyManager.GetCollectedCurrency(CurrencyType.Coins).Amount += coinView.Amount;
-                _coinManager.RemoveCoin(coinView);
+                var pickableCurrency = obstacle.GetComponent<PickableCurrencyItemView>();
+                var currency = _currencyManager.GetCollectedCurrency(
+                    pickableCurrency.Currency.Type
+                );
+                currency.Amount += pickableCurrency.Currency.Amount;
+                _coinManager.RemoveCoin(pickableCurrency);
             }
         }
 

@@ -10,7 +10,7 @@ public sealed class CoinManager : MonoBehaviour
     private const int kNoMoreThanInSequence = 3;
 
     [SerializeField]
-    private CoinView _prefab;
+    private PickableCurrencyItemView _prefab;
 
     [SerializeField]
     private bool _overrideSeed;
@@ -27,7 +27,7 @@ public sealed class CoinManager : MonoBehaviour
 
     private PipeManager _pipeManager;
 
-    private Dictionary<PipeView, CoinView> _pipesWithCoin = new();
+    private Dictionary<PipeView, PickableCurrencyItemView> _pipesWithCoin = new();
 
     private Random _random;
 
@@ -50,7 +50,7 @@ public sealed class CoinManager : MonoBehaviour
         _pipesWithCoin.Clear();
     }
 
-    public void RemoveCoin(CoinView coin)
+    public void RemoveCoin(PickableCurrencyItemView coin)
     {
         foreach (var pipe in _pipesWithCoin.Keys)
         {

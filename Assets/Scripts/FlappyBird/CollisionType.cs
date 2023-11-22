@@ -3,5 +3,5 @@
     Ground,
     Pipe,
     Checkpoint,
-    Coin,
+    PickableCurrency,
 }
