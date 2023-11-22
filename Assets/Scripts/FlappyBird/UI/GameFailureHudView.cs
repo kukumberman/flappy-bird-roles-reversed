@@ -22,12 +22,13 @@ public sealed class GameFailureHudModel : Observable
         public string Menu;
     }
 
+    public CurrencyWallet MainWallet;
+    public CurrencyWallet GameplayWallet;
     public bool ExtraLifeAvailable;
     public bool HasAdblocker;
     public int Score;
     public int PreviousMaxScore;
     public int Total;
-    public int Coins;
     public Localization I18N;
 }
 
@@ -38,6 +39,9 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
     public event Action OnAdvButtonClicked;
 
     [SerializeField]
+    private CurrencyCollectionView _currencyCollectionView;
+
+    [SerializeField]
     private Text _txtScore;
 
     [SerializeField]
@@ -45,9 +49,6 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
 
     [SerializeField]
     private Text _txtTotal;
-
-    [SerializeField]
-    private Text _txtCoins;
 
     [SerializeField]
     private GameObject _scoreNotification;
@@ -135,6 +136,8 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
             _mobileView.Show(model.ExtraLifeAvailable, !model.HasAdblocker);
         }
 
+        _currencyCollectionView.Lerp(model.MainWallet, model.GameplayWallet);
+
         UpdateLocalizedText();
     }
 
@@ -153,7 +156,6 @@ public sealed class GameFailureHudView : BaseHudWithModel<GameFailureHudModel>
             _scoreNotification.SetActive(newMaxScore);
         }
 
-        _txtCoins.text = $"{model.Coins}";
         _txtTotal.text = $"{model.Total}";
     }
 
@@ -232,6 +234,8 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
 
         _viewModel = new GameFailureHudModel
         {
+            MainWallet = _currencyManager.MainWallet,
+            GameplayWallet = _currencyManager.GameplayWallet,
             Total = _total,
             Score = _score,
             PreviousMaxScore = _previousMaxScore,
@@ -239,7 +243,6 @@ public sealed class GameFailureHudMediator : Mediator<GameFailureHudView>
                 _allowContinue
                 && (_gameModel.HasAdblocker || _advertisementManager.CanShowRewardedAdv()),
             HasAdblocker = _gameModel.HasAdblocker,
-            Coins = _currencyManager.GetCollectedCurrency(CurrencyType.Coins).Amount,
             I18N = new GameFailureHudModel.Localization(),
         };
 

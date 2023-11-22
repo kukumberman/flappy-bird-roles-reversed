@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Injection;
 using UnityEngine;
+using DG.Tweening;
 
 public sealed class CurrencyCollectionView : MonoBehaviour
 {
@@ -18,7 +19,9 @@ public sealed class CurrencyCollectionView : MonoBehaviour
 
     private void OnDestroy()
     {
-        Unsubscribe();
+        KillTween();
+
+        UnsubscribeIfNeeded();
     }
 
     public void Setup(CurrencyWallet wallet)
@@ -26,6 +29,27 @@ public sealed class CurrencyCollectionView : MonoBehaviour
         _wallet = wallet;
 
         Subscribe();
+    }
+
+    public void Lerp(CurrencyWallet mainWallet, CurrencyWallet gameplayWallet)
+    {
+        for (int i = 0; i < mainWallet.Items.Count; i++)
+        {
+            CurrencyCollectionView_OnAmountChanged(mainWallet.Items[i]);
+        }
+
+        for (int i = 0; i < _items.Count; i++)
+        {
+            var item = _items[i];
+            var startCurrency = mainWallet.GetCurrency(item.TargetCurrency).Amount;
+            var collectedCurrency = gameplayWallet.GetCurrency(item.TargetCurrency).Amount;
+            var endCurrency = startCurrency + collectedCurrency;
+
+            if (startCurrency != endCurrency)
+            {
+                TweenLerpCurrencyAmount(item, startCurrency, endCurrency);
+            }
+        }
     }
 
     private void Subscribe()
@@ -46,6 +70,14 @@ public sealed class CurrencyCollectionView : MonoBehaviour
         }
     }
 
+    private void UnsubscribeIfNeeded()
+    {
+        if (_wallet != null)
+        {
+            Unsubscribe();
+        }
+    }
+
     private void CurrencyCollectionView_OnAmountChanged(CurrencyItem currencyItem)
     {
         var element = _items.Find(e => e.TargetCurrency == currencyItem.Type);
@@ -56,5 +88,33 @@ public sealed class CurrencyCollectionView : MonoBehaviour
             var sprite = _spriteStorage.Get(key);
             element.UpdateVisual(sprite, currencyItem.Amount);
         }
+    }
+
+    private void TweenLerpCurrencyAmount(CurrencyCollectionItem item, int start, int end)
+    {
+        var duration = 1f;
+        var preDelay = 1f;
+
+        DOTween
+            .To(
+                () => start,
+                (amount) =>
+                {
+                    item.SetAmount(amount);
+                },
+                end,
+                duration
+            )
+            .SetDelay(preDelay)
+            .OnComplete(() =>
+            {
+                item.SetAmount(end);
+            })
+            .SetTarget(this);
+    }
+
+    private void KillTween()
+    {
+        this.DOKill();
     }
 }

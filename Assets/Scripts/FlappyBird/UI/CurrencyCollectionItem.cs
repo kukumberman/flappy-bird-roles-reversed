@@ -31,7 +31,17 @@ public sealed class CurrencyCollectionItem : BehaviourWithModel<CurrencyCollecti
 
     public void UpdateVisual(Sprite sprite, int amount)
     {
+        SetSprite(sprite);
+        SetAmount(amount);
+    }
+
+    public void SetSprite(Sprite sprite)
+    {
         _img.sprite = sprite;
+    }
+
+    public void SetAmount(int amount)
+    {
         _txtAmount.text = $"{amount}";
     }
 }

@@ -257,8 +257,6 @@ namespace Project.States
                 }
 
                 _gameplayHud.DoWhiteAnimation();
-
-                _currencyManager.TransferCollectedCurrencyToStash();
             }
             else if (collisionType == CollisionType.Coin)
             {
@@ -312,6 +310,9 @@ namespace Project.States
             _failureHud.OnContinuePlaying += FailureHud_OnContinuePlaying;
 
             _hudManager.ShowAdditional(_failureHud);
+
+            _currencyManager.TransferCollectedCurrencyToStash();
+            _currencyManager.Save();
         }
 
         private void FailureHud_OnContinuePlaying()
