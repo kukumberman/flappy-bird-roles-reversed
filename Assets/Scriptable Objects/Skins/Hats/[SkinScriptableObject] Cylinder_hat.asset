@@ -17,4 +17,4 @@ MonoBehaviour:
   Prefab: {fileID: 919132149155446097, guid: 16f471b3c6abf0048b5c88c91bd2f062, type: 3}
   Price:
     Type: 0
-    _amount: 100
+    _amount: 130

@@ -16,5 +16,5 @@ MonoBehaviour:
   Sprite: {fileID: 21300000, guid: 1a18edc105c27134391bdae8f66735a5, type: 3}
   Prefab: {fileID: 919132149155446097, guid: abfd77426bf2a6d42871b81176e0b6be, type: 3}
   Price:
-    Type: 0
-    _amount: 100
+    Type: 1
+    _amount: 10
