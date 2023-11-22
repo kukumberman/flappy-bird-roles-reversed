@@ -368,7 +368,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 146.7604, y: 146.7604}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &806700280579736739
 CanvasRenderer:
@@ -398,7 +398,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3c408ebe544a44641a20ae612a8fc4df, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0d5aed90cb536ae47b1cec37c552acd1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -577,7 +577,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 135.2, y: 135.2023}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4958541980516498195
 CanvasRenderer:
@@ -607,7 +607,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: aa6fe71b38317c24da2e938d2b2f3f3c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e928bb3369fc4e84ea4a18b3e68bfde7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -972,8 +972,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0, y: 5.4457}
+  m_SizeDelta: {x: 136.8066, y: 133.5419}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8916625276299800261
 CanvasRenderer:
@@ -1003,7 +1003,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 329205ecae7728f4b88ff7945fd60784, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e8a121a516718c84ca8727a15441f62b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3426,6 +3426,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[SkinShopCollectionItemView]'
       objectReference: {fileID: 0}
+    - target: {fileID: 134372442549158619, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3440,7 +3444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_AnchorMin.x
@@ -3448,15 +3452,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3488,11 +3492,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -125
       objectReference: {fileID: 0}
     - target: {fileID: 157956159020766655, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
