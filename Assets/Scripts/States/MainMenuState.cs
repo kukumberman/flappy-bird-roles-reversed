@@ -1,7 +1,9 @@
+using System.Collections;
 using Game.Core;
 using Game.Managers;
 using Game.States;
 using Injection;
+using UnityEngine;
 
 namespace Project.States
 {
@@ -22,11 +24,24 @@ namespace Project.States
         [Inject]
         private DailyBonusManager _dailyBonusManager;
 
+        [Inject]
+        private ProjectGameModel _gameModel;
+
+        [Inject]
+        private EmptyMonoBehaviourScript _monoBehaviour;
+
+        private Coroutine _coroutine;
+
         public override void Initialize()
         {
             _hudManager.ShowAdditional<MenuHudMediator>();
 
             _timer.TICK += Timer_TICK;
+
+            if (ShouldShowDailyBonus())
+            {
+                _coroutine = _monoBehaviour.StartCoroutine(CoroutineShowDailyBonus());
+            }
         }
 
         public override void Dispose()
@@ -34,6 +49,12 @@ namespace Project.States
             _hudManager.HideAdditional<MenuHudMediator>();
 
             _timer.TICK -= Timer_TICK;
+
+            if (_coroutine != null)
+            {
+                _monoBehaviour.StopCoroutine(_coroutine);
+                _coroutine = null;
+            }
         }
 
         private void Timer_TICK()
@@ -43,6 +64,32 @@ namespace Project.States
             _parallaxManager.DoUpdate();
 
             _dailyBonusManager.ProcessTick();
+        }
+
+        private bool ShouldShowDailyBonus()
+        {
+            if (!_gameModel.TutorialCompleted)
+            {
+                return false;
+            }
+
+            return !_dailyBonusManager.IsTodayRewardClaimed();
+        }
+
+        private IEnumerator CoroutineShowDailyBonus()
+        {
+            yield return new WaitForSeconds(1);
+
+            if (_hudManager.IsShowed<DailyBonusHudMediator>())
+            {
+                yield break;
+            }
+
+            var hud = _hudManager.ShowAdditional<DailyBonusHudMediator>();
+            hud.OnClose += () =>
+            {
+                _hudManager.HideAdditional<DailyBonusHudMediator>();
+            };
         }
     }
 }
