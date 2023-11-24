@@ -38,6 +38,15 @@ public sealed class CurrencyManager
         }
     }
 
+    public void Setup()
+    {
+        for (int i = 0; i < DefinedCurrencies.Length; i++)
+        {
+            var type = DefinedCurrencies[i];
+            _gameModel.Wallet.GetCurrency(type);
+        }
+    }
+
     public void Save()
     {
         _gameModel.Save();

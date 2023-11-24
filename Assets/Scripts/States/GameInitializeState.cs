@@ -116,6 +116,7 @@ namespace Project.States
             _context
                 .Get<LocalizationManager>()
                 .CreateFromJson(_game.LocalizationJsonTextAsset.text);
+            _context.Get<CurrencyManager>().Setup();
 
             _context.Get<SkinManager>().ApplySkin(_levelView.GameplayPreview);
 
