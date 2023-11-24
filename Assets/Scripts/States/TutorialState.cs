@@ -133,6 +133,11 @@ namespace Project.States
             }
 
             _pipeManager.MoveLastPipeVertically();
+
+            if (Application.isEditor && Input.GetKeyDown(KeyCode.Escape))
+            {
+                SwitchToGameplay();
+            }
         }
 
         private void PauseManager_OnPauseChanged()
@@ -444,6 +449,11 @@ namespace Project.States
 
         private void SwitchToGameplay()
         {
+            if (_pauseManager.IsPaused)
+            {
+                _pauseManager.IsPaused = false;
+            }
+
             _gameModel.SkipTutorial = true;
             _gameModel.TutorialCompleted = true;
             _gameModel.Save();
