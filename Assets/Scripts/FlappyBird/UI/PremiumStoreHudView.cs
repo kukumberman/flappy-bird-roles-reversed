@@ -138,6 +138,11 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 
             var product = _inAppPurchasingManager.GetProduct(id);
 
+            if (product == null)
+            {
+                continue;
+            }
+
             if (
                 !Enum.TryParse<CurrencyType>(
                     product.definition.payout.subtype,

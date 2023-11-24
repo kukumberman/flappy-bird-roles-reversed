@@ -102,6 +102,11 @@ public sealed class UnityInAppPurchasingManager : IDetailedStoreListener, IInApp
 
     public Product GetProduct(string id)
     {
+        if (_storeController == null)
+        {
+            return null;
+        }
+
         return _storeController.products.all.FirstOrDefault(p => p.definition.id == id);
     }
 
