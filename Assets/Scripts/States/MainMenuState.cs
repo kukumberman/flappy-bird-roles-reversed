@@ -73,6 +73,8 @@ namespace Project.States
                 return false;
             }
 
+            _dailyBonusManager.ProcessTick();
+
             return !_dailyBonusManager.IsTodayRewardClaimed();
         }
 
