@@ -1047,6 +1047,7 @@ MonoBehaviour:
   _prefabDiamondSingle: {fileID: 1640507050255529754, guid: 9fee758ae7905a4469535b9cb1f7fcf9, type: 3}
   _prefabDiamondBag: {fileID: 7001021367514587389, guid: 25583227402dc1b4c8d6c5ed6eda7bc3, type: 3}
   _minScoreCoinBag: 25
+  _stepCoinBag: 20
   _stepDiamondSingle: 50
   _stepDiamondBag: 100
 --- !u!4 &212006235

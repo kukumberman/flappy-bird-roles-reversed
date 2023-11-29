@@ -37,6 +37,9 @@ public sealed class CoinManager : MonoBehaviour
     private int _minScoreCoinBag;
 
     [SerializeField]
+    private int _stepCoinBag;
+
+    [SerializeField]
     private int _stepDiamondSingle;
 
     [SerializeField]
@@ -106,6 +109,12 @@ public sealed class CoinManager : MonoBehaviour
         if (_totalCount % _stepDiamondSingle == 0)
         {
             SpawnPrefabAndAttachTo(_prefabDiamondSingle, pipe);
+            return;
+        }
+
+        if (_totalCount % _stepCoinBag == 0)
+        {
+            SpawnPrefabAndAttachTo(_prefabCoinBag, pipe);
             return;
         }
 
