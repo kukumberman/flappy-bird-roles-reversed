@@ -28,7 +28,8 @@ public sealed class MenuHudModel : Observable
     public int MaxScore;
     public bool IsMusicEnabled;
     public bool IsSfxEnabled;
-    public bool SupportVisible;
+    public bool SupporterPackVisible;
+    public bool PremiumStoreVisible;
     public bool TutorialToggleVisible;
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
@@ -169,8 +170,10 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
         if (_btnSupport != null)
         {
-            _btnSupport.gameObject.SetActive(model.SupportVisible);
+            _btnSupport.gameObject.SetActive(model.SupporterPackVisible);
         }
+
+        _btnPremiumStore.gameObject.SetActive(model.PremiumStoreVisible);
 
         _imgLogo.sprite = model.LogoSprite;
 
@@ -315,7 +318,8 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             MaxScore = _scoreManager.MaxScore,
             IsSfxEnabled = _gameModel.IsSfxEnabled,
             IsMusicEnabled = _gameModel.IsMusicEnabled,
-            SupportVisible = IsSupportVisible(),
+            SupporterPackVisible = IsSupportVisible(),
+            PremiumStoreVisible = _inAppPurchasingManager.IsInitialized,
             TutorialToggleVisible = IsTutorialToggleVisible(),
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
@@ -365,13 +369,14 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
 
     private void AdblockManager_OnChanged()
     {
-        _viewModel.SupportVisible = IsSupportVisible();
+        _viewModel.SupporterPackVisible = IsSupportVisible();
         _viewModel.SetChanged();
     }
 
     private void InAppPurchasingManager_OnInitializedEvent()
     {
-        _viewModel.SupportVisible = IsSupportVisible();
+        _viewModel.SupporterPackVisible = IsSupportVisible();
+        _viewModel.PremiumStoreVisible = true;
         _viewModel.SetChanged();
     }
 
