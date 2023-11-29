@@ -267,7 +267,23 @@ namespace Project.States
                 );
                 currency.Amount += pickableCurrency.Currency.Amount;
                 _coinManager.RemoveCoin(pickableCurrency);
+
+                CreateFloatingCurrencyPickupText(
+                    obstacle.transform.position,
+                    pickableCurrency.Currency
+                );
             }
+        }
+
+        private void CreateFloatingCurrencyPickupText(Vector3 position, CurrencyItem currencyItem)
+        {
+            var floatingText = Object.Instantiate(
+                _levelView.FloatingCurrencyTextPrefab,
+                position,
+                Quaternion.identity
+            );
+            floatingText.UpdateVisual(currencyItem.Type, currencyItem.Amount);
+            floatingText.AnimateAndForget();
         }
 
         private void ShowDog()

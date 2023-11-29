@@ -20,4 +20,7 @@ public sealed class LevelView : MonoBehaviour
     [Header("Skin")]
     public BirdSkinPreview GameplayPreview;
     public BirdSkinPreview ShopPreview;
+
+    [Space]
+    public FloatingCurrencyPickupText FloatingCurrencyTextPrefab;
 }

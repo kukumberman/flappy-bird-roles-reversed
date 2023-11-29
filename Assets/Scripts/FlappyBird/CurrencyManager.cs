@@ -86,8 +86,13 @@ public sealed class CurrencyManager
         }
     }
 
+    public static string PrettyCurrencyAsSprite(CurrencyType type)
+    {
+        return string.Format("<sprite name=\"{0}\">", type.ToString());
+    }
+
     public static string PrettyString(CurrencyType type, int amount)
     {
-        return string.Format("<sprite name=\"{0}\"> {1}", type.ToString(), amount);
+        return string.Format("{0} {1}", PrettyCurrencyAsSprite(type), amount);
     }
 }
