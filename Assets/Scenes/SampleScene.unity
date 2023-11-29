@@ -24441,7 +24441,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _audioManager: {fileID: 1914212485}
   _clips:
-  - {fileID: 8300000, guid: f63019caf87ac954eb676e19d53fef9f, type: 3}
+  - {fileID: 8300000, guid: 9b29e24e34acde74c8f0d03297b0303f, type: 3}
+  - {fileID: 8300000, guid: d2cb1374114a4844b89886fc655a0161, type: 3}
+  - {fileID: 8300000, guid: fd585c5d9a53b0847b597885202fc1ac, type: 3}
 --- !u!1001 &2020968926
 PrefabInstance:
   m_ObjectHideFlags: 0
