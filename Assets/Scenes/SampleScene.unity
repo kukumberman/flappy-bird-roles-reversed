@@ -1039,10 +1039,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce935c4051d5f1d41ada4e9e8eda29d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _prefab: {fileID: 1640507050255529754, guid: 9fee758ae7905a4469535b9cb1f7fcf9, type: 3}
   _overrideSeed: 0
   _overridenSeed: 0
   _debugPrintCount: 100
+  _prefabCoinSingle: {fileID: 7001021367514587389, guid: 15419a23945f66449a001972013698b3, type: 3}
+  _prefabCoinBag: {fileID: 7001021367514587389, guid: 2f6a37f651559974d9c4c77f314b283a, type: 3}
+  _prefabDiamondSingle: {fileID: 1640507050255529754, guid: 9fee758ae7905a4469535b9cb1f7fcf9, type: 3}
+  _prefabDiamondBag: {fileID: 7001021367514587389, guid: 25583227402dc1b4c8d6c5ed6eda7bc3, type: 3}
+  _minScoreCoinBag: 25
+  _stepDiamondSingle: 50
+  _stepDiamondBag: 100
 --- !u!4 &212006235
 Transform:
   m_ObjectHideFlags: 0

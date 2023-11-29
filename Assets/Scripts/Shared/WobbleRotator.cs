@@ -18,6 +18,8 @@ public sealed class WobbleRotator : MonoBehaviour
         _elapsedTime += _rotateSpeed * Time.deltaTime;
         float angle = _baseAngle + Mathf.Sin(_elapsedTime) * _maxAngle;
 
-        transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        var currentAngles = transform.localEulerAngles;
+        currentAngles.z = angle;
+        transform.localEulerAngles = currentAngles;
     }
 }

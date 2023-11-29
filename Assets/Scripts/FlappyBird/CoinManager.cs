@@ -10,9 +10,6 @@ public sealed class CoinManager : MonoBehaviour
     private const int kNoMoreThanInSequence = 3;
 
     [SerializeField]
-    private PickableCurrencyItemView _prefab;
-
-    [SerializeField]
     private bool _overrideSeed;
 
     [SerializeField]
@@ -22,10 +19,34 @@ public sealed class CoinManager : MonoBehaviour
     [SerializeField]
     private int _debugPrintCount;
 
+    [Header("Prefabs")]
+    [SerializeField]
+    private PickableCurrencyItemView _prefabCoinSingle;
+
+    [SerializeField]
+    private PickableCurrencyItemView _prefabCoinBag;
+
+    [SerializeField]
+    private PickableCurrencyItemView _prefabDiamondSingle;
+
+    [SerializeField]
+    private PickableCurrencyItemView _prefabDiamondBag;
+
+    [Header("Properties")]
+    [SerializeField]
+    private int _minScoreCoinBag;
+
+    [SerializeField]
+    private int _stepDiamondSingle;
+
+    [SerializeField]
+    private int _stepDiamondBag;
+
     [Inject]
     private Context _context;
 
     private PipeManager _pipeManager;
+    private ScoreManager _scoreManager;
 
     private Dictionary<PipeView, PickableCurrencyItemView> _pipesWithCoin = new();
 
@@ -34,8 +55,11 @@ public sealed class CoinManager : MonoBehaviour
     private int _counterSpawnedSequence;
     private int _counterNotSpawnedSequence;
 
+    private int _totalCount;
+
     public void Initialize()
     {
+        _scoreManager = _context.Get<ScoreManager>();
         _pipeManager = _context.Get<PipeManager>();
         _pipeManager.OnPipeSpawned += PipeManager_OnPipeSpawned;
         _pipeManager.OnPipeDestroyed += PipeManager_OnPipeDestroyed;
@@ -65,10 +89,30 @@ public sealed class CoinManager : MonoBehaviour
 
     private void PipeManager_OnPipeSpawned(PipeView pipe)
     {
+        _totalCount += 1;
+
+        if (_totalCount == _scoreManager.MaxScore && _totalCount > _minScoreCoinBag)
+        {
+            SpawnPrefabAndAttachTo(_prefabCoinBag, pipe);
+            return;
+        }
+
+        if (_totalCount % _stepDiamondBag == 0)
+        {
+            SpawnPrefabAndAttachTo(_prefabDiamondBag, pipe);
+            return;
+        }
+
+        if (_totalCount % _stepDiamondSingle == 0)
+        {
+            SpawnPrefabAndAttachTo(_prefabDiamondSingle, pipe);
+            return;
+        }
+
         if (ShouldSpawn())
         {
-            var coin = Instantiate(_prefab, pipe.transform);
-            _pipesWithCoin.Add(pipe, coin);
+            SpawnPrefabAndAttachTo(_prefabCoinSingle, pipe);
+            return;
         }
     }
 
@@ -78,6 +122,12 @@ public sealed class CoinManager : MonoBehaviour
         {
             Destroy(coin.gameObject);
         }
+    }
+
+    private void SpawnPrefabAndAttachTo(PickableCurrencyItemView prefab, PipeView pipe)
+    {
+        var item = Instantiate(prefab, pipe.transform);
+        _pipesWithCoin.Add(pipe, item);
     }
 
     private bool ShouldSpawn()
@@ -115,6 +165,8 @@ public sealed class CoinManager : MonoBehaviour
 
     private void Setup()
     {
+        _totalCount = 0;
+
         var seed = _overrideSeed ? _overridenSeed : DateTime.Now.Millisecond;
         _random = new Random(seed);
 
