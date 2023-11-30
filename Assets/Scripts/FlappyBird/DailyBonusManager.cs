@@ -7,6 +7,8 @@ public sealed class DailyBonusManager
     public event Action OnIntervalTick;
     public event Action OnRewardClaimed;
 
+    public event Action OnFreeRewardEnergyProduced;
+
     [Inject]
     private Context _context;
 
@@ -16,44 +18,49 @@ public sealed class DailyBonusManager
     [Inject]
     private ProjectGameModel _gameModel;
 
-    private long _nowTimestamp;
-    private long _lastFlooredTimestamp;
+    private TimeIntervalSystem _timeSystem;
 
-    private readonly int _secondsInterval;
+    private EnergySystem _freeRewardEnergySystem;
 
     public int NextRewardIndex => _gameModel.DailyBonusRewardIndex;
 
+    public EnergySystem FreeRewardEnergySystem => _freeRewardEnergySystem;
+
     public DailyBonusManager(int secondsInterval)
     {
-        _secondsInterval = secondsInterval;
+        _timeSystem = new TimeIntervalSystem(secondsInterval);
+        _timeSystem.IntervalTickHandler = () => OnIntervalTick.SafeInvoke();
     }
 
-    public static long FloorTimestampSeconds(long timestamp, long seconds)
+    public void Setup()
     {
-        return timestamp - (timestamp % seconds);
-    }
+        // todo: values from config
+        _freeRewardEnergySystem = new EnergySystem()
+        {
+            MaxAmount = 1,
+            DelayInSeconds = 10,
+            Data = _gameModel.FreeRewardEnergyData
+        };
 
-    public static long TimestampSecondsNow()
-    {
-        return DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-    }
-
-    public static long LocalTimestampSecondsNow()
-    {
-        var ts = DateTimeOffset.UtcNow.Offset - DateTimeOffset.Now.Offset;
-        return DateTimeOffset.UtcNow.ToUnixTimeSeconds() - (long)ts.TotalSeconds;
+        _freeRewardEnergySystem.CalculateNextTimestamp();
+        _freeRewardEnergySystem.TickNow(out var _);
     }
 
     public long GetSecondsToNextReward()
     {
-        var next = _lastFlooredTimestamp + _secondsInterval;
-        return next - _nowTimestamp;
+        return _timeSystem.GetSecondsToNextReward();
     }
 
     public bool IsTodayRewardClaimed()
     {
-        return FloorTimestampSeconds(_nowTimestamp, _secondsInterval)
-            == FloorTimestampSeconds(_gameModel.DailyBonusLastClaimedTimestamp, _secondsInterval);
+        return TimeIntervalSystem.FloorTimestampSeconds(
+                _timeSystem.NowTimestamp,
+                _timeSystem.SecondsInterval
+            )
+            == TimeIntervalSystem.FloorTimestampSeconds(
+                _gameModel.DailyBonusLastClaimedTimestamp,
+                _timeSystem.SecondsInterval
+            );
     }
 
     public bool TryClaimReward(int index)
@@ -76,7 +83,7 @@ public sealed class DailyBonusManager
         var reward = _config.DailyBonusRewards[index];
         reward.Claim(_context);
 
-        _gameModel.DailyBonusLastClaimedTimestamp = LocalTimestampSecondsNow();
+        _gameModel.DailyBonusLastClaimedTimestamp = TimeIntervalSystem.LocalTimestampSecondsNow();
         _gameModel.DailyBonusRewardIndex =
             (_gameModel.DailyBonusRewardIndex + 1) % _config.DailyBonusRewards.Length;
         _gameModel.Save();
@@ -88,15 +95,14 @@ public sealed class DailyBonusManager
 
     public void ProcessTick()
     {
-        _nowTimestamp = LocalTimestampSecondsNow();
+        _timeSystem.Tick();
 
-        var flooredTimestamp = FloorTimestampSeconds(_nowTimestamp, _secondsInterval);
-
-        if (_lastFlooredTimestamp != flooredTimestamp)
+        if (_freeRewardEnergySystem.TickNow(out var _))
         {
-            _lastFlooredTimestamp = flooredTimestamp;
-            OnIntervalTick.SafeInvoke();
-            //UnityEngine.Debug.Log(DateTimeOffset.FromUnixTimeSeconds(flooredTimestamp).UtcDateTime);
+            _gameModel.FreeRewardEnergyData = _freeRewardEnergySystem.Data;
+            _gameModel.Save();
+
+            OnFreeRewardEnergyProduced.SafeInvoke();
         }
     }
 }

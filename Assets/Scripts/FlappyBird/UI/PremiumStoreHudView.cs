@@ -1,5 +1,6 @@
 using System;
 using Core;
+using Game.Core;
 using Game.Core.UI;
 using Game.UI.Hud;
 using Injection;
@@ -17,15 +18,29 @@ public sealed class PremiumStoreHudModel : Observable
     public Localization I18N;
 
     public PremiumStoreItemModel[] ItemModels;
+
+    public bool FreeRewardAvailable;
+    public string FreeRewardText;
+    public string FreeRewardCountdownTimeText;
 }
 
 public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
 {
     public event Action OnCloseButtonClicked;
     public event Action<string> OnItemPurcaseButtonClicked;
+    public event Action OnFreeRewardButtonClicked;
 
     [SerializeField]
     private Button _btnClose;
+
+    [SerializeField]
+    private Text _txtCountdownTimer;
+
+    [SerializeField]
+    private Text _txtFreeReward;
+
+    [SerializeField]
+    private Button _btnFreeReward;
 
     [SerializeField]
     private PopupHudViewAnimated _popupAnimated;
@@ -41,9 +56,13 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     [SerializeField]
     private Text _txtTitle;
 
+    [SerializeField]
+    private Text _txtFreeRewardDescription;
+
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
+        _btnFreeReward.onClick.AddListener(ButtonFreeRewardClickHandler);
 
         if (_popupAnimated != null)
         {
@@ -54,6 +73,7 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     protected override void OnDisable()
     {
         _btnClose.onClick.RemoveListener(ButtonCloseClickHandler);
+        _btnFreeReward.onClick.RemoveListener(ButtonFreeRewardClickHandler);
     }
 
     protected override void OnApplyModel(PremiumStoreHudModel model)
@@ -68,9 +88,17 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
             item.Model = model.ItemModels[i];
             item.OnPurchaseButtonClicked += Item_OnPurchaseButtonClicked;
         }
+
+        _txtFreeReward.text = model.FreeRewardText;
     }
 
-    protected override void OnModelChanged(PremiumStoreHudModel model) { }
+    protected override void OnModelChanged(PremiumStoreHudModel model)
+    {
+        _btnFreeReward.gameObject.SetActive(model.FreeRewardAvailable);
+        _txtCountdownTimer.gameObject.SetActive(!model.FreeRewardAvailable);
+        _txtFreeRewardDescription.gameObject.SetActive(model.FreeRewardAvailable);
+        _txtCountdownTimer.text = model.FreeRewardCountdownTimeText;
+    }
 
     private void ButtonCloseClickHandler()
     {
@@ -82,6 +110,11 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
         {
             OnCloseButtonClicked.SafeInvoke();
         }
+    }
+
+    private void ButtonFreeRewardClickHandler()
+    {
+        OnFreeRewardButtonClicked.SafeInvoke();
     }
 
     private void Item_OnPurchaseButtonClicked(string id)
@@ -97,6 +130,16 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
 
 public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 {
+    private const string kCurrencyRewardFormat =
+        "+{0}<voffset=0.15em><size=0.5em>{1}</size></voffset>";
+
+    // todo: config?
+    private readonly CurrencyItem CurrencyFreeReward = new CurrencyItem()
+    {
+        Amount = 50,
+        Type = CurrencyType.Coins
+    };
+
     public event Action OnClose;
 
     [Inject]
@@ -117,19 +160,34 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     [Inject]
     private AudioManager _audioManager;
 
+    [Inject]
+    private Timer _timer;
+
+    [Inject]
+    private DailyBonusManager _dailyBonusManager;
+
     private PremiumStoreHudModel _viewModel;
 
     protected override void Show()
     {
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
         _view.OnItemPurcaseButtonClicked += View_OnItemPurcaseButtonClicked;
+        _view.OnFreeRewardButtonClicked += View_OnFreeRewardButtonClicked;
 
         _inAppPurchasingManager.OnPurchaseSucceeded += InAppPurchasingManager_OnPurchaseSucceeded;
+        _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
 
         _viewModel = new PremiumStoreHudModel
         {
             I18N = new PremiumStoreHudModel.Localization(),
             ItemModels = new PremiumStoreItemModel[CurrencyManager.PremiumItemIds.Length],
+            FreeRewardText = string.Format(
+                kCurrencyRewardFormat,
+                CurrencyFreeReward.Amount,
+                CurrencyManager.PrettyCurrencyAsSprite(CurrencyFreeReward.Type)
+            ),
+            FreeRewardAvailable = IsFreeRewardAvailable(),
+            FreeRewardCountdownTimeText = PrettyTime(),
         };
 
         for (int i = 0; i < _viewModel.ItemModels.Length; i++)
@@ -175,8 +233,10 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     {
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
         _view.OnItemPurcaseButtonClicked -= View_OnItemPurcaseButtonClicked;
+        _view.OnFreeRewardButtonClicked -= View_OnFreeRewardButtonClicked;
 
         _inAppPurchasingManager.OnPurchaseSucceeded -= InAppPurchasingManager_OnPurchaseSucceeded;
+        _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
     }
 
     private void View_OnCloseButtonClicked()
@@ -187,6 +247,15 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     private void View_OnItemPurcaseButtonClicked(string id)
     {
         _inAppPurchasingManager.Purchase(id);
+    }
+
+    private void View_OnFreeRewardButtonClicked()
+    {
+        // todo: show video
+        if (true)
+        {
+            ClaimReward();
+        }
     }
 
     private void InAppPurchasingManager_OnPurchaseSucceeded(string id)
@@ -216,8 +285,39 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
         }
     }
 
+    private void Timer_ONE_SECOND_TICK()
+    {
+        _viewModel.FreeRewardCountdownTimeText = PrettyTime();
+        _viewModel.FreeRewardAvailable = IsFreeRewardAvailable();
+        _viewModel.SetChanged();
+    }
+
+    private bool IsFreeRewardAvailable()
+    {
+        return _dailyBonusManager.FreeRewardEnergySystem.Data.CurrentAmount > 0;
+    }
+
+    private string PrettyTime()
+    {
+        var seconds = _dailyBonusManager.FreeRewardEnergySystem.SecondsToNextClaim;
+        var str = EnergySystem.FormatSecondsToHoursMinutesSeconds(seconds);
+        return str;
+    }
+
     private void PopulateLocalizedText()
     {
         _viewModel.I18N.Title = _localizationManager.GetValue("premium_store_title");
+    }
+
+    private void ClaimReward()
+    {
+        var currency = _currencyManager.MainWallet.GetCurrency(CurrencyFreeReward.Type);
+        currency.Amount += CurrencyFreeReward.Amount;
+
+        _dailyBonusManager.FreeRewardEnergySystem.ConsumeNow(1);
+
+        _viewModel.FreeRewardCountdownTimeText = PrettyTime();
+        _viewModel.FreeRewardAvailable = IsFreeRewardAvailable();
+        _viewModel.SetChanged();
     }
 }

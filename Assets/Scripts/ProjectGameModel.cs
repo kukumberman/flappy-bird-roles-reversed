@@ -27,6 +27,7 @@ namespace Project
         public string PreferredLanguage;
         public long DailyBonusLastClaimedTimestamp;
         public int DailyBonusRewardIndex;
+        public EnergyData FreeRewardEnergyData;
 
         protected override void PopulateDefaultModel(GameConfig baseConfig)
         {
