@@ -80,6 +80,12 @@ MonoBehaviour:
     DailyBonus:
       IntervalSecondsEditor: 10
       IntervalSecondsProduction: 86400
+    FreeReward:
+      IntervalSecondsEditor: 10
+      IntervalSecondsProduction: 14400
+      Currency:
+        Type: 0
+        _amount: 50
     DogSpawnChance01: 0.15
   DailyBonusRewards:
   - {fileID: 11400000, guid: 64e8560f5c06c9f4180fe3c517d143ae, type: 2}

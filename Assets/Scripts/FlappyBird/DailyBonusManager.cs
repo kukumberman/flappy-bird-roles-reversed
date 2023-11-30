@@ -34,11 +34,15 @@ public sealed class DailyBonusManager
 
     public void Setup()
     {
-        // todo: values from config
+        var props = _config.GameSettings.FreeReward;
+        var seconds = UnityEngine.Application.isEditor
+            ? props.IntervalSecondsEditor
+            : props.IntervalSecondsProduction;
+
         _freeRewardEnergySystem = new EnergySystem()
         {
             MaxAmount = 1,
-            DelayInSeconds = 10,
+            DelayInSeconds = seconds,
             Data = _gameModel.FreeRewardEnergyData
         };
 
@@ -104,5 +108,10 @@ public sealed class DailyBonusManager
 
             OnFreeRewardEnergyProduced.SafeInvoke();
         }
+    }
+
+    public bool IsFreeRewardAvailable()
+    {
+        return _freeRewardEnergySystem.Data.CurrentAmount > 0;
     }
 }

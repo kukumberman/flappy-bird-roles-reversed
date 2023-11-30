@@ -30,7 +30,15 @@ namespace Project.States
         [Inject]
         private EmptyMonoBehaviourScript _monoBehaviour;
 
+        [Inject]
+        private IAdvertisementManager _advertisementManager;
+
+        [Inject]
+        private AdblockManager _adblockManager;
+
         private Coroutine _coroutine;
+
+        private Coroutine _coroutinePreloadVideo;
 
         public override void Initialize()
         {
@@ -42,6 +50,10 @@ namespace Project.States
             {
                 _coroutine = _monoBehaviour.StartCoroutine(CoroutineShowDailyBonus());
             }
+
+            _coroutinePreloadVideo = _monoBehaviour.StartCoroutine(
+                CoroutinePreloadAdvertisementVideo()
+            );
         }
 
         public override void Dispose()
@@ -54,6 +66,12 @@ namespace Project.States
             {
                 _monoBehaviour.StopCoroutine(_coroutine);
                 _coroutine = null;
+            }
+
+            if (_coroutinePreloadVideo != null)
+            {
+                _monoBehaviour.StopCoroutine(_coroutinePreloadVideo);
+                _coroutinePreloadVideo = null;
             }
         }
 
@@ -92,6 +110,19 @@ namespace Project.States
             {
                 _hudManager.HideAdditional<DailyBonusHudMediator>();
             };
+        }
+
+        private IEnumerator CoroutinePreloadAdvertisementVideo()
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(1);
+
+                if (!_adblockManager.HasAdblocker)
+                {
+                    _advertisementManager.LoadRewardedAd();
+                }
+            }
         }
     }
 }

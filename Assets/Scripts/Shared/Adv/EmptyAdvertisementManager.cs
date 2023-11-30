@@ -17,9 +17,10 @@ public sealed class EmptyAdvertisementManager : IAdvertisementManager
         return true;
     }
 
-    public void ShowRewardedAd(string customId = null)
+    public void ShowRewardedAd(string customId = null, Action onComplete = null)
     {
         OnRewardedShown.SafeInvoke(customId);
+        onComplete.SafeInvoke();
     }
 
     public void DestroyRewardedAd() { }

@@ -13,6 +13,7 @@ public sealed class FlappyBirdSettings
     public PreferencesProperties Preferences;
     public CreditsProperties Credits;
     public DailyBonusProperties DailyBonus;
+    public FreeRewardProperties FreeReward;
 
     public float DogSpawnChance01;
 }
@@ -79,6 +80,14 @@ public sealed class DailyBonusProperties
 {
     public int IntervalSecondsEditor;
     public int IntervalSecondsProduction;
+}
+
+[Serializable]
+public sealed class FreeRewardProperties
+{
+    public int IntervalSecondsEditor;
+    public int IntervalSecondsProduction;
+    public CurrencyItem Currency;
 }
 
 [Serializable]

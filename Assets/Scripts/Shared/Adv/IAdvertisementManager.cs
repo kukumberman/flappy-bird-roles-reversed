@@ -13,7 +13,7 @@ public interface IAdvertisementManager
 
     bool CanShowRewardedAdv();
 
-    void ShowRewardedAd(string customId = null);
+    void ShowRewardedAd(string customId = null, Action onComplete = null);
 
     void CreateBannerView();
 

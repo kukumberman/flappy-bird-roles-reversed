@@ -1,5 +1,6 @@
 using System;
 using Core;
+using Game.Core;
 using Game.Core.UI;
 using Game.Enums;
 using Game.Managers;
@@ -34,6 +35,7 @@ public sealed class MenuHudModel : Observable
     public bool TutorialToggleChecked;
     public Sprite LogoSprite;
     public bool IsDailyBonusAvailable;
+    public bool IsFreeRewardAvailable;
     public Localization I18N;
 }
 
@@ -79,6 +81,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private GameObject _contentDailyBonusNotification;
+
+    [SerializeField]
+    private GameObject _contentFreeRewardNotification;
 
     [SerializeField]
     private Toggle _tutorialToggle;
@@ -178,6 +183,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _imgLogo.sprite = model.LogoSprite;
 
         _contentDailyBonusNotification.SetActive(model.IsDailyBonusAvailable);
+        _contentFreeRewardNotification.SetActive(model.IsFreeRewardAvailable);
 
         UpdateLocalizedText();
     }
@@ -286,6 +292,9 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
     [Inject]
     private DailyBonusManager _dailyBonusManager;
 
+    [Inject]
+    private Timer _timer;
+
     private MenuHudModel _viewModel;
 
     protected override void Show()
@@ -301,6 +310,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnDailyBonusButtonClicked += View_OnDailyBonusButtonClicked;
         _view.OnPremiumStoreButtonClicked += View_OnPremiumStoreButtonClicked;
 
+        _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
         _adblockManager.OnChanged += AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent += InAppPurchasingManager_OnInitializedEvent;
 
@@ -324,6 +334,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
             TutorialToggleChecked = _gameModel.SkipTutorial,
             LogoSprite = GetLogoSprite(),
             IsDailyBonusAvailable = !_dailyBonusManager.IsTodayRewardClaimed(),
+            IsFreeRewardAvailable = _dailyBonusManager.IsFreeRewardAvailable(),
             I18N = new MenuHudModel.Localization(),
         };
 
@@ -345,6 +356,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnDailyBonusButtonClicked -= View_OnDailyBonusButtonClicked;
         _view.OnPremiumStoreButtonClicked -= View_OnPremiumStoreButtonClicked;
 
+        _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
         _inAppPurchasingManager.OnInitializedEvent -= InAppPurchasingManager_OnInitializedEvent;
 
@@ -399,6 +411,16 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         if (available != _viewModel.IsDailyBonusAvailable)
         {
             _viewModel.IsDailyBonusAvailable = available;
+            _viewModel.SetChanged();
+        }
+    }
+
+    private void Timer_ONE_SECOND_TICK()
+    {
+        var status = _dailyBonusManager.IsFreeRewardAvailable();
+        if (_viewModel.IsFreeRewardAvailable != status)
+        {
+            _viewModel.IsFreeRewardAvailable = status;
             _viewModel.SetChanged();
         }
     }

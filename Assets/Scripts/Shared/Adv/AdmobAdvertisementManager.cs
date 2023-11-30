@@ -161,7 +161,7 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
         return _rewardedAd != null && _rewardedAd.CanShowAd();
     }
 
-    public void ShowRewardedAd(string customId = null)
+    public void ShowRewardedAd(string customId = null, Action onComplete = null)
     {
         if (_rewardedAd != null && _rewardedAd.CanShowAd())
         {
@@ -178,6 +178,8 @@ public sealed class AdmobAdvertisementManager : IAdvertisementManager
                     );
 
                     OnRewardedShown.SafeInvoke(customId);
+
+                    onComplete.SafeInvoke();
                 }
             );
         }

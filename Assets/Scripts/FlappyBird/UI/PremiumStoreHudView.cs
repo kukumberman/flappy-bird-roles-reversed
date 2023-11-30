@@ -13,12 +13,16 @@ public sealed class PremiumStoreHudModel : Observable
     public sealed class Localization
     {
         public string Title;
+        public string FreeRewardDescriptionDefault;
+        public string FreeRewardDescriptionSupporterPack;
+        public string FreeRewardDescriptionAwait;
     }
 
     public Localization I18N;
 
     public PremiumStoreItemModel[] ItemModels;
 
+    public bool HasSupporterPack;
     public bool FreeRewardAvailable;
     public string FreeRewardText;
     public string FreeRewardCountdownTimeText;
@@ -40,7 +44,8 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     private Text _txtFreeReward;
 
     [SerializeField]
-    private Button _btnFreeReward;
+    private Button _btnFreeRewardDefault,
+        _btnFreeRewardSupporterPack;
 
     [SerializeField]
     private PopupHudViewAnimated _popupAnimated;
@@ -62,7 +67,8 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
-        _btnFreeReward.onClick.AddListener(ButtonFreeRewardClickHandler);
+        _btnFreeRewardDefault.onClick.AddListener(ButtonFreeRewardClickHandler);
+        _btnFreeRewardSupporterPack.onClick.AddListener(ButtonFreeRewardClickHandler);
 
         if (_popupAnimated != null)
         {
@@ -73,7 +79,8 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     protected override void OnDisable()
     {
         _btnClose.onClick.RemoveListener(ButtonCloseClickHandler);
-        _btnFreeReward.onClick.RemoveListener(ButtonFreeRewardClickHandler);
+        _btnFreeRewardDefault.onClick.RemoveListener(ButtonFreeRewardClickHandler);
+        _btnFreeRewardSupporterPack.onClick.RemoveListener(ButtonFreeRewardClickHandler);
     }
 
     protected override void OnApplyModel(PremiumStoreHudModel model)
@@ -94,10 +101,18 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
 
     protected override void OnModelChanged(PremiumStoreHudModel model)
     {
-        _btnFreeReward.gameObject.SetActive(model.FreeRewardAvailable);
+        _btnFreeRewardDefault.gameObject.SetActive(
+            model.FreeRewardAvailable && !model.HasSupporterPack
+        );
+        _btnFreeRewardSupporterPack.gameObject.SetActive(
+            model.FreeRewardAvailable && model.HasSupporterPack
+        );
+        _txtFreeReward.gameObject.SetActive(model.FreeRewardAvailable);
+
         _txtCountdownTimer.gameObject.SetActive(!model.FreeRewardAvailable);
-        _txtFreeRewardDescription.gameObject.SetActive(model.FreeRewardAvailable);
         _txtCountdownTimer.text = model.FreeRewardCountdownTimeText;
+
+        UpdateLocalizedText();
     }
 
     private void ButtonCloseClickHandler()
@@ -125,6 +140,14 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     private void UpdateLocalizedText()
     {
         _txtTitle.text = Model.I18N.Title;
+
+        _txtFreeRewardDescription.text = Model.FreeRewardAvailable
+            ? (
+                Model.HasSupporterPack
+                    ? Model.I18N.FreeRewardDescriptionSupporterPack
+                    : Model.I18N.FreeRewardDescriptionDefault
+            )
+            : Model.I18N.FreeRewardDescriptionAwait;
     }
 }
 
@@ -133,7 +156,9 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     private const string kCurrencyRewardFormat =
         "+{0}<voffset=0.15em><size=0.5em>{1}</size></voffset>";
 
-    // todo: config?
+    private const string kRewardedVideoCustomId = "free_reward";
+
+    // Dima: value is overriden from config
     private readonly CurrencyItem CurrencyFreeReward = new CurrencyItem()
     {
         Amount = 50,
@@ -166,10 +191,23 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     [Inject]
     private DailyBonusManager _dailyBonusManager;
 
+    [Inject]
+    private IAdvertisementManager _advertisementManager;
+
+    [Inject]
+    private AdblockManager _adblockManager;
+
+    [Inject]
+    private GameConfigScriptableObject _gameConfig;
+
     private PremiumStoreHudModel _viewModel;
 
     protected override void Show()
     {
+        var props = _gameConfig.GameSettings.FreeReward;
+        CurrencyFreeReward.Amount = props.Currency.Amount;
+        CurrencyFreeReward.Type = props.Currency.Type;
+
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
         _view.OnItemPurcaseButtonClicked += View_OnItemPurcaseButtonClicked;
         _view.OnFreeRewardButtonClicked += View_OnFreeRewardButtonClicked;
@@ -188,6 +226,7 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
             ),
             FreeRewardAvailable = IsFreeRewardAvailable(),
             FreeRewardCountdownTimeText = PrettyTime(),
+            HasSupporterPack = _adblockManager.HasAdblocker,
         };
 
         for (int i = 0; i < _viewModel.ItemModels.Length; i++)
@@ -251,10 +290,15 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 
     private void View_OnFreeRewardButtonClicked()
     {
-        // todo: show video
-        if (true)
+        if (_adblockManager.HasAdblocker)
         {
             ClaimReward();
+            return;
+        }
+
+        if (_advertisementManager.CanShowRewardedAdv())
+        {
+            _advertisementManager.ShowRewardedAd(kRewardedVideoCustomId, () => ClaimReward());
         }
     }
 
@@ -294,7 +338,7 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 
     private bool IsFreeRewardAvailable()
     {
-        return _dailyBonusManager.FreeRewardEnergySystem.Data.CurrentAmount > 0;
+        return _dailyBonusManager.IsFreeRewardAvailable();
     }
 
     private string PrettyTime()
@@ -307,6 +351,15 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     private void PopulateLocalizedText()
     {
         _viewModel.I18N.Title = _localizationManager.GetValue("premium_store_title");
+        _viewModel.I18N.FreeRewardDescriptionDefault = _localizationManager.GetValue(
+            "premium_store-free_reward-default"
+        );
+        _viewModel.I18N.FreeRewardDescriptionSupporterPack = _localizationManager.GetValue(
+            "premium_store-free_reward-supporter_pack"
+        );
+        _viewModel.I18N.FreeRewardDescriptionAwait = _localizationManager.GetValue(
+            "premium_store-free_reward-await"
+        );
     }
 
     private void ClaimReward()
@@ -315,6 +368,8 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
         currency.Amount += CurrencyFreeReward.Amount;
 
         _dailyBonusManager.FreeRewardEnergySystem.ConsumeNow(1);
+
+        _currencyManager.Save();
 
         _viewModel.FreeRewardCountdownTimeText = PrettyTime();
         _viewModel.FreeRewardAvailable = IsFreeRewardAvailable();
