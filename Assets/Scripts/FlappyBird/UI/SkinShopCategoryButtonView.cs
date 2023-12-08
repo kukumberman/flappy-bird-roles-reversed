@@ -12,6 +12,13 @@ public sealed class SkinShopCategoryButtonView : MonoBehaviour
     [SerializeField]
     private SkinSlotType _slotType;
 
+    [SerializeField]
+    private Image _imgSlot;
+
+    public SkinSlotType SlotType => _slotType;
+
+    public Sprite SlotSprite => _imgSlot.sprite;
+
     private void OnEnable()
     {
         _btn.onClick.AddListener(ButtonClickHandler);

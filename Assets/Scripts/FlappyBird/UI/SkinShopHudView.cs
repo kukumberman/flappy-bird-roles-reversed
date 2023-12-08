@@ -8,6 +8,7 @@ using Injection;
 using Project;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UI.Extensions.CasualGame;
 using Text = TMPro.TextMeshProUGUI;
 
 public sealed class SkinShopHudModel : Observable
@@ -19,6 +20,7 @@ public sealed class SkinShopHudModel : Observable
 
     public CurrencyWallet Wallet;
     public bool AutoRotate;
+    public SkinSlotType SelectSkinSlotType;
     public SkinShopCollectionModel CollectionModel;
     public Localization I18N;
 }
@@ -56,13 +58,26 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     [SerializeField]
     private DraggableImageSkinPreview _draggablePreview;
 
+    [SerializeField]
+    private UIParticleSystem _particleSystemSkinSlot;
+
+    private Material _materialParticleSlot;
+    private Texture _defaultTextureUsedInMaterial;
+
     private Transform _previewTarget;
+
+    public List<SkinSlotType> Slots { get; private set; } = new List<SkinSlotType>();
 
     private void Awake()
     {
         // test
         _previewTarget = GameObject.Find("Skin Preview/Root").transform;
         _draggablePreview.SetTarget(_previewTarget);
+
+        for (int i = 0; i < _slotsButtons.Length; i++)
+        {
+            Slots.Add(_slotsButtons[i].SlotType);
+        }
     }
 
     protected override void OnEnable()
@@ -77,6 +92,9 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
         {
             _slotsButtons[i].OnButtonClicked += SkinShopHudView_OnButtonClicked;
         }
+
+        _materialParticleSlot = _particleSystemSkinSlot.material;
+        _defaultTextureUsedInMaterial = _materialParticleSlot.mainTexture;
     }
 
     protected override void OnDisable()
@@ -91,6 +109,9 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
         {
             _slotsButtons[i].OnButtonClicked -= SkinShopHudView_OnButtonClicked;
         }
+
+        // Dima: avoid asset changes
+        _materialParticleSlot.mainTexture = _defaultTextureUsedInMaterial;
     }
 
     protected override void OnApplyModel(SkinShopHudModel model)
@@ -107,6 +128,9 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
         _toggleAutoRotate.SetIsOnWithoutNotify(model.AutoRotate);
 
         _draggablePreview.AutoRotate = model.AutoRotate;
+
+        var particleTexture = GetSlotSprite(model.SelectSkinSlotType).texture;
+        _materialParticleSlot.mainTexture = particleTexture;
     }
 
     private void ButtonCloseClickHandler()
@@ -142,6 +166,19 @@ public sealed class SkinShopHudView : BaseHudWithModel<SkinShopHudModel>
     private void UpdateLocalizedText()
     {
         _txtAutoRotate.text = Model.I18N.SkinPreviewAutoRotate;
+    }
+
+    private Sprite GetSlotSprite(SkinSlotType type)
+    {
+        for (int i = 0; i < _slotsButtons.Length; i++)
+        {
+            if (_slotsButtons[i].SlotType == type)
+            {
+                return _slotsButtons[i].SlotSprite;
+            }
+        }
+
+        return null;
     }
 }
 
@@ -191,10 +228,13 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _view.OnSkinMainButtonClicked += View_OnSkinMainButtonClicked;
         _view.OnSkinPurchaseButtonClicked += View_OnSkinPurchaseButtonClicked;
 
+        _selectedSlotType = _view.Slots[0];
+
         _viewModel = new SkinShopHudModel()
         {
             Wallet = _currencyManager.MainWallet,
             AutoRotate = _gameModel.SkinPreviewAutoRotate,
+            SelectSkinSlotType = _selectedSlotType,
             CollectionModel = new SkinShopCollectionModel()
             {
                 Items = new List<SkinShopCollectionItemModel>(),
@@ -300,6 +340,9 @@ public sealed class SkinShopHudMediator : Mediator<SkinShopHudView>
         _viewModel.CollectionModel.SetChanged();
 
         ResetSkinPreview();
+
+        _viewModel.SelectSkinSlotType = _selectedSlotType;
+        _viewModel.SetChanged();
     }
 
     private void View_OnSkinMainButtonClicked(string id)
