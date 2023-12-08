@@ -1525,11 +1525,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1842441152962537928, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 492.35
+      value: 492.36
       objectReference: {fileID: 0}
     - target: {fileID: 1842441152962537928, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 57.15
+      value: 57.160004
       objectReference: {fileID: 0}
     - target: {fileID: 1842441152962537928, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1561,11 +1561,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1842441152962537928, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 246.175
+      value: 246.18
       objectReference: {fileID: 0}
     - target: {fileID: 1842441152962537928, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -78.575
+      value: -78.58
       objectReference: {fileID: 0}
     - target: {fileID: 1842441152962537928, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1597,19 +1597,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6371598615299281026, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 492.35
+      value: 492.36
       objectReference: {fileID: 0}
     - target: {fileID: 6371598615299281026, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 57.15
+      value: 57.16
       objectReference: {fileID: 0}
     - target: {fileID: 6371598615299281026, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 246.175
+      value: 246.18
       objectReference: {fileID: 0}
     - target: {fileID: 6371598615299281026, guid: e7771ef435849e44d991cc3b3373894a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -28.575
+      value: -28.58
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
