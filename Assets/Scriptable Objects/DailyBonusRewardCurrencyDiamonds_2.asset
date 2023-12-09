@@ -15,4 +15,4 @@ MonoBehaviour:
   _sprite: {fileID: 21300000, guid: 598c7753da686234e98ef377aaa2fb33, type: 3}
   _currency:
     Type: 1
-    _amount: 5
+    _amount: 3

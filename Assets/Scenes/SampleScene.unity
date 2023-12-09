@@ -1048,8 +1048,8 @@ MonoBehaviour:
   _prefabDiamondBag: {fileID: 7001021367514587389, guid: 25583227402dc1b4c8d6c5ed6eda7bc3, type: 3}
   _minScoreCoinBag: 25
   _stepCoinBag: 20
-  _stepDiamondSingle: 50
-  _stepDiamondBag: 100
+  _stepDiamondSingle: 30
+  _stepDiamondBag: 60
 --- !u!4 &212006235
 Transform:
   m_ObjectHideFlags: 0

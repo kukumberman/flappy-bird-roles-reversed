@@ -2304,7 +2304,6 @@ GameObject:
   - component: {fileID: 8386399164365913126}
   - component: {fileID: 5275364514179169670}
   - component: {fileID: 6969750309483380993}
-  - component: {fileID: 5621968292401889235}
   m_Layer: 5
   m_Name: GameFailure_Vertical
   m_TagString: Untagged
@@ -2474,19 +2473,6 @@ MonoBehaviour:
   _heightWithoutExtraLife: 1100
   _btnAdv: {fileID: 2967785926931700030}
   _btnContinue: {fileID: 4617136721530039185}
---- !u!114 &5621968292401889235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3538450817746907397}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5aeeb9ba2687352458b97e7b4db1a73c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _button: {fileID: 0}
 --- !u!1 &3912399911247449668
 GameObject:
   m_ObjectHideFlags: 0

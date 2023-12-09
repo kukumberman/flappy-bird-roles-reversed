@@ -90,10 +90,10 @@ MonoBehaviour:
     DogSpawnChance01: 0.15
   DailyBonusRewards:
   - {fileID: 11400000, guid: 64e8560f5c06c9f4180fe3c517d143ae, type: 2}
-  - {fileID: 11400000, guid: dfe12bd46b48d3a4fb6fa9a5aa18eb1a, type: 2}
-  - {fileID: 11400000, guid: 1b91ee1703fdac84c9e76ebd7b94e070, type: 2}
   - {fileID: 11400000, guid: 9c0f258e8570b4e4ba36538d175bca41, type: 2}
+  - {fileID: 11400000, guid: dfe12bd46b48d3a4fb6fa9a5aa18eb1a, type: 2}
   - {fileID: 11400000, guid: 8b50e7a77df1b8346b1781e230576eaa, type: 2}
+  - {fileID: 11400000, guid: 1b91ee1703fdac84c9e76ebd7b94e070, type: 2}
   - {fileID: 11400000, guid: c15969d045213d14cba98253529b998b, type: 2}
   EyesSkins:
   - {fileID: 11400000, guid: 49477fd5158757e4e9a78b130b0077bf, type: 2}
