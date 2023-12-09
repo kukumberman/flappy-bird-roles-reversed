@@ -40,6 +40,12 @@ public sealed class CurrencyManager
 
     public void Setup()
     {
+        // Dima: fix when user have save file with no wallet
+        if (_gameModel.Wallet == null)
+        {
+            _gameModel.Wallet = new CurrencyWallet();
+        }
+
         for (int i = 0; i < DefinedCurrencies.Length; i++)
         {
             var type = DefinedCurrencies[i];
