@@ -129,7 +129,8 @@ public sealed class DailyBonusManager
         {
             if (_gameModel.DailyBonusRewardIndex > 0)
             {
-                // oops you skipped a reward combo
+                UnityEngine.Debug.LogWarning("oops you skipped a reward combo");
+
                 _gameModel.DailyBonusRewardIndex = 0;
                 _gameModel.Save();
             }
@@ -138,9 +139,14 @@ public sealed class DailyBonusManager
 
     private bool IsRewardSkipped()
     {
-        var differenceInSeconds =
-            _timeSystem.NowTimestamp - _gameModel.DailyBonusLastClaimedTimestamp;
-        return differenceInSeconds > _timeSystem.SecondsInterval;
+        var interval = _timeSystem.SecondsInterval;
+        var t1 = TimeIntervalSystem.FloorTimestampSeconds(_timeSystem.NowTimestamp, interval);
+        var t2 = TimeIntervalSystem.FloorTimestampSeconds(
+            _gameModel.DailyBonusLastClaimedTimestamp,
+            interval
+        );
+        var differenceInSeconds = t1 - t2;
+        return differenceInSeconds > interval;
     }
 
     private void IntervalTickHandler()
