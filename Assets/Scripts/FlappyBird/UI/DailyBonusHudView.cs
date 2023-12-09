@@ -18,6 +18,7 @@ public sealed class DailyBonusHudModel : Observable
         public string Note;
     }
 
+    public bool ValidateCombo;
     public string CountdownTimeText;
 
     public Localization I18N;
@@ -98,6 +99,8 @@ public sealed class DailyBonusHudView : BaseHudWithModel<DailyBonusHudModel>
 
     protected override void OnModelChanged(DailyBonusHudModel model)
     {
+        _txtNote.gameObject.SetActive(!model.ValidateCombo);
+
         UpdateLocalizedText();
 
         _txtCountdownTimer.text = model.CountdownTimeText;
@@ -170,6 +173,7 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
                 Note = _localizationManager.GetValue("daily_bonus_note"),
             },
             CountdownTimeText = PrettyTime(),
+            ValidateCombo = _config.GameSettings.DailyBonus.ValidateCombo,
             ItemModels = new List<DailyBonusItemModel>(),
         };
 
@@ -299,6 +303,7 @@ public sealed class DailyBonusHudMediator : Mediator<DailyBonusHudView>
     private void Timer_ONE_SECOND_TICK()
     {
         _viewModel.CountdownTimeText = PrettyTime();
+        _viewModel.ValidateCombo = _config.GameSettings.DailyBonus.ValidateCombo;
         _viewModel.SetChanged();
     }
 

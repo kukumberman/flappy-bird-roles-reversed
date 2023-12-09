@@ -29,11 +29,14 @@ public sealed class DailyBonusManager
     public DailyBonusManager(int secondsInterval)
     {
         _timeSystem = new TimeIntervalSystem(secondsInterval);
-        _timeSystem.IntervalTickHandler = () => OnIntervalTick.SafeInvoke();
+        _timeSystem.IntervalTickHandler = IntervalTickHandler;
     }
 
     public void Setup()
     {
+        _timeSystem.TickNow();
+        ValidateComboIfNeeded();
+
         var props = _config.GameSettings.FreeReward;
         var seconds = UnityEngine.Application.isEditor
             ? props.IntervalSecondsEditor
@@ -113,5 +116,37 @@ public sealed class DailyBonusManager
     public bool IsFreeRewardAvailable()
     {
         return _freeRewardEnergySystem.Data.CurrentAmount > 0;
+    }
+
+    private void ValidateComboIfNeeded()
+    {
+        if (!_config.GameSettings.DailyBonus.ValidateCombo)
+        {
+            return;
+        }
+
+        if (IsRewardSkipped())
+        {
+            if (_gameModel.DailyBonusRewardIndex > 0)
+            {
+                // oops you skipped a reward combo
+                _gameModel.DailyBonusRewardIndex = 0;
+                _gameModel.Save();
+            }
+        }
+    }
+
+    private bool IsRewardSkipped()
+    {
+        var differenceInSeconds =
+            _timeSystem.NowTimestamp - _gameModel.DailyBonusLastClaimedTimestamp;
+        return differenceInSeconds > _timeSystem.SecondsInterval;
+    }
+
+    private void IntervalTickHandler()
+    {
+        ValidateComboIfNeeded();
+
+        OnIntervalTick.SafeInvoke();
     }
 }

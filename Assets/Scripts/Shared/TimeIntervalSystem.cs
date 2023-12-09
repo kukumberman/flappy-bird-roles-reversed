@@ -33,6 +33,11 @@ public sealed class TimeIntervalSystem
         }
     }
 
+    public void TickNow()
+    {
+        NowTimestamp = LocalTimestampSecondsNow();
+    }
+
     public static long FloorTimestampSeconds(long timestamp, long seconds)
     {
         return timestamp - (timestamp % seconds);

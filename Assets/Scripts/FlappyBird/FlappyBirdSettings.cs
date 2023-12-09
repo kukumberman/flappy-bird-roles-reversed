@@ -80,6 +80,7 @@ public sealed class DailyBonusProperties
 {
     public int IntervalSecondsEditor;
     public int IntervalSecondsProduction;
+    public bool ValidateCombo;
 }
 
 [Serializable]

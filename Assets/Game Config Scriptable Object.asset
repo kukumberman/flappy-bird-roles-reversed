@@ -80,6 +80,7 @@ MonoBehaviour:
     DailyBonus:
       IntervalSecondsEditor: 10
       IntervalSecondsProduction: 86400
+      ValidateCombo: 1
     FreeReward:
       IntervalSecondsEditor: 10
       IntervalSecondsProduction: 14400
