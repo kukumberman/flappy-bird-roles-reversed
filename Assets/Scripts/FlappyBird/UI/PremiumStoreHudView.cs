@@ -64,6 +64,12 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
     [SerializeField]
     private Text _txtFreeRewardDescription;
 
+    [Header("Extra")]
+    [SerializeField]
+    private Transform _socketFloatingTextOrigin;
+
+    public Transform SocketFloatingTextOrigin => _socketFloatingTextOrigin;
+
     protected override void OnEnable()
     {
         _btnClose.onClick.AddListener(ButtonCloseClickHandler);
@@ -199,6 +205,9 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 
     [Inject]
     private GameConfigScriptableObject _gameConfig;
+
+    [Inject]
+    private LevelView _levelView;
 
     private PremiumStoreHudModel _viewModel;
 
@@ -374,5 +383,26 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
         _viewModel.FreeRewardCountdownTimeText = PrettyTime();
         _viewModel.FreeRewardAvailable = IsFreeRewardAvailable();
         _viewModel.SetChanged();
+
+        _levelView.AudioCoin.PlayRandomSound();
+
+        CreateFloatingText();
+    }
+
+    private void CreateFloatingText()
+    {
+        var parent = Context.Current.Get<Game.UI.GameView>().Canvas.transform;
+        var position = _view.SocketFloatingTextOrigin.position;
+        var floatingText = UnityEngine.Object.Instantiate(
+            _levelView.PrefabFloatingTextUI,
+            position,
+            Quaternion.identity,
+            parent
+        );
+        floatingText.UpdateVisual(
+            CurrencyFreeReward.Amount,
+            CurrencyManager.PrettyCurrencyAsSprite(CurrencyFreeReward.Type)
+        );
+        floatingText.AnimateAndForget();
     }
 }

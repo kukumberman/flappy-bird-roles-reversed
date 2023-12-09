@@ -47,8 +47,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _txt: {fileID: 3770800438724892301}
   _format: +{0}<voffset=0.15em><size=0.5em>{1}</size></voffset>
-  _tweenDuration: 0.5
+  _canvasGroup: {fileID: 0}
+  _tweenMoveDuration: 0.5
   _tweenAlphaDelay: 0.5
+  _tweenAlphaDuration: 0.5
   _heightOffset: 1.5
 --- !u!1 &8146535378027760884
 GameObject:

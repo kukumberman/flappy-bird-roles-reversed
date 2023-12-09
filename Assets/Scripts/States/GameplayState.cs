@@ -282,7 +282,10 @@ namespace Project.States
                 position,
                 Quaternion.identity
             );
-            floatingText.UpdateVisual(currencyItem.Type, currencyItem.Amount);
+            floatingText.UpdateVisual(
+                currencyItem.Amount,
+                CurrencyManager.PrettyCurrencyAsSprite(currencyItem.Type)
+            );
             floatingText.AnimateAndForget();
         }
 

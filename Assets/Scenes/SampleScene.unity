@@ -23488,6 +23488,7 @@ MonoBehaviour:
   GameplayPreview: {fileID: 919132148617523225}
   ShopPreview: {fileID: 701417899}
   FloatingCurrencyTextPrefab: {fileID: 656603452361162222, guid: d130a7a414532d645ab826820c1d05d9, type: 3}
+  PrefabFloatingTextUI: {fileID: 344802620584167274, guid: 627134ff1d0400548a29f628fb93f33a, type: 3}
 --- !u!114 &1914212485
 MonoBehaviour:
   m_ObjectHideFlags: 0

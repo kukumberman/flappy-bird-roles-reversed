@@ -1145,6 +1145,7 @@ MonoBehaviour:
   _contentParent: {fileID: 260923821796517785}
   _txtTitle: {fileID: 7251934458242712071}
   _txtFreeRewardDescription: {fileID: 7305168641401536944}
+  _socketFloatingTextOrigin: {fileID: 5134288765865737888}
 --- !u!114 &8522858891143459055
 MonoBehaviour:
   m_ObjectHideFlags: 0

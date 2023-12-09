@@ -23,4 +23,5 @@ public sealed class LevelView : MonoBehaviour
 
     [Space]
     public FloatingCurrencyPickupText FloatingCurrencyTextPrefab;
+    public FloatingCurrencyPickupText PrefabFloatingTextUI;
 }
