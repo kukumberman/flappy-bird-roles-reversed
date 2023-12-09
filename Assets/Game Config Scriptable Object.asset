@@ -77,6 +77,7 @@ MonoBehaviour:
         - Arficord
         - Mark Rammo
         - "Sapraudny Bie\u0142arus"
+        - Rangeon
     DailyBonus:
       IntervalSecondsEditor: 10
       IntervalSecondsProduction: 86400
