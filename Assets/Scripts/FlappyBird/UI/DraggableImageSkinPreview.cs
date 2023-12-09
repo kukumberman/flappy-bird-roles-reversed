@@ -27,6 +27,9 @@ public sealed class DraggableImageSkinPreview
     [SerializeField]
     private float _timeToAutoRotation = 2f;
 
+    [SerializeField]
+    private int _stepAngle = 45;
+
     private bool _isDragging = false;
     private Vector3 _clickedPosition;
     private float _difference;
@@ -72,6 +75,7 @@ public sealed class DraggableImageSkinPreview
     {
         _isDragging = true;
         _clickedPosition = Input.mousePosition;
+        _previousDifference = _targetAngle;
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -105,5 +109,24 @@ public sealed class DraggableImageSkinPreview
                 _targetAngle = _angle;
             }
         }
+    }
+
+    public void RotateStepInDirection(int direction)
+    {
+        if (_isDragging)
+        {
+            return;
+        }
+
+        if (direction == 0)
+        {
+            return;
+        }
+
+        var dir = Mathf.Sign(direction);
+
+        _targetAngle += dir * _stepAngle;
+
+        _previousDifference = _targetAngle;
     }
 }
