@@ -146,7 +146,7 @@ MonoBehaviour:
   _contentWhenSelected: {fileID: 4233974240445590587}
   _currencyColors:
   - Type: 0
-    Color: {r: 0.9056604, g: 0.7844334, b: 0.15806337, a: 1}
+    Color: {r: 0.9622642, g: 0.80339986, b: 0.25872195, a: 1}
   - Type: 1
     Color: {r: 0.8396226, g: 0.29703632, b: 0.7566388, a: 1}
 --- !u!1 &1507571339943325778
@@ -392,7 +392,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -50, y: 75}
+  m_AnchoredPosition: {x: -57, y: 58}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1393400652348843239
@@ -585,7 +585,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &924488008283642635
 RectTransform:
   m_ObjectHideFlags: 0
