@@ -11339,6 +11339,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _itemPrefab: {fileID: 1968474804954888519, guid: ef39d068e6bbe3c498be31a1a1847b82, type: 3}
   _contentParent: {fileID: 8327317675635353460}
+  _scrollRect: {fileID: 2730136974349027552}
 --- !u!1 &3475134643917942687
 GameObject:
   m_ObjectHideFlags: 0

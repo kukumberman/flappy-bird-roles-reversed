@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Core;
 using UnityEngine;
+using UnityEngine.UI;
 
 public sealed class SkinShopCollectionModel : Observable
 {
@@ -19,8 +20,13 @@ public sealed class SkinShopCollectionView : BehaviourWithModel<SkinShopCollecti
     [SerializeField]
     private Transform _contentParent;
 
+    [SerializeField]
+    private ScrollRect _scrollRect;
+
     protected override void OnModelChanged(SkinShopCollectionModel model)
     {
+        ResetScrollPosition();
+
         _contentParent.DestroyChildrens();
 
         for (int i = 0; i < model.Items.Count; i++)
@@ -40,5 +46,15 @@ public sealed class SkinShopCollectionView : BehaviourWithModel<SkinShopCollecti
     private void Item_OnSkinPurchaseButtonClicked(string id)
     {
         OnSkinPurchaseButtonClicked.SafeInvoke(id);
+    }
+
+    private void ResetScrollPosition()
+    {
+        _scrollRect.StopMovement();
+
+        var rectTransform = _contentParent as RectTransform;
+        var pos = rectTransform.anchoredPosition;
+        pos.y = 0;
+        rectTransform.anchoredPosition = pos;
     }
 }
