@@ -31,7 +31,8 @@ public sealed class PremiumStoreHudModel : Observable
 public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
 {
     public event Action OnCloseButtonClicked;
-    public event Action<string> OnItemPurcaseButtonClicked;
+    public event Action<string> OnItemPurchaseButtonClicked;
+    public event Action<string> DebugOnItemPurchaseButtonClicked;
     public event Action OnFreeRewardButtonClicked;
 
     [SerializeField]
@@ -140,7 +141,16 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
 
     private void Item_OnPurchaseButtonClicked(string id)
     {
-        OnItemPurcaseButtonClicked.SafeInvoke(id);
+        if (Input.touchCount == 2)
+        {
+            if (new Rect(0, 0, 100, 100).Contains(Input.GetTouch(0).position))
+            {
+                DebugOnItemPurchaseButtonClicked.SafeInvoke(id);
+                return;
+            }
+        }
+
+        OnItemPurchaseButtonClicked.SafeInvoke(id);
     }
 
     private void UpdateLocalizedText()
@@ -218,8 +228,9 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
         CurrencyFreeReward.Type = props.Currency.Type;
 
         _view.OnCloseButtonClicked += View_OnCloseButtonClicked;
-        _view.OnItemPurcaseButtonClicked += View_OnItemPurcaseButtonClicked;
+        _view.OnItemPurchaseButtonClicked += View_OnItemPurchaseButtonClicked;
         _view.OnFreeRewardButtonClicked += View_OnFreeRewardButtonClicked;
+        _view.DebugOnItemPurchaseButtonClicked += View_DebugOnItemPurchaseButtonClicked;
 
         _inAppPurchasingManager.OnPurchaseSucceeded += InAppPurchasingManager_OnPurchaseSucceeded;
         _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
@@ -280,8 +291,9 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
     protected override void Hide()
     {
         _view.OnCloseButtonClicked -= View_OnCloseButtonClicked;
-        _view.OnItemPurcaseButtonClicked -= View_OnItemPurcaseButtonClicked;
+        _view.OnItemPurchaseButtonClicked -= View_OnItemPurchaseButtonClicked;
         _view.OnFreeRewardButtonClicked -= View_OnFreeRewardButtonClicked;
+        _view.DebugOnItemPurchaseButtonClicked -= View_DebugOnItemPurchaseButtonClicked;
 
         _inAppPurchasingManager.OnPurchaseSucceeded -= InAppPurchasingManager_OnPurchaseSucceeded;
         _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
@@ -292,9 +304,14 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
         OnClose.SafeInvoke();
     }
 
-    private void View_OnItemPurcaseButtonClicked(string id)
+    private void View_OnItemPurchaseButtonClicked(string id)
     {
         _inAppPurchasingManager.Purchase(id);
+    }
+
+    private void View_DebugOnItemPurchaseButtonClicked(string id)
+    {
+        InAppPurchasingManager_OnPurchaseSucceeded(id);
     }
 
     private void View_OnFreeRewardButtonClicked()
@@ -334,6 +351,8 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 
                 var clip = _audioStorage.Get("premium_store_purchased");
                 _audioManager.PlayOneShot(clip);
+
+                CreateCurrencyFloatingText((int)payout.quantity, currencyType);
             }
         }
     }
@@ -386,10 +405,10 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
 
         _levelView.AudioCoin.PlayRandomSound();
 
-        CreateFloatingText();
+        CreateCurrencyFloatingText(CurrencyFreeReward.Amount, CurrencyFreeReward.Type);
     }
 
-    private void CreateFloatingText()
+    private void CreateCurrencyFloatingText(int amount, CurrencyType type)
     {
         var parent = Context.Current.Get<Game.UI.GameView>().Canvas.transform;
         var position = _view.SocketFloatingTextOrigin.position;
@@ -399,10 +418,7 @@ public sealed class PremiumStoreHudMediator : Mediator<PremiumStoreHudView>
             Quaternion.identity,
             parent
         );
-        floatingText.UpdateVisual(
-            CurrencyFreeReward.Amount,
-            CurrencyManager.PrettyCurrencyAsSprite(CurrencyFreeReward.Type)
-        );
+        floatingText.UpdateVisual(amount, CurrencyManager.PrettyCurrencyAsSprite(type));
         floatingText.AnimateAndForget();
     }
 }
