@@ -119,6 +119,11 @@ public sealed class InputManager
         }
     }
 
+    public bool BackButtonPressedThisFrame()
+    {
+        return Input.GetKeyDown(KeyCode.Escape);
+    }
+
     private void HandlePointerDrag()
     {
         if (_inputStrategy.GetKeyDown())

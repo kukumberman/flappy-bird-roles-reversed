@@ -171,15 +171,16 @@ namespace Project.States
         {
             _inputManager.DoUpdate();
 
-            //Dima: also should work on Android when back button clicked
-            //Dima: todo - add toggle?
-            if (
-                Input.GetKeyDown(KeyCode.Escape)
-                && !_pauseManager.IsPaused
-                && _birdController.IsAlive
-            )
+            if (_inputManager.BackButtonPressedThisFrame() && _birdController.IsAlive)
             {
-                ShowPauseHud();
+                if (!_pauseManager.IsPaused)
+                {
+                    ShowPauseHud();
+                }
+                else
+                {
+                    PauseHud_OnContinueClicked();
+                }
             }
 
             if (_pauseManager.IsPaused)
@@ -385,6 +386,11 @@ namespace Project.States
         {
             UnsubscribeFromPauseHud();
             _hudManager.HideAdditional<PauseHudMediator>();
+
+            if (_countdownHud != null)
+            {
+                return;
+            }
 
             _countdownHud = _hudManager.ShowAdditional<CountdownHudMediator>();
             _countdownHud.OnEnd += Pause_CountdownHud_OnEnd;

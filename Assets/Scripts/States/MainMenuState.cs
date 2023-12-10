@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Game.Core;
 using Game.Managers;
@@ -9,6 +10,17 @@ namespace Project.States
 {
     public sealed class MainMenuState : GameState
     {
+        private readonly Type[] HudTypesArray = new Type[]
+        {
+            typeof(SettingsHudMediator),
+            typeof(DailyBonusHudMediator),
+            // Dima: temporary broken
+            // typeof(CreditsHudMediator),
+            typeof(PremiumStoreHudMediator),
+            typeof(SkinShopConfirmPopupHudMediator),
+            typeof(SkinShopHudMediator),
+        };
+
         [Inject]
         private HudManager _hudManager;
 
@@ -35,6 +47,9 @@ namespace Project.States
 
         [Inject]
         private AdblockManager _adblockManager;
+
+        [Inject]
+        private InputManager _inputManager;
 
         private Coroutine _coroutine;
 
@@ -82,6 +97,11 @@ namespace Project.States
             _parallaxManager.DoUpdate();
 
             _dailyBonusManager.ProcessTick();
+
+            if (_inputManager.BackButtonPressedThisFrame())
+            {
+                PopHudIfNeeded();
+            }
         }
 
         private bool ShouldShowDailyBonus()
@@ -121,6 +141,20 @@ namespace Project.States
                 if (!_adblockManager.HasAdblocker)
                 {
                     _advertisementManager.LoadRewardedAd();
+                }
+            }
+        }
+
+        private void PopHudIfNeeded()
+        {
+            for (int i = 0; i < HudTypesArray.Length; i++)
+            {
+                var type = HudTypesArray[i];
+
+                if (_hudManager.IsShowed(type))
+                {
+                    _hudManager.HideAdditional(type);
+                    break;
                 }
             }
         }
