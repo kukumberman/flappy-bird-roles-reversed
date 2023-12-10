@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Kukumberman.SecuredVariables;
 
 [JsonConverter(typeof(StringEnumConverter))]
 public enum CurrencyType
@@ -20,10 +21,24 @@ public sealed class CurrencyItem
 
     public int Amount
     {
-        get => _amount;
+        get
+        {
+            if (_securedVar == null)
+            {
+                _securedVar = new SecuredInt32(_amount);
+            }
+            return _securedVar.Value;
+        }
         set
         {
-            _amount = value;
+            if (_securedVar == null)
+            {
+                _securedVar = new SecuredInt32(value);
+            }
+            else
+            {
+                _securedVar.Value = value;
+            }
             OnAmountChanged.SafeInvoke(this);
         }
     }
@@ -31,9 +46,18 @@ public sealed class CurrencyItem
     [SerializeField]
     private int _amount;
 
+    private SecuredInt32 _securedVar;
+
     public void SetValueWithoutNotify(int value)
     {
-        _amount = value;
+        if (_securedVar == null)
+        {
+            _securedVar = new SecuredInt32(value);
+        }
+        else
+        {
+            _securedVar.Value = value;
+        }
     }
 }
 
