@@ -41,6 +41,8 @@ public sealed class MenuHudModel : Observable
 
 public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 {
+    private int kDebugTouchCount = 3;
+
     public event Action OnPlayButtonClicked;
     public event Action OnSkinShopButtonClicked;
     public event Action OnSettingsButtonClicked;
@@ -51,7 +53,9 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     public event Action OnDailyBonusButtonClicked;
     public event Action OnPremiumStoreButtonClicked;
     public event Action<bool> OnToggleValueChanged;
+    public event Action DebugOnTutorialSkipRequested;
 
+    #region SerializeField
     [SerializeField]
     private Image _imgLogo;
 
@@ -120,6 +124,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
 
     [SerializeField]
     private Text _txtSkipTutorial;
+    #endregion
 
     protected override void OnEnable()
     {
@@ -157,14 +162,16 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
     }
 
+    private void Update()
+    {
+        HandleDebugInput();
+    }
+
     protected override void OnApplyModel(MenuHudModel model)
     {
         _currencyCollectionView.Setup(model.Wallet);
 
-        for (int i = 0; i < _contentsFirstTimeEnter.Length; i++)
-        {
-            _contentsFirstTimeEnter[i].SetActive(model.TutorialToggleVisible);
-        }
+        Update1stTimeVisibility();
     }
 
     protected override void OnModelChanged(MenuHudModel model)
@@ -186,6 +193,8 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _contentFreeRewardNotification.SetActive(model.IsFreeRewardAvailable);
 
         UpdateLocalizedText();
+
+        Update1stTimeVisibility();
     }
 
     public void SetVisible(bool active)
@@ -196,6 +205,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         }
     }
 
+    #region ClickHandler
     private void ButtonPlayClickHandler()
     {
         OnPlayButtonClicked.SafeInvoke();
@@ -240,6 +250,7 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
     {
         OnPremiumStoreButtonClicked.SafeInvoke();
     }
+    #endregion
 
     private void ToggleTutorialValueChanged(bool isOn)
     {
@@ -254,6 +265,50 @@ public sealed class MenuHudView : BaseHudWithModel<MenuHudModel>
         _txtSettings.text = Model.I18N.Settings;
         _txtSupportUs.text = Model.I18N.SupportUs;
         _txtSkipTutorial.text = Model.I18N.SkipTutorial;
+    }
+
+    private void Update1stTimeVisibility()
+    {
+        for (int i = 0; i < _contentsFirstTimeEnter.Length; i++)
+        {
+            _contentsFirstTimeEnter[i].SetActive(Model.TutorialToggleVisible);
+        }
+    }
+
+    private void HandleDebugInput()
+    {
+        if (Input.GetKeyDown(KeyCode.Mouse1))
+        {
+            var mousePosition = Input.mousePosition;
+            var localMousePosition = _imgLogo.rectTransform.InverseTransformPoint(mousePosition);
+            if (_imgLogo.rectTransform.rect.Contains(localMousePosition))
+            {
+                DebugOnTutorialSkipRequested.SafeInvoke();
+            }
+        }
+
+        if (Input.touchCount == kDebugTouchCount)
+        {
+            var contains = true;
+
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                var mousePosition = Input.GetTouch(i).position;
+                var localMousePosition = _imgLogo.rectTransform.InverseTransformPoint(
+                    mousePosition
+                );
+                if (!_imgLogo.rectTransform.rect.Contains(localMousePosition))
+                {
+                    contains = false;
+                    break;
+                }
+            }
+
+            if (contains)
+            {
+                DebugOnTutorialSkipRequested.SafeInvoke();
+            }
+        }
     }
 }
 
@@ -309,6 +364,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnCreditsButtonClicked += View_OnCreditsButtonClicked;
         _view.OnDailyBonusButtonClicked += View_OnDailyBonusButtonClicked;
         _view.OnPremiumStoreButtonClicked += View_OnPremiumStoreButtonClicked;
+        _view.DebugOnTutorialSkipRequested += View_DebugOnTutorialSkipRequested;
 
         _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
         _adblockManager.OnChanged += AdblockManager_OnChanged;
@@ -355,6 +411,7 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         _view.OnCreditsButtonClicked -= View_OnCreditsButtonClicked;
         _view.OnDailyBonusButtonClicked -= View_OnDailyBonusButtonClicked;
         _view.OnPremiumStoreButtonClicked -= View_OnPremiumStoreButtonClicked;
+        _view.DebugOnTutorialSkipRequested -= View_DebugOnTutorialSkipRequested;
 
         _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
         _adblockManager.OnChanged -= AdblockManager_OnChanged;
@@ -554,5 +611,16 @@ public sealed class MenuHudMediator : Mediator<MenuHudView>
         {
             _hudManager.HideAdditional<PremiumStoreHudMediator>();
         };
+    }
+
+    private void View_DebugOnTutorialSkipRequested()
+    {
+        _gameModel.TutorialCompleted = true;
+        _gameModel.SkipTutorial = true;
+        _gameModel.Save();
+
+        _viewModel.TutorialToggleVisible = _gameModel.TutorialCompleted;
+        _viewModel.TutorialToggleChecked = _gameModel.SkipTutorial;
+        _viewModel.SetChanged();
     }
 }
