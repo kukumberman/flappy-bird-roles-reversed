@@ -141,7 +141,7 @@ public sealed class PremiumStoreHudView : BaseHudWithModel<PremiumStoreHudModel>
 
     private void Item_OnPurchaseButtonClicked(string id)
     {
-        if (Input.touchCount == 2)
+        if (Debug.isDebugBuild && Input.touchCount == 2)
         {
             if (new Rect(0, 0, 100, 100).Contains(Input.GetTouch(0).position))
             {
