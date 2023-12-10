@@ -13,6 +13,7 @@ namespace Project.States
         private readonly Type[] HudTypesArray = new Type[]
         {
             typeof(SettingsHudMediator),
+            typeof(SupportUsHudMediator),
             typeof(DailyBonusHudMediator),
             // Dima: temporary broken
             // typeof(CreditsHudMediator),
