@@ -21,7 +21,7 @@
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.1.0"
       },
-      "hash": "92a54d904c2b0f3ae3a600bcc4cbc78f0475534d"
+      "hash": "3d739668da08c6f13f20947413dd08ff04cd2c59"
     },
     "com.kukumberman.unity-webgl-utils": {
       "version": "https://github.com/kukumberman/Unity-Webgl-Utils.git",
