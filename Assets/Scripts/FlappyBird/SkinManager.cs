@@ -18,6 +18,10 @@ public sealed class SkinManager
     private List<SkinScriptableObject> _faceSkins = null;
     private List<SkinScriptableObject> _headSkins = null;
 
+    public List<SkinScriptableObject> EyesSkins => _eyesSkins;
+    public List<SkinScriptableObject> FaceSkins => _faceSkins;
+    public List<SkinScriptableObject> HeadSkins => _headSkins;
+
     public void UnlockDefaultIfNeeded()
     {
         if (_gameModel.UnlockedSkins == null)
