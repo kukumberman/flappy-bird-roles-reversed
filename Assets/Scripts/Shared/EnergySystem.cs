@@ -1,6 +1,6 @@
 using System;
 
-public struct EnergyData
+public class EnergyData
 {
     public int CurrentAmount;
     public long LastProducedTimestamp;

@@ -42,6 +42,15 @@ public sealed class DailyBonusManager
             ? props.IntervalSecondsEditor
             : props.IntervalSecondsProduction;
 
+        if (_gameModel.FreeRewardEnergyData == null)
+        {
+            _gameModel.FreeRewardEnergyData = new EnergyData
+            {
+                CurrentAmount = 0,
+                LastProducedTimestamp = 0,
+            };
+        }
+
         _freeRewardEnergySystem = new EnergySystem()
         {
             MaxAmount = 1,
@@ -106,7 +115,6 @@ public sealed class DailyBonusManager
 
         if (_freeRewardEnergySystem.TickNow(out var _))
         {
-            _gameModel.FreeRewardEnergyData = _freeRewardEnergySystem.Data;
             _gameModel.Save();
 
             OnFreeRewardEnergyProduced.SafeInvoke();
