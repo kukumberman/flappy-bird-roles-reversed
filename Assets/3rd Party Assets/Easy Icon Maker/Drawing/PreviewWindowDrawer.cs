@@ -164,6 +164,7 @@ namespace EasyIconMaker
         private float cameraRotX = PreviewSceneInstance.CameraContainer.transform.localEulerAngles.x - 360f;
         private float cameraRotY = PreviewSceneInstance.CameraContainer.transform.localEulerAngles.y;
         private bool cameraOrt = PreviewSceneInstance.PreviewCamera.orthographic;
+        private float cameraFov = PreviewSceneInstance.PreviewCamera.fieldOfView;
         private float cameraPosX = PreviewSceneInstance.PreviewCamera.transform.localPosition.x;
         private float cameraPosY = PreviewSceneInstance.PreviewCamera.transform.localPosition.y;
         private float cameraPosZ = PreviewSceneInstance.PreviewCamera.transform.localPosition.z;
@@ -207,6 +208,14 @@ namespace EasyIconMaker
                 EditorGUILayout.BeginHorizontal();
                 cameraOrt = EditorGUILayout.Toggle("Projection Orthographic", cameraOrt);
                 EditorGUILayout.EndHorizontal();
+
+                if (!cameraOrt)
+                {
+                    EditorGUILayout.BeginHorizontal();
+                    GUILayout.Label("Field of view");
+                    cameraFov = EditorGUILayout.IntSlider(Mathf.FloorToInt(cameraFov), 0, 180);
+                    EditorGUILayout.EndHorizontal();
+                }
 
                 EditorGUILayout.BeginHorizontal();
                 GUILayout.Label("Look At Center");
@@ -306,6 +315,7 @@ namespace EasyIconMaker
 
         private void MoveCamera()
         {
+            PreviewSceneInstance.PreviewCamera.fieldOfView = cameraFov;
             PreviewSceneInstance.CameraContainer.transform.localRotation = Quaternion.Euler(cameraRotX, cameraRotY, 0);
             PreviewSceneInstance.PreviewCamera.orthographic = cameraOrt;
             float SCALE_CAMERA_CORRECTION = 4f;
