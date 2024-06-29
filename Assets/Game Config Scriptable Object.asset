@@ -78,12 +78,13 @@ MonoBehaviour:
         - Mark Rammo
         - "Sapraudny Bie\u0142arus"
         - Rangeon
+        - Florent LADANT
     DailyBonus:
       IntervalSecondsEditor: 10
       IntervalSecondsProduction: 86400
       ValidateCombo: 1
     FreeReward:
-      IntervalSecondsEditor: 10
+      IntervalSecondsEditor: 30
       IntervalSecondsProduction: 14400
       Currency:
         Type: 0
