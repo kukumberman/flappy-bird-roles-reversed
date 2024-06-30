@@ -23,20 +23,21 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1263300059717535697}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00000011920929, y: 0, z: 0.0006893873}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1586003516052663974}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1263300059654228301
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 1263300059717535696}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 75b4f7bc74308fb4cbb83dad81e102cc, type: 3}
@@ -95,7 +96,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Build_04
       objectReference: {fileID: 0}
+    - target: {fileID: 7456853757653012979, guid: 75b4f7bc74308fb4cbb83dad81e102cc, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7456853757653012979, guid: 75b4f7bc74308fb4cbb83dad81e102cc, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75b4f7bc74308fb4cbb83dad81e102cc, type: 3}
 --- !u!4 &1586003516052663974 stripped
 Transform:
